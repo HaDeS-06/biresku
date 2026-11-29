@@ -10,20 +10,20 @@
   },
   {
     "id": 2,
-    "title": "Çanakkale Bienali 2026: Sanatçılar, Mekânlar, Eserler ve Program",
-    "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1QZlZiRzJXSzZ3SmVLVm4yTmRJRFZtQVFxMUZvemtZa2l5SWVCa0I3dThMSGpRSUs5Mk1RNWlIN3hQMTNGQTgyY1QxZkhMTWZPRTY4YklxWWsxMHM?oc=5",
-    "source": "Oggusto",
-    "date": "23 Kasım 2026",
-    "category": "Etkinlik",
-    "image": "https://images.unsplash.com/photo-1544717302-de2939b7ef71?auto=format&fit=crop&w=300&q=80"
-  },
-  {
-    "id": 3,
     "title": "Józef Czapski Sergisi: Paris Modern Sanat Müzesi’nde Polonyalı ressam",
     "link": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxNU2Frc1V3amUtck9meEFLYUZuNDJ5TnBmTF9qSjJ0TzY0TV9zbGJNaExQcXBlMVJmR1VtRUtFNmZiZ3hvQ3ktaENOUmQ2NVhodkl6TjVDS1ZnR29XOHpsMmxMbGQ2UEhrREdEbWJmcHlXWHVNT0hodW9SLXlRcHI5cDZodzJyYnI3N1RaM25nWVVBWno5R3dKRjRra2FfTldDcVp4NW5iTmYzWUFrZmVpT295VlA0dlhCa1JXbTZ0M01GaGZnUDQzVEFvOW5IX2Jxb0NtRWczRnpURVhsUzZOYXdjWVdYOC1U?oc=5",
     "source": "Sortir à Paris",
     "date": "27 Kasım 2026",
     "category": "Sergi",
+    "image": "https://images.unsplash.com/photo-1544717302-de2939b7ef71?auto=format&fit=crop&w=300&q=80"
+  },
+  {
+    "id": 3,
+    "title": "TBB Hukuk Müzesi ARTANKARA 7. Çağdaş Sanat Fuarı’nda",
+    "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQTUUyUmtuckR5c3YwV2h1VlBkTDFJX1ZadW9lNnd1OTAwT1BtTUU0dGV1RExvNjlRdWpLTm5qVG9yVVZCUWFMQVlnTFJuSk5RZTFaTTAtazFnWDFTbkc1ZXFIYWM0T3k4UEV0cExtdUJEUHJRYzhtRWlJX3BUWkZsbzNFelR4cDVXSzRUcGw5TU5tRnZTbDhZ?oc=5",
+    "source": "Türkiye Barolar Birliği",
+    "date": "22 Kasım 2026",
+    "category": "Galeri",
     "image": "https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=300&q=80"
   },
   {
@@ -37,38 +37,38 @@
   },
   {
     "id": 5,
-    "title": "TBB Hukuk Müzesi ARTANKARA 7. Çağdaş Sanat Fuarı’nda",
-    "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQTUUyUmtuckR5c3YwV2h1VlBkTDFJX1ZadW9lNnd1OTAwT1BtTUU0dGV1RExvNjlRdWpLTm5qVG9yVVZCUWFMQVlnTFJuSk5RZTFaTTAtazFnWDFTbkc1ZXFIYWM0T3k4UEV0cExtdUJEUHJRYzhtRWlJX3BUWkZsbzNFelR4cDVXSzRUcGw5TU5tRnZTbDhZ?oc=5",
-    "source": "Türkiye Barolar Birliği",
-    "date": "22 Kasım 2026",
-    "category": "Galeri",
-    "image": "https://images.unsplash.com/photo-1582561424760-0321d75e81fa?auto=format&fit=crop&w=300&q=80"
-  },
-  {
-    "id": 6,
     "title": "UYA Sanat Galerisi, Muhammet Mağ'ın \"hattızar\" sergisiyle kapılarını açtı",
     "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxORzRzQmViVUUtNVdNeF8wTk1tbXN6UTN6YTg0WkxseU9Ja3FVWWpIVzV3WDRXejlTV3NubHBsdUR6YUEwd2FWVzNoa2dtazZkQmxzenp0akliOHQ0Z0MzZWxid2VVRGdlclpUN19uTlVJQXloTWs4WmJqS2NKb1l1My0tTld5R01NY0lWUW5MdnVWN2RwV0ptSHBVSVQ0dkZ1VDJ3RkVGeFA2OERIMXc?oc=5",
     "source": "Anadolu Ajansı",
     "date": "07 Kasım 2026",
     "category": "Sergi",
-    "image": "https://images.unsplash.com/photo-1536924940846-227afb31e2a5?auto=format&fit=crop&w=300&q=80"
+    "image": "https://images.unsplash.com/photo-1582561424760-0321d75e81fa?auto=format&fit=crop&w=300&q=80"
   },
   {
-    "id": 7,
+    "id": 6,
     "title": "Arter Çağdaş Sanat Semineri: Video Sanatının Boyutları - 4. Modül",
     "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOLU1sUnhHVkRMd2N4Y0x1VVpTUkZMY0FDcDNkY0d4Ymh0eWVhSVRLSXVJWm01MS1sNWJ5V2xlNXZjWFI2Q0RkSEFCVERHWjZYd0pBMEdhd21ubnV6WEllclAzb1I2YUlpa3NXcHltbWR5WDBBOFJMVlRZLVFxZXl4YkE2SWh4UjBRSzRWcHJYTzJWRTlNcFBOX1R3?oc=5",
     "source": "Mobilet",
     "date": "15 Eylül 2026",
     "category": "Sanat Haberi",
-    "image": "https://images.unsplash.com/photo-1460661419201-fd4cecdf8a8b?auto=format&fit=crop&w=300&q=80"
+    "image": "https://images.unsplash.com/photo-1536924940846-227afb31e2a5?auto=format&fit=crop&w=300&q=80"
   },
   {
-    "id": 8,
+    "id": 7,
     "title": "Venedik Bienali 61. Uluslararası Sanat Sergisi Türkiye Pavyonu açıldı",
     "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQczhOMXBCMGxtbUpFXzhhS05QWlc2b1dsSmRtd2hkMlpuR0ZLVGktcWVza21pTENialAyazN3YkV6MHp4TVZ0bUgwN2MxVDhCYUJ6cVNRTmwyRkxXNm9OM1RBbS1IOVpTMExjOWpmSmpQZ2JXblJWU0tqUUdPYVlQeVdfWkhKa0R1X2JldktsXzB1RWZ1bVNtLWZodGhuZ2s?oc=5",
     "source": "İstanbul Kültür Sanat Vakfı | İKSV",
     "date": "05 Mayıs 2026",
     "category": "Sergi",
+    "image": "https://images.unsplash.com/photo-1460661419201-fd4cecdf8a8b?auto=format&fit=crop&w=300&q=80"
+  },
+  {
+    "id": 8,
+    "title": "Çanakkale Bienali bu kez suyun izinde",
+    "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPdC1BMkZ1dlRaTkRfSW1WRTVZZXJ4U0hlaTFCV01NSXNFVDc2dk16YnVIWXZ3c0hZWGR4Y2ZBWG5TZTRnOGJoX2UzaUs1Tkd1eTJVM0ZVSWsxMzM0NTFXekZhVTE3LTdGWHpfLXJzdFNKU3piMlFuczVCOUFXckxRQ01n?oc=5",
+    "source": "agos.com.tr",
+    "date": "08 Ekim 2026",
+    "category": "Etkinlik",
     "image": "https://images.unsplash.com/photo-1547891654-e66ed7ebb968?auto=format&fit=crop&w=300&q=80"
   },
   {
@@ -100,38 +100,38 @@
   },
   {
     "id": 12,
+    "title": "Mardin Bienali 2026: Sanatçılar, Görülecek Eserler ve Tüm Detaylar",
+    "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9wSW9aTEw4OWFidm9qX2xxZ0YtcF84ZEFwUFFHMWlNOFNiTXBzaW53cDF1bDZDTWdlcGVOZGJJWkpkOTVuVVdYZkRWUHVJY1FobDhmWVpOTDF0R1B1VnlB?oc=5",
+    "source": "Oggusto",
+    "date": "03 Haziran 2026",
+    "category": "Etkinlik",
+    "image": "https://images.unsplash.com/photo-1578925518470-4def7a0f08bb?auto=format&fit=crop&w=300&q=80"
+  },
+  {
+    "id": 13,
     "title": "İklim için dünyanın en büyük çağdaş sanat programı COPArt, COP31 kapsamında Antalya'da kapılarını açıyor",
     "link": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxOWUc5dDFDQVFlSC1feTZ5VGQyMXdLNzlWQWZxM0NxNWpUWXp3UTBSdzBlVnFKR1lndEh4dEoyVHJyb3JwT08wdTVoM2ozUFpaclRSMkY0VHY4eW44Zk1XdDRYWTNPcFFfM0w2d3dhVjJfOXVleHQ1YWsyNmxlVGx4TmhCb0E1bE94TFJKUEsxSGRvRzBLUGFtYnVRUC1Wbm5rZElGU1JWVlloMU5sVWk2OWxWQW9SS29SZG1ublRIRUVMcG03eHBZeG4xWG1lOUFHemhVOVRtcGtJbVk0ZnFpQ3N4OU85Q2JvWWVTdVBYNWo?oc=5",
     "source": "Kıbrıs Postası",
     "date": "08 Kasım 2026",
     "category": "Sanat Haberi",
-    "image": "https://images.unsplash.com/photo-1578925518470-4def7a0f08bb?auto=format&fit=crop&w=300&q=80"
+    "image": "https://images.unsplash.com/photo-1582561424760-0321d75e81fa?auto=format&fit=crop&w=300&q=80"
   },
   {
-    "id": 13,
+    "id": 14,
     "title": "Bahar edisyonu geldi: Carrousel du Louvre’daki Art Shopping fuarını keşfedin.",
     "link": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxPNTdHaEtfbEhrTjJKbUNiWW9xOW13aTQ1NUdwa1dONll5bGpEZkJZNGMtNHVsbm1YemxLZWl1S3VjM1ZYQVZNbU05S0tqdURuVFk0Ri1mU3l3ZDlxaXV5QmlyVlZwVGgzc1A2UElINldwc0NraVpvVVZwdFBaYWNPMzF6bEcyU3BNM2JNWldrbTJYWnhPUlRJeFhFbHhZaHVHMkJUaTR3Vnh6V3Fab1J0bXJ6aVFUdG5OdGJjdl9EeUdicGszaVlBSEVURk56QjhEYldiNm9UQkZOQWdzVkxxc0kyZENKUkJEdUtNSldRMXRIazlPZGc?oc=5",
     "source": "Sortir à Paris",
     "date": "25 Kasım 2026",
     "category": "Etkinlik",
-    "image": "https://images.unsplash.com/photo-1582561424760-0321d75e81fa?auto=format&fit=crop&w=300&q=80"
+    "image": "https://images.unsplash.com/photo-1536924940846-227afb31e2a5?auto=format&fit=crop&w=300&q=80"
   },
   {
-    "id": 14,
+    "id": 15,
     "title": "Tarihi Gelin Hamamı sanat galerisi olarak hizmet veriyor",
     "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOVjdFSTJsYnA5WnVxYWg2TmloOHVkdWoxMmFHTW9ialZHc2FlaHFWNkUycjN4X0tPc1JYMXNOa3RMZ0Y0ME1vY3kyOFpEUGNBZERNTm1hUThreHJ1NUUyWGJyME1sUHY4Qmd1TXByNG9wY0JOdEtyRHFBZjZsODE5TnlzQUxPX0pseF9kUHFlYkJpNWRjTFBoQUxaNkl4YUtmV3VRSlBJcDFmaU5MeUExUXpITzZZaFktMmxuNg?oc=5",
     "source": "Habertürk",
     "date": "18 Kasım 2026",
     "category": "Galeri",
-    "image": "https://images.unsplash.com/photo-1536924940846-227afb31e2a5?auto=format&fit=crop&w=300&q=80"
-  },
-  {
-    "id": 15,
-    "title": "Ressam Frank Bowling'in eserleri Türkiye'de ilk kez sanatseverlerle buluşuyor",
-    "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOUk1xSllUam0yeXZONDNvbk05cFNXeUNqc1IxcEo2ZUVVRDRPNHRjVUZoemNZQnVpVThoZFNmdUF5bUtCaUJQNUlvbF8tajNYVlE5bTEwU0FBeE5ZdTJTY1RyRW1MRHhac29Zb09zdEl3RXlwT1hXS2JXUy1rdlU3QnNlSm4xOGZsTFBfWkppblFNalBfV2tTeVZ2WV9NZG1ZTG9IeHFmMU1VNkZtWC1mWGZ4N0NyZw?oc=5",
-    "source": "Anadolu Ajansı",
-    "date": "29 Eylül 2026",
-    "category": "Sanatçı",
     "image": "https://images.unsplash.com/photo-1460661419201-fd4cecdf8a8b?auto=format&fit=crop&w=300&q=80"
   },
   {
