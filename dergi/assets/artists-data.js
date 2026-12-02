@@ -632,8 +632,7 @@ window.ARTISTS_DATA = [
     ],
     "addedDate": "2026-11-09",
     "period": "1913 — 1993"
-  }
-  ,
+  },
   {
     "id": "berna-alparslan-ayvali",
     "name": "Berna Alparslan Ayvalı",
@@ -805,6 +804,120 @@ window.ARTISTS_DATA = [
       }
     ],
     "addedDate": "2026-11-21",
+    "period": "Çağdaş Dönem"
+  },
+  {
+    "id": "kadir-ablak",
+    "name": "Kadir Ablak",
+    "discipline": "Çağdaş Türk Sanatı, Şehir Peyzajı & Bir Metropolün Anatomisi",
+    "category": "Ressam",
+    "city": "İstanbul",
+    "studio": "Küçükyalı (İstanbul) & Yalova Atölyeleri",
+    "coverImage": "/assets/kadir-ablak/kadir-ablak-pp.jpg",
+    "shortBio": "Modern kentin mimarisini, yapı yığınlarını ve metropol yaşamının ruhunu yoğun katmanlı kompozisyonlar ve güçlü perspektiflerle tuvale aktaran çağdaş Türk ressamı.",
+    "quote": "Metropollerde mekânlar, yaklaştıkça uzaklaşan ilişkilerin izlerini taşır. Günümüzde insanlar neredeyse iç içe yaşamakta ancak bu iç içelik sayısal bir yakınlıktan öteye gitmemektedir. Soğuk betonlarla sadece fiziksel varlıklarımızı değil, duygularımızı ve ilişkilerimizi de hapsediyoruz.",
+    "biography": [
+      "1974 Erzurum doğumlu olan sanatçı, 2002 yılında Atatürk Üniversitesi Güzel Sanatlar Fakültesi Resim Anabilim Dalı'ndan mezun oldu. 2002-2005 yılları arasında Erzincan'daki atölyesinde sanatsal ve sosyal çalışmalarını yürüten Kadir Ablak, 2005 yılından beri İstanbul'da yaşamakta; Küçükyalı ve Yalova'daki atölyelerinde sanatsal çalışmalarını sürdürmektedir.",
+      "Bazılarının kurucu üyeliğini ve yöneticiliğini üstlendiği sanatsal grup, dernek ve inisiyatiflerde aktif görevler aldı. Onlarca ulusal ve uluslararası sanat projesinde kişisel-kurumsal danışmanlık, jüri üyeliği ve koordinatörlük gibi görevleri yürüttü. 21 kişisel sergi açan sanatçı, 26 uluslararası fuar ve bienalde yer aldı.",
+      "Aralarında İngiltere, Fransa, İtalya, İspanya, Hollanda, Rusya, Portekiz, Ermenistan ve Kore'nin de bulunduğu 150'yi aşkın ulusal ve uluslararası karma sergide eserlerine yer verildi. Kamu ve özel koleksiyonlarda yüzlerce eseri bulunan sanatçı, halen Beyoğlu Plastik Sanatlar Derneği (BPSD) Yönetim Kurulu Başkanlığı ve Bakırköylü Sanatçılar Derneği (BASAD) Yönetim Kurulu Başkan Yardımcılığı görevlerini yürütmektedir."
+    ],
+    "philosophy": [
+      "Metropollerde mekânlar, yaklaştıkça uzaklaşan ilişkilerin izlerini taşır. Günümüzde insanlar neredeyse iç içe yaşamakta ancak bu iç içelik sayısal bir yakınlıktan öteye gitmemektedir. Soğuk betonlarla sadece fiziksel varlıklarımızı değil, duygularımızı ve ilişkilerimizi de hapsediyoruz.",
+      "Resimlerimde ön plana aldığım unsurlar; bütün bu olumsuzluklardan uzak, duygularımıza ve geçmiş yaşam tecrübelerimize en yakın, bizden olan yanlarımızdır. Bu yüzden resimlerim insanda o yakınlık ve bizdenlik hissini uyandırır. Bir özlemin ve görünün adıdır benim resimlerim."
+    ],
+    "artworks": [
+      {
+        "id": "kadir-ablak-1",
+        "title": "Eser 01 / 10",
+        "image": "/assets/kadir-ablak/eser-01.jpg",
+        "imageUrl": "/assets/kadir-ablak/eser-01.jpg",
+        "technique": "Tuval Üzeri Yağlıboya",
+        "dimensions": "90x150 cm",
+        "year": "2026"
+      },
+      {
+        "id": "kadir-ablak-2",
+        "title": "Eser 02 / 10",
+        "image": "/assets/kadir-ablak/eser-02.jpg",
+        "imageUrl": "/assets/kadir-ablak/eser-02.jpg",
+        "technique": "Tuval Üzeri Yağlıboya",
+        "dimensions": "80x115 cm",
+        "year": "2023"
+      },
+      {
+        "id": "kadir-ablak-3",
+        "title": "Eser 03 / 10",
+        "image": "/assets/kadir-ablak/eser-03.jpg",
+        "imageUrl": "/assets/kadir-ablak/eser-03.jpg",
+        "technique": "Tuval Üzeri Yağlıboya",
+        "dimensions": "80x100 cm",
+        "year": "2023"
+      },
+      {
+        "id": "kadir-ablak-4",
+        "title": "Eser 04 / 10",
+        "image": "/assets/kadir-ablak/eser-04.jpg",
+        "imageUrl": "/assets/kadir-ablak/eser-04.jpg",
+        "technique": "Tuval Üzeri Yağlıboya",
+        "dimensions": "50x80 cm",
+        "year": "2023"
+      },
+      {
+        "id": "kadir-ablak-5",
+        "title": "Eser 05 / 10",
+        "image": "/assets/kadir-ablak/eser-05.jpg",
+        "imageUrl": "/assets/kadir-ablak/eser-05.jpg",
+        "technique": "Tuval Üzeri Yağlıboya",
+        "dimensions": "80x100 cm",
+        "year": "2018"
+      },
+      {
+        "id": "kadir-ablak-6",
+        "title": "Eser 06 / 10",
+        "image": "/assets/kadir-ablak/eser-06.jpg",
+        "imageUrl": "/assets/kadir-ablak/eser-06.jpg",
+        "technique": "Tuval Üzeri Yağlıboya",
+        "dimensions": "75x90 cm",
+        "year": "2018"
+      },
+      {
+        "id": "kadir-ablak-7",
+        "title": "Eser 07 / 10",
+        "image": "/assets/kadir-ablak/eser-07.jpg",
+        "imageUrl": "/assets/kadir-ablak/eser-07.jpg",
+        "technique": "Tuval Üzeri Yağlıboya",
+        "dimensions": "100x140 cm",
+        "year": "2016"
+      },
+      {
+        "id": "kadir-ablak-8",
+        "title": "Eser 08 / 10",
+        "image": "/assets/kadir-ablak/eser-08.jpg",
+        "imageUrl": "/assets/kadir-ablak/eser-08.jpg",
+        "technique": "Tuval Üzeri Yağlıboya",
+        "dimensions": "120x160 cm",
+        "year": "2016"
+      },
+      {
+        "id": "kadir-ablak-9",
+        "title": "Eser 09 / 10",
+        "image": "/assets/kadir-ablak/eser-09.jpg",
+        "imageUrl": "/assets/kadir-ablak/eser-09.jpg",
+        "technique": "Tuval Üzeri Yağlıboya",
+        "dimensions": "80x100 cm",
+        "year": "2018"
+      },
+      {
+        "id": "kadir-ablak-10",
+        "title": "Eser 10 / 10",
+        "image": "/assets/kadir-ablak/eser-10.jpg",
+        "imageUrl": "/assets/kadir-ablak/eser-10.jpg",
+        "technique": "Tuval Üzeri Yağlıboya",
+        "dimensions": "80x60 cm",
+        "year": "2018"
+      }
+    ],
+    "addedDate": "2026-12-02",
     "period": "Çağdaş Dönem"
   }
 ];

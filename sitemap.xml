@@ -443,4 +443,14 @@
       <image:title>Alev Özas Portresi</image:title>
     </image:image>
   </url>
+  <url>
+    <loc>https://biresku.com/dergi/sanatcilar/kadir-ablak/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://biresku.com/assets/kadir-ablak/kadir-ablak-pp.jpg</image:loc>
+      <image:title>Kadir Ablak Portresi</image:title>
+    </image:image>
+  </url>
 </urlset>
