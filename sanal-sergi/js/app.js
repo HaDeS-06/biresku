@@ -14,6 +14,7 @@ const tourBanner = document.getElementById('tour-banner');
 const minimapCanvas = document.getElementById('minimap-canvas');
 
 const btnWalkMode = document.getElementById('btn-walk-mode');
+const btnFullscreen = document.getElementById('btn-fullscreen');
 const btnTourToggle = document.getElementById('btn-tour-toggle');
 const btnTourPrev = document.getElementById('btn-tour-prev');
 const btnTourNext = document.getElementById('btn-tour-next');
@@ -46,6 +47,80 @@ const modalBtnTeleport = document.getElementById('modal-teleport');
 let exhibitionData;
 let controller;
 let currentModalArtworkIndex = 0;
+let syncRendererSize = () => {};
+let fullscreenTransitionPending = false;
+
+function getFullscreenElement() {
+  return document.fullscreenElement || document.webkitFullscreenElement || null;
+}
+
+function isNativeFullscreenSupported() {
+  const el = document.documentElement;
+  return Boolean(el.requestFullscreen || el.webkitRequestFullscreen) &&
+    document.fullscreenEnabled !== false &&
+    document.webkitFullscreenEnabled !== false;
+}
+
+function syncFullscreenState() {
+  const nativeActive = getFullscreenElement() !== null;
+  if (nativeActive) {
+    document.body.classList.remove('pseudo-fullscreen');
+  }
+  const active = nativeActive || document.body.classList.contains('pseudo-fullscreen');
+  if (btnFullscreen) {
+    btnFullscreen.classList.toggle('active', active);
+    btnFullscreen.setAttribute('aria-pressed', active ? 'true' : 'false');
+    const label = active ? 'Tam ekrandan çık' : 'Tam ekran';
+    btnFullscreen.setAttribute('aria-label', label);
+    btnFullscreen.title = label;
+  }
+  syncRendererSize();
+  requestAnimationFrame(syncRendererSize);
+}
+
+async function toggleFullscreen() {
+  if (fullscreenTransitionPending) return;
+  fullscreenTransitionPending = true;
+  try {
+    if (getFullscreenElement() !== null) {
+      try {
+        if (document.exitFullscreen) {
+          await document.exitFullscreen();
+        } else if (document.webkitExitFullscreen) {
+          await document.webkitExitFullscreen();
+        }
+      } catch {
+        // Ignore exit errors and fall through to clear pseudo state
+      }
+      document.body.classList.remove('pseudo-fullscreen');
+    } else if (isNativeFullscreenSupported()) {
+      try {
+        const el = document.documentElement;
+        if (el.requestFullscreen) {
+          try {
+            await el.requestFullscreen({ navigationUI: 'hide' });
+          } catch {
+            await el.requestFullscreen();
+          }
+        } else if (el.webkitRequestFullscreen) {
+          await el.webkitRequestFullscreen();
+        }
+        document.body.classList.remove('pseudo-fullscreen');
+      } catch {
+        if (getFullscreenElement() === null) {
+          document.body.classList.toggle('pseudo-fullscreen');
+        } else {
+          document.body.classList.remove('pseudo-fullscreen');
+        }
+      }
+    } else if (getFullscreenElement() === null) {
+      document.body.classList.toggle('pseudo-fullscreen');
+    }
+  } finally {
+    fullscreenTransitionPending = false;
+    syncFullscreenState();
+  }
+}
 
 async function init() {
   exhibitionData = await loadCuratedExhibitionData();
@@ -77,14 +152,24 @@ async function init() {
 
   const renderer = new THREE.WebGLRenderer({
     canvas,
-    antialias: true,
+    antialias: !isMobile,
     powerPreference: 'high-performance',
   });
-  const mobileMaxDpr = 1;
-  renderer.setSize(window.innerWidth, window.innerHeight);
-  renderer.setPixelRatio(isMobile ? Math.min(window.devicePixelRatio, mobileMaxDpr) : Math.min(window.devicePixelRatio, 2));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.08;
+
+  syncRendererSize = () => {
+    const width = Math.max(1, Math.floor(document.documentElement.clientWidth || window.innerWidth));
+    const height = Math.max(1, Math.floor(document.documentElement.clientHeight || window.innerHeight));
+    camera.aspect = width / height;
+    camera.updateProjectionMatrix();
+    renderer.setPixelRatio(isMobile ? 1 : Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(width, height);
+    if (document.hidden || artworkModal.open || (isMobile && navDrawer.classList.contains('open') && width <= 420)) {
+      renderer.render(scene, camera);
+    }
+  };
+  syncRendererSize();
 
   // Lightweight procedural environment map on desktop (skipped on mobile for 60fps fill-rate)
   if (!isMobile) {
@@ -109,15 +194,38 @@ async function init() {
     pmrem.dispose();
   }
 
-  const museumData = buildMuseum(
+  let museumData;
+  let didWarmup = false;
+  const runTextureWarmup = () => {
+    if (didWarmup || !museumData) return;
+    didWarmup = true;
+    if (typeof museumData.warmup === 'function') {
+      museumData.warmup(renderer);
+      return;
+    }
+    if (typeof museumData.processTextureUploads === 'function') {
+      let guard = 0;
+      while ((museumData.hasPendingTextures?.() ?? false) && guard++ < 32) {
+        museumData.processTextureUploads(4, renderer);
+      }
+    }
+  };
+
+  museumData = buildMuseum(
     scene,
     exhibitionData,
     (loaded, total) => {
       const pct = total > 0 ? Math.round((loaded / total) * 100) : 100;
       if (loaderBar) loaderBar.style.width = `${pct}%`;
       if (loaderStatus) loaderStatus.textContent = `${loaded} / ${total} eser yükleniyor…`;
-      if (loaded >= total && loaderOverlay) {
-        setTimeout(() => loaderOverlay.classList.add('hidden'), 260);
+      if (loaded >= total) {
+        runTextureWarmup();
+        if (loaderOverlay) {
+          setTimeout(() => {
+            runTextureWarmup();
+            loaderOverlay.classList.add('hidden');
+          }, 260);
+        }
       }
     },
     { maxAnisotropy: renderer.capabilities.getMaxAnisotropy(), isMobile }
@@ -126,6 +234,7 @@ async function init() {
   // Fallback dismiss loader after 3.5s even if a texture is slow
   setTimeout(() => {
     if (loaderOverlay && !loaderOverlay.classList.contains('hidden')) {
+      runTextureWarmup();
       loaderOverlay.classList.add('hidden');
     }
   }, 3500);
@@ -159,23 +268,52 @@ async function init() {
 
   populateNavigationDrawer();
   bindUIEvents();
+  syncFullscreenState();
 
-  window.addEventListener('resize', () => {
-    camera.aspect = window.innerWidth / window.innerHeight;
-    camera.updateProjectionMatrix();
-    renderer.setPixelRatio(isMobile ? Math.min(window.devicePixelRatio, mobileMaxDpr) : Math.min(window.devicePixelRatio, 2));
-    renderer.setSize(window.innerWidth, window.innerHeight);
-  });
+  window.addEventListener('resize', syncRendererSize);
+  window.visualViewport?.addEventListener('resize', syncRendererSize);
+  document.addEventListener('fullscreenchange', syncFullscreenState);
+  document.addEventListener('webkitfullscreenchange', syncFullscreenState);
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(syncRendererSize).observe(document.documentElement);
+  }
+
+  window.__bireskuGallery = {
+    isMobile,
+    scene,
+    camera,
+    renderer,
+    controller,
+    museumData,
+    exhibitionData,
+    getStats() {
+      const wingsVisible = {};
+      if (Array.isArray(museumData.wingGroups)) {
+        for (const wg of museumData.wingGroups) {
+          wingsVisible[wg.id] = Boolean(wg.group?.visible);
+        }
+      }
+      return {
+        drawCalls: renderer.info.render.calls,
+        triangles: renderer.info.render.triangles,
+        textures: renderer.info.memory.textures,
+        geometries: renderer.info.memory.geometries,
+        loaded: museumData.getLoadedCount ? museumData.getLoadedCount() : null,
+        wingsVisible,
+        rotundaVisible: Boolean(museumData.rotundaGroup?.visible),
+      };
+    },
+  };
 
   const clock = new THREE.Clock();
   function animate() {
     requestAnimationFrame(animate);
     const dt = Math.min(clock.getDelta(), 0.1);
     const elapsed = clock.elapsedTime;
-    if (museumData.processTextureUploads) {
-      museumData.processTextureUploads(isMobile ? 1 : 4);
+    if (museumData.processTextureUploads && (museumData.hasPendingTextures?.() ?? true)) {
+      museumData.processTextureUploads(isMobile ? 1 : 2, renderer);
     }
-    if (document.hidden || artworkModal.open) {
+    if (document.hidden || artworkModal.open || (isMobile && navDrawer.classList.contains('open') && window.innerWidth <= 420)) {
       return;
     }
     if (museumData.updateSculpture) {
@@ -185,6 +323,7 @@ async function init() {
       museumData.spaceEnv.updateSpace(dt, elapsed);
     }
     controller.update(dt);
+    camera.updateMatrixWorld();
     if (museumData.updateVisibility) {
       museumData.updateVisibility(camera);
     }
@@ -194,6 +333,14 @@ async function init() {
     renderer.render(scene, camera);
   }
   animate();
+}
+
+function setDrawerOpen(open) {
+  const next = Boolean(open);
+  if (next) {
+    controller?.releaseAllInputs();
+  }
+  navDrawer.classList.toggle('open', next);
 }
 
 function populateNavigationDrawer() {
@@ -209,7 +356,7 @@ function populateNavigationDrawer() {
       `;
       btn.addEventListener('click', () => {
         controller.teleportToWing(wing.id);
-        navDrawer.classList.remove('open');
+        setDrawerOpen(false);
       });
       drawerWingList.appendChild(btn);
     }
@@ -222,7 +369,7 @@ function populateNavigationDrawer() {
       btn.type = 'button';
       btn.className = 'drawer-artist-btn';
       btn.innerHTML = `
-        <img src="${artist.coverImage}" alt="${artist.name}" loading="lazy">
+        <img src="${artist.coverImage}" alt="${artist.name}" decoding="async" width="40" height="40">
         <div class="artist-meta">
           <span class="artist-name">${artist.name}</span>
           <span class="artist-wing">${artist.wingName} · ${artist.artworkCount} Eser</span>
@@ -230,7 +377,7 @@ function populateNavigationDrawer() {
       `;
       btn.addEventListener('click', () => {
         controller.teleportToArtist(artist.id);
-        navDrawer.classList.remove('open');
+        setDrawerOpen(false);
       });
       drawerArtistList.appendChild(btn);
     }
@@ -240,6 +387,7 @@ function populateNavigationDrawer() {
 function openArtworkModal(index) {
   const artwork = exhibitionData.artworks[index];
   if (!artwork) return;
+  controller?.releaseAllInputs();
   currentModalArtworkIndex = index;
 
   // Reset zoom
@@ -293,6 +441,8 @@ function openArtworkModal(index) {
 }
 
 function bindUIEvents() {
+  btnFullscreen?.addEventListener('click', toggleFullscreen);
+
   btnWalkMode.addEventListener('click', () => {
     if (controller.isPointerLocked) controller.exitPointerLock();
     else controller.requestPointerLock();
@@ -304,15 +454,15 @@ function bindUIEvents() {
 
   btnRotunda.addEventListener('click', () => {
     controller.teleportToRotunda();
-    navDrawer.classList.remove('open');
+    setDrawerOpen(false);
   });
 
   btnDrawerToggle.addEventListener('click', () => {
-    navDrawer.classList.toggle('open');
+    setDrawerOpen(!navDrawer.classList.contains('open'));
   });
 
   btnDrawerClose.addEventListener('click', () => {
-    navDrawer.classList.remove('open');
+    setDrawerOpen(false);
   });
 
   modalBtnPrev.addEventListener('click', () => {

@@ -200,6 +200,25 @@ html, body {
   display: none;
 }
 
+#btn-fullscreen {
+  display: none;
+}
+
+#btn-fullscreen svg {
+  width: 18px;
+  height: 18px;
+  display: block;
+}
+
+#btn-fullscreen .fs-icon-exit,
+#btn-fullscreen.active .fs-icon-enter {
+  display: none;
+}
+
+#btn-fullscreen.active .fs-icon-exit {
+  display: block;
+}
+
 /* --- Crosshair Reticle (for PointerLock) --- */
 .crosshair {
   position: fixed;
@@ -729,6 +748,13 @@ dialog#artwork-modal[open] {
   .mobile-pad {
     display: flex;
   }
+  #btn-fullscreen {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    padding: 0;
+  }
 }
 
 @media (max-width: 820px) {
@@ -739,7 +765,24 @@ dialog#artwork-modal[open] {
     padding: calc(0.55rem + env(safe-area-inset-top, 0px)) 0.75rem 0.55rem;
   }
   .hud-brand-group {
-    justify-content: space-between;
+    justify-content: flex-start;
+    gap: 0.45rem;
+  }
+  .hud-back-link {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    min-height: 38px;
+  }
+  #btn-fullscreen {
+    width: 38px;
+    min-width: 38px;
+    min-height: 38px;
+    padding: 0;
+  }
+  .hud-title-wrap {
+    margin-left: auto;
+    text-align: right;
+    min-width: 0;
   }
   .hud-title {
     font-size: 0.82rem;
@@ -797,10 +840,24 @@ dialog#artwork-modal[open] {
     padding: 0.4rem 0.85rem;
   }
   #tour-banner {
-    top: calc(6.1rem + env(safe-area-inset-top, 0px));
+    top: calc(6.5rem + env(safe-area-inset-top, 0px));
     bottom: auto;
     max-width: calc(100vw - 1.5rem);
     font-size: 0.76rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .hud-actions {
+    gap: 0.25rem;
+  }
+  .hud-btn {
+    padding: 0.4rem 0.55rem;
+    font-size: 0.72rem;
+    white-space: nowrap;
+  }
+  #btn-fullscreen {
+    padding: 0;
   }
 }
 
@@ -903,12 +960,47 @@ dialog#artwork-modal[open] {
 
 @media (pointer: coarse) and (max-height: 540px) {
   .hud-top {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem;
     padding: calc(0.35rem + env(safe-area-inset-top, 0px)) calc(0.75rem + env(safe-area-inset-right, 0px)) 0.35rem calc(0.75rem + env(safe-area-inset-left, 0px));
   }
-  .hud-btn {
-    padding: 0.32rem 0.6rem;
+  .hud-brand-group {
+    gap: 0.4rem;
+    min-width: 0;
+  }
+  .hud-back-link {
+    padding: 0.32rem 0.55rem;
     font-size: 0.72rem;
     min-height: 34px;
+  }
+  #btn-fullscreen {
+    width: 34px;
+    min-width: 34px;
+    min-height: 34px;
+    padding: 0;
+  }
+  .hud-title-wrap {
+    margin-left: 0;
+    text-align: left;
+    min-width: 0;
+  }
+  .hud-title {
+    font-size: 0.84rem;
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+  }
+  .hud-actions {
+    justify-content: flex-end;
+    gap: 0.3rem;
+    flex-wrap: nowrap;
+  }
+  .hud-btn {
+    padding: 0.32rem 0.55rem;
+    font-size: 0.72rem;
+    min-height: 34px;
+    white-space: nowrap;
   }
   .mobile-pad {
     left: calc(0.75rem + env(safe-area-inset-left, 0px));
@@ -999,4 +1091,20 @@ dialog#artwork-modal[open] {
   .music-bar {
     background: rgba(14, 16, 22, 0.92);
   }
+}
+
+body.pseudo-fullscreen {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+body.pseudo-fullscreen .hud-top {
+  padding-top: max(0.35rem, env(safe-area-inset-top, 0px));
+}
+
+body.pseudo-fullscreen .hud-title-wrap {
+  display: none;
 }

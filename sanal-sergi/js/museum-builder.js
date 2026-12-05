@@ -528,9 +528,7 @@ function createSpaceDomeTexture(isMobile = false) {
     } else {
       ctx.fillStyle = `rgba(242, 246, 255, ${alpha})`;
     }
-    ctx.beginPath();
-    ctx.arc(x, y, r, 0, Math.PI * 2);
-    ctx.fill();
+    ctx.fillRect(x - r, y - r, r * 2, r * 2);
   }
 
   const tex = new THREE.CanvasTexture(canvas);
@@ -608,6 +606,320 @@ function drawPlaqueToContext(ctx, artwork) {
     const sub = artwork.artistPeriod || `Seçki #${artwork.orderInArtist}`;
     ctx.fillText(truncateText(ctx, sub, 460), 256, 94);
   }
+}
+
+function createSharedPlaqueAtlas(artworks, anisotropy, maxTextureSize = 4096) {
+  const count = Math.max(1, artworks.length);
+  const cols = 8;
+  const rows = Math.ceil(count / cols);
+  let cellW = 256;
+  let cellH = 72;
+  while ((cols * cellW > maxTextureSize || rows * cellH > maxTextureSize) && cellW > 128) {
+    cellW = Math.floor(cellW / 2);
+    cellH = Math.floor(cellH / 2);
+  }
+  const totalW = cols * cellW;
+  const totalH = rows * cellH;
+
+  const canvas = document.createElement('canvas');
+  canvas.width = totalW;
+  canvas.height = totalH;
+  const ctx = canvas.getContext('2d');
+
+  for (let i = 0; i < artworks.length; i++) {
+    const col = i % cols;
+    const row = Math.floor(i / cols);
+    ctx.save();
+    ctx.translate(col * cellW, row * cellH);
+    ctx.scale(cellW / 512, cellH / 144);
+    drawPlaqueToContext(ctx, artworks[i]);
+    ctx.restore();
+  }
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = anisotropy;
+  return { tex, cols, rows, cellW, cellH, totalW, totalH };
+}
+
+function drawWingSignToContext(ctx, title, subtitle) {
+  ctx.fillStyle = '#13151b';
+  ctx.fillRect(0, 0, 1024, 220);
+
+  ctx.strokeStyle = '#d4af63';
+  ctx.lineWidth = 6;
+  ctx.strokeRect(8, 8, 1008, 204);
+
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+
+  ctx.fillStyle = '#f2e8d4';
+  let titleFontSize = 50;
+  const upperTitle = title.toUpperCase();
+  ctx.font = `700 ${titleFontSize}px "Cinzel", Georgia, serif`;
+  while (titleFontSize > 26 && ctx.measureText(upperTitle).width > 930) {
+    titleFontSize -= 2;
+    ctx.font = `700 ${titleFontSize}px "Cinzel", Georgia, serif`;
+  }
+  ctx.fillText(upperTitle, 512, 86);
+
+  ctx.fillStyle = '#d4af63';
+  ctx.font = '500 26px "Plus Jakarta Sans", sans-serif';
+  ctx.fillText(truncateText(ctx, subtitle, 930), 512, 152);
+}
+
+function drawPlinthSignToContext(ctx, text) {
+  const w = 1024;
+  const h = 220;
+  ctx.fillStyle = '#12141a';
+  ctx.fillRect(0, 0, w, h);
+
+  ctx.strokeStyle = '#d4af63';
+  ctx.lineWidth = 7;
+  ctx.strokeRect(10, 10, w - 20, h - 20);
+  ctx.lineWidth = 2;
+  ctx.strokeRect(20, 20, w - 40, h - 40);
+
+  const upperText = text.toUpperCase();
+  let fontSize = 54;
+  ctx.font = `700 ${fontSize}px "Cinzel", Georgia, serif`;
+  while (fontSize > 28 && ctx.measureText(upperText).width > 910) {
+    fontSize -= 2;
+    ctx.font = `700 ${fontSize}px "Cinzel", Georgia, serif`;
+  }
+
+  ctx.font = `700 ${fontSize}px "Cinzel", Georgia, serif`;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+
+  ctx.fillStyle = 'rgba(0, 0, 0, 0.75)';
+  ctx.fillText(upperText, w / 2 + 2, h / 2 + 3);
+  const goldGrad = ctx.createLinearGradient(0, h / 2 - 28, 0, h / 2 + 28);
+  goldGrad.addColorStop(0, '#f3d999');
+  goldGrad.addColorStop(0.5, '#d4af63');
+  goldGrad.addColorStop(1, '#9e7a36');
+  ctx.fillStyle = goldGrad;
+  ctx.fillText(upperText, w / 2, h / 2);
+}
+
+function createSharedSignAtlas(wings, plinthText, anisotropy) {
+  const totalW = 1024;
+  const totalH = 512;
+  const cols = 2;
+  const rows = 4;
+  const cellW = totalW / cols; // 512
+  const cellH = totalH / rows; // 128
+
+  const canvas = document.createElement('canvas');
+  canvas.width = totalW;
+  canvas.height = totalH;
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#12141a';
+  ctx.fillRect(0, 0, totalW, totalH);
+
+  const rects = new Map();
+  const getCellRect = (idx) => {
+    const col = idx % cols;
+    const row = Math.floor(idx / cols);
+    return {
+      u0: (col * cellW + 1) / totalW,
+      u1: ((col + 1) * cellW - 1) / totalW,
+      v1: 1 - (row * cellH + 1) / totalH,
+      v0: 1 - ((row + 1) * cellH - 1) / totalH,
+    };
+  };
+
+  for (let i = 0; i < wings.length; i++) {
+    const col = i % cols;
+    const row = Math.floor(i / cols);
+    ctx.save();
+    ctx.translate(col * cellW, row * cellH);
+    ctx.scale(cellW / 1024, cellH / 220);
+    drawWingSignToContext(ctx, wings[i].name, wings[i].subtitle);
+    ctx.restore();
+    rects.set(wings[i].id, getCellRect(i));
+  }
+
+  const plinthCell = wings.length;
+  {
+    const col = plinthCell % cols;
+    const row = Math.floor(plinthCell / cols);
+    ctx.save();
+    ctx.translate(col * cellW, row * cellH);
+    ctx.scale(cellW / 1024, cellH / 220);
+    drawPlinthSignToContext(ctx, plinthText);
+    ctx.restore();
+    rects.set('plinth', getCellRect(plinthCell));
+  }
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = anisotropy;
+  return { tex, rects };
+}
+
+function remapGeometryUVs(geo, uvRect) {
+  const uv = geo.attributes.uv;
+  const du = uvRect.u1 - uvRect.u0;
+  const dv = uvRect.v1 - uvRect.v0;
+  for (let i = 0; i < uv.count; i++) {
+    uv.setXY(i, uvRect.u0 + uv.getX(i) * du, uvRect.v0 + uv.getY(i) * dv);
+  }
+  uv.needsUpdate = true;
+  return geo;
+}
+
+function mergeUntexturedGeometriesToVertexColoredMesh(entries, material) {
+  let totalVerts = 0;
+  let totalIndices = 0;
+  for (let e = 0; e < entries.length; e++) {
+    const geo = entries[e].geometry;
+    const pos = geo.attributes.position;
+    totalVerts += pos.count;
+    totalIndices += geo.index ? geo.index.count : pos.count;
+  }
+
+  const positions = new Float32Array(totalVerts * 3);
+  const normals = new Float32Array(totalVerts * 3);
+  const colors = new Float32Array(totalVerts * 3);
+  const IndexArray = totalVerts > 65535 ? Uint32Array : Uint16Array;
+  const indices = new IndexArray(totalIndices);
+
+  const v = new THREE.Vector3();
+  const n = new THREE.Vector3();
+  const normalMat = new THREE.Matrix3();
+  const col = new THREE.Color();
+
+  let vOff = 0;
+  let iOff = 0;
+  for (let e = 0; e < entries.length; e++) {
+    const { geometry, matrix, color } = entries[e];
+    const posAttr = geometry.attributes.position;
+    const normAttr = geometry.attributes.normal;
+    const idxAttr = geometry.index;
+    const count = posAttr.count;
+
+    col.set(color);
+    normalMat.getNormalMatrix(matrix);
+
+    for (let i = 0; i < count; i++) {
+      const o = (vOff + i) * 3;
+      v.fromBufferAttribute(posAttr, i).applyMatrix4(matrix);
+      positions[o] = v.x;
+      positions[o + 1] = v.y;
+      positions[o + 2] = v.z;
+
+      if (normAttr) {
+        n.fromBufferAttribute(normAttr, i).applyMatrix3(normalMat).normalize();
+      } else {
+        n.set(0, 1, 0);
+      }
+      normals[o] = n.x;
+      normals[o + 1] = n.y;
+      normals[o + 2] = n.z;
+
+      colors[o] = col.r;
+      colors[o + 1] = col.g;
+      colors[o + 2] = col.b;
+    }
+
+    if (idxAttr) {
+      for (let k = 0; k < idxAttr.count; k++) {
+        indices[iOff++] = vOff + idxAttr.getX(k);
+      }
+    } else {
+      for (let k = 0; k < count; k++) {
+        indices[iOff++] = vOff + k;
+      }
+    }
+    vOff += count;
+  }
+
+  const merged = new THREE.BufferGeometry();
+  merged.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+  merged.setAttribute('normal', new THREE.BufferAttribute(normals, 3));
+  merged.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+  merged.setIndex(new THREE.BufferAttribute(indices, 1));
+  merged.computeBoundingBox();
+  merged.computeBoundingSphere();
+  return new THREE.Mesh(merged, material);
+}
+
+function mergeTexturedGeometries(entries, material) {
+  let totalVerts = 0;
+  let totalIndices = 0;
+  for (let e = 0; e < entries.length; e++) {
+    const geo = entries[e].geometry;
+    const pos = geo.attributes.position;
+    totalVerts += pos.count;
+    totalIndices += geo.index ? geo.index.count : pos.count;
+  }
+
+  const positions = new Float32Array(totalVerts * 3);
+  const normals = new Float32Array(totalVerts * 3);
+  const uvs = new Float32Array(totalVerts * 2);
+  const IndexArray = totalVerts > 65535 ? Uint32Array : Uint16Array;
+  const indices = new IndexArray(totalIndices);
+
+  const v = new THREE.Vector3();
+  const n = new THREE.Vector3();
+  const normalMat = new THREE.Matrix3();
+
+  let vOff = 0;
+  let iOff = 0;
+  for (let e = 0; e < entries.length; e++) {
+    const { geometry, matrix } = entries[e];
+    const posAttr = geometry.attributes.position;
+    const normAttr = geometry.attributes.normal;
+    const uvAttr = geometry.attributes.uv;
+    const idxAttr = geometry.index;
+    const count = posAttr.count;
+
+    normalMat.getNormalMatrix(matrix);
+
+    for (let i = 0; i < count; i++) {
+      const o = (vOff + i) * 3;
+      const uo = (vOff + i) * 2;
+      v.fromBufferAttribute(posAttr, i).applyMatrix4(matrix);
+      positions[o] = v.x;
+      positions[o + 1] = v.y;
+      positions[o + 2] = v.z;
+
+      if (normAttr) {
+        n.fromBufferAttribute(normAttr, i).applyMatrix3(normalMat).normalize();
+      } else {
+        n.set(0, 1, 0);
+      }
+      normals[o] = n.x;
+      normals[o + 1] = n.y;
+      normals[o + 2] = n.z;
+
+      if (uvAttr) {
+        uvs[uo] = uvAttr.getX(i);
+        uvs[uo + 1] = uvAttr.getY(i);
+      }
+    }
+
+    if (idxAttr) {
+      for (let k = 0; k < idxAttr.count; k++) {
+        indices[iOff++] = vOff + idxAttr.getX(k);
+      }
+    } else {
+      for (let k = 0; k < count; k++) {
+        indices[iOff++] = vOff + k;
+      }
+    }
+    vOff += count;
+  }
+
+  const merged = new THREE.BufferGeometry();
+  merged.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+  merged.setAttribute('normal', new THREE.BufferAttribute(normals, 3));
+  merged.setAttribute('uv', new THREE.BufferAttribute(uvs, 2));
+  merged.setIndex(new THREE.BufferAttribute(indices, 1));
+  merged.computeBoundingBox();
+  merged.computeBoundingSphere();
+  return new THREE.Mesh(merged, material);
 }
 
 function createWingPlaqueAtlas(artworks, anisotropy, isMobile = false) {
@@ -801,16 +1113,17 @@ function buildSpaceEnvironment(scene, isMobile = false) {
     side: THREE.BackSide,
     fog: false,
     depthWrite: false,
+    ...(isMobile ? { toneMapped: false } : {}),
   });
   const spaceDome = new THREE.Mesh(domeGeo, domeMat);
   spaceDome.renderOrder = 5;
   spaceGroup.add(spaceDome);
 
   const starSprite = createStarSpriteTexture();
-  const brightSprite = createBrightStarTexture();
+  const brightSprite = isMobile ? null : createBrightStarTexture();
 
-  // Layer 1: Multi-color 3D Starfield (scaled down on mobile for fill-rate)
-  const starCount = isMobile ? 220 : 2800;
+  // Layer 1: Multi-color 3D Starfield (on mobile merges bright stars into 1 Points draw call)
+  const starCount = isMobile ? 240 : 2800;
   const positions = new Float32Array(starCount * 3);
   const colors = new Float32Array(starCount * 3);
   const palette = [
@@ -833,7 +1146,7 @@ function buildSpaceEnvironment(scene, isMobile = false) {
     positions[i * 3 + 2] = r * Math.sin(phi) * Math.sin(theta);
 
     const col = palette[Math.floor(Math.random() * palette.length)];
-    const brightness = 0.65 + Math.random() * 0.35;
+    const brightness = (isMobile && i >= 220) ? 1.0 : (0.65 + Math.random() * 0.35);
     colors[i * 3] = col.r * brightness;
     colors[i * 3 + 1] = col.g * brightness;
     colors[i * 3 + 2] = col.b * brightness;
@@ -844,7 +1157,7 @@ function buildSpaceEnvironment(scene, isMobile = false) {
   starGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
 
   const starMat = new THREE.PointsMaterial({
-    size: 0.62,
+    size: isMobile ? 0.78 : 0.62,
     map: starSprite,
     vertexColors: true,
     transparent: true,
@@ -891,42 +1204,45 @@ function buildSpaceEnvironment(scene, isMobile = false) {
     spaceGroup.add(microStars);
   }
 
-  // Layer 3: Prominent bright stars with delicate diffraction spikes
-  const brightCount = isMobile ? 20 : 160;
-  const brightPos = new Float32Array(brightCount * 3);
-  const brightCols = new Float32Array(brightCount * 3);
-  for (let i = 0; i < brightCount; i++) {
-    const u = Math.random();
-    const v = Math.random();
-    const theta = 2 * Math.PI * u;
-    const phi = Math.acos(1 - v * 0.88);
-    const r = 105 + Math.random() * 65;
-    brightPos[i * 3] = r * Math.sin(phi) * Math.cos(theta);
-    brightPos[i * 3 + 1] = Math.abs(r * Math.cos(phi)) + 10;
-    brightPos[i * 3 + 2] = r * Math.sin(phi) * Math.sin(theta);
-    const col = palette[Math.floor(Math.random() * palette.length)];
-    brightCols[i * 3] = col.r;
-    brightCols[i * 3 + 1] = col.g;
-    brightCols[i * 3 + 2] = col.b;
+  // Layer 3: Prominent bright stars with delicate diffraction spikes (desktop only; merged on mobile)
+  let brightStars = null;
+  if (!isMobile) {
+    const brightCount = 160;
+    const brightPos = new Float32Array(brightCount * 3);
+    const brightCols = new Float32Array(brightCount * 3);
+    for (let i = 0; i < brightCount; i++) {
+      const u = Math.random();
+      const v = Math.random();
+      const theta = 2 * Math.PI * u;
+      const phi = Math.acos(1 - v * 0.88);
+      const r = 105 + Math.random() * 65;
+      brightPos[i * 3] = r * Math.sin(phi) * Math.cos(theta);
+      brightPos[i * 3 + 1] = Math.abs(r * Math.cos(phi)) + 10;
+      brightPos[i * 3 + 2] = r * Math.sin(phi) * Math.sin(theta);
+      const col = palette[Math.floor(Math.random() * palette.length)];
+      brightCols[i * 3] = col.r;
+      brightCols[i * 3 + 1] = col.g;
+      brightCols[i * 3 + 2] = col.b;
+    }
+    const brightGeo = new THREE.BufferGeometry();
+    brightGeo.setAttribute('position', new THREE.BufferAttribute(brightPos, 3));
+    brightGeo.setAttribute('color', new THREE.BufferAttribute(brightCols, 3));
+    brightStars = new THREE.Points(
+      brightGeo,
+      new THREE.PointsMaterial({
+        size: 2.1,
+        map: brightSprite,
+        vertexColors: true,
+        transparent: true,
+        opacity: 0.96,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+        fog: false,
+        sizeAttenuation: true,
+      })
+    );
+    spaceGroup.add(brightStars);
   }
-  const brightGeo = new THREE.BufferGeometry();
-  brightGeo.setAttribute('position', new THREE.BufferAttribute(brightPos, 3));
-  brightGeo.setAttribute('color', new THREE.BufferAttribute(brightCols, 3));
-  const brightStars = new THREE.Points(
-    brightGeo,
-    new THREE.PointsMaterial({
-      size: 2.1,
-      map: brightSprite,
-      vertexColors: true,
-      transparent: true,
-      opacity: 0.96,
-      blending: THREE.AdditiveBlending,
-      depthWrite: false,
-      fog: false,
-      sizeAttenuation: true,
-    })
-  );
-  spaceGroup.add(brightStars);
 
   // Detailed Gas Giant Planet with realistic terminator shading & atmospheric Fresnel rim glow
   const pW = isMobile ? 512 : 1024;
@@ -1058,7 +1374,7 @@ function buildSpaceEnvironment(scene, isMobile = false) {
   const shootingGeoV = new THREE.PlaneGeometry(14, 0.48);
   shootingGeoV.rotateY(-Math.PI / 2);
 
-  const shootingCount = isMobile ? 2 : 4;
+  const shootingCount = isMobile ? 1 : 4;
   for (let i = 0; i < shootingCount; i++) {
     const mat = new THREE.MeshBasicMaterial({
       map: shootingTex,
@@ -1113,9 +1429,11 @@ function buildSpaceEnvironment(scene, isMobile = false) {
     spaceDome.rotation.y += dt * 0.0025;
     starField.rotation.y += dt * 0.012;
     if (microStars) microStars.rotation.y += dt * 0.007;
-    brightStars.rotation.y += dt * 0.015;
-    brightStars.material.opacity = 0.74 + Math.sin(elapsed * 2.2) * 0.22;
-    brightStars.material.size = 2.0 + Math.sin(elapsed * 3.1) * 0.32;
+    if (brightStars) {
+      brightStars.rotation.y += dt * 0.015;
+      brightStars.material.opacity = 0.74 + Math.sin(elapsed * 2.2) * 0.22;
+      brightStars.material.size = 2.0 + Math.sin(elapsed * 3.1) * 0.32;
+    }
 
     planet.rotation.y += dt * 0.045;
     ring.rotation.z += dt * 0.02;
@@ -1394,19 +1712,25 @@ export function buildMuseum(scene, exhibitionData, onTextureProgress, options = 
   const spaceEnv = buildSpaceEnvironment(scene, isMobile);
 
   // --- Realistic Dark Gallery Lighting ---
-  if (isMobile) {
-    scene.add(new THREE.AmbientLight(0xd8e0ee, 0.52));
-  }
-  const hemiLight = new THREE.HemisphereLight(0x88a4d4, 0x1e1d1a, isMobile ? 0.78 : 0.44);
+  const hemiLight = new THREE.HemisphereLight(
+    isMobile ? 0xa8c0e8 : 0x88a4d4,
+    isMobile ? 0x36322c : 0x1e1d1a,
+    isMobile ? 1.35 : 0.44
+  );
   scene.add(hemiLight);
 
-  const dirLight = new THREE.DirectionalLight(0xffedd0, isMobile ? 0.38 : 0.22);
+  const dirLight = new THREE.DirectionalLight(
+    isMobile ? 0xfff1d8 : 0xffedd0,
+    isMobile ? 0.72 : 0.22
+  );
   dirLight.position.set(14, 28, 16);
   scene.add(dirLight);
 
-  const rotundaLight = new THREE.PointLight(0xffdfb0, isMobile ? 1.05 : 0.95, isMobile ? 42 : 36, 1.2);
-  rotundaLight.position.set(0, 7.6, 0);
-  scene.add(rotundaLight);
+  if (!isMobile) {
+    const rotundaLight = new THREE.PointLight(0xffdfb0, 0.95, 36, 1.2);
+    rotundaLight.position.set(0, 7.6, 0);
+    scene.add(rotundaLight);
+  }
 
   // Dedicated warm spotlight shining onto the central rotating Biresku Logo (desktop only)
   if (!isMobile) {
@@ -1440,51 +1764,124 @@ export function buildMuseum(scene, exhibitionData, onTextureProgress, options = 
   scene.add(rotundaGroup);
   const rotSeg = isMobile ? 24 : 48;
   const sculptSeg = isMobile ? 28 : 64;
+  const _rotInstObj = new THREE.Object3D();
+  const rotundaLambertEntries = [];
+  const rotundaSignEntries = [];
+  const globalGlassEntries = [];
+  const globalLambertEntries = [];
+  const globalLensMatrices = [];
+  const mobileLambertMat = isMobile
+    ? new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide })
+    : null;
+  const sharedSignAtlas = isMobile
+    ? createSharedSignAtlas(exhibitionData.wings, 'BİRESKU SANAL SANAT GALERİSİ', anisotropy)
+    : null;
+  const sharedSignAtlasMat = sharedSignAtlas
+    ? new THREE.MeshBasicMaterial({ map: sharedSignAtlas.tex, toneMapped: false })
+    : null;
+  const sharedPlaqueAtlas = isMobile
+    ? createSharedPlaqueAtlas(exhibitionData.artworks, anisotropy, options.maxTextureSize || 4096)
+    : null;
+  const sharedPlaqueMat = sharedPlaqueAtlas
+    ? new THREE.MeshBasicMaterial({ map: sharedPlaqueAtlas.tex, toneMapped: false })
+    : null;
 
   // Rotunda Ceiling with circular oculus cutout
-  const rotCeiling = new THREE.Mesh(createRotundaCeilingGeometry(), ceilingMat);
-  rotCeiling.position.set(0, ROTUNDA_HEIGHT, 0);
-  rotCeiling.rotation.x = Math.PI / 2;
-  rotundaGroup.add(rotCeiling);
-
-  // Oculus recessed reveal cylinder + brass frame + glass + mullions
-  const oculusReveal = new THREE.Mesh(
-    new THREE.CylinderGeometry(7.2, 7.2, 0.5, rotSeg, 1, true),
-    cofferBeamMat
-  );
-  oculusReveal.material.side = THREE.DoubleSide;
-  oculusReveal.position.set(0, ROTUNDA_HEIGHT + 0.25, 0);
-  rotundaGroup.add(oculusReveal);
-
-  const rotSkylightGlass = new THREE.Mesh(new THREE.CircleGeometry(7.2, rotSeg), skylightGlassMat);
-  rotSkylightGlass.position.set(0, ROTUNDA_HEIGHT + 0.45, 0);
-  rotSkylightGlass.rotation.x = Math.PI / 2;
-  rotundaGroup.add(rotSkylightGlass);
-
-  const rotSkylightRing = new THREE.Mesh(new THREE.RingGeometry(7.2, 7.65, rotSeg), brassMat);
-  rotSkylightRing.position.set(0, ROTUNDA_HEIGHT - 0.02, 0);
-  rotSkylightRing.rotation.x = Math.PI / 2;
-  rotundaGroup.add(rotSkylightRing);
-
-  // Architectural radial & concentric glass mullions on the oculus (radial mullions instanced)
-  const rotMullionInst = new THREE.InstancedMesh(new THREE.BoxGeometry(14.35, 0.06, 0.08), mullionMat, 6);
-  const _rotInstObj = new THREE.Object3D();
-  for (let i = 0; i < 6; i++) {
-    _rotInstObj.position.set(0, ROTUNDA_HEIGHT + 0.42, 0);
-    _rotInstObj.rotation.set(0, (i * Math.PI) / 6, 0);
+  const rotCeilingGeo = createRotundaCeilingGeometry();
+  if (isMobile) {
+    _rotInstObj.position.set(0, ROTUNDA_HEIGHT, 0);
+    _rotInstObj.rotation.set(Math.PI / 2, 0, 0);
     _rotInstObj.scale.set(1, 1, 1);
     _rotInstObj.updateMatrix();
-    rotMullionInst.setMatrixAt(i, _rotInstObj.matrix);
+    rotundaLambertEntries.push({ geometry: rotCeilingGeo, matrix: _rotInstObj.matrix.clone(), color: 0x323848 });
+  } else {
+    const rotCeiling = new THREE.Mesh(rotCeilingGeo, ceilingMat);
+    rotCeiling.position.set(0, ROTUNDA_HEIGHT, 0);
+    rotCeiling.rotation.x = Math.PI / 2;
+    rotundaGroup.add(rotCeiling);
   }
-  rotMullionInst.instanceMatrix.needsUpdate = true;
-  rotundaGroup.add(rotMullionInst);
 
-  const innerGlassRing = new THREE.Mesh(new THREE.TorusGeometry(3.6, 0.045, isMobile ? 6 : 10, rotSeg), mullionMat);
-  innerGlassRing.position.set(0, ROTUNDA_HEIGHT + 0.42, 0);
-  innerGlassRing.rotation.x = Math.PI / 2;
-  rotundaGroup.add(innerGlassRing);
+  // Oculus recessed reveal cylinder + brass frame + glass + mullions
+  const oculusRevealGeo = new THREE.CylinderGeometry(7.2, 7.2, 0.5, rotSeg, 1, true);
+  if (isMobile) {
+    _rotInstObj.position.set(0, ROTUNDA_HEIGHT + 0.25, 0);
+    _rotInstObj.rotation.set(0, 0, 0);
+    _rotInstObj.scale.set(1, 1, 1);
+    _rotInstObj.updateMatrix();
+    rotundaLambertEntries.push({ geometry: oculusRevealGeo, matrix: _rotInstObj.matrix.clone(), color: 0x282d3a });
+  } else {
+    const oculusReveal = new THREE.Mesh(oculusRevealGeo, cofferBeamMat);
+    oculusReveal.material.side = THREE.DoubleSide;
+    oculusReveal.position.set(0, ROTUNDA_HEIGHT + 0.25, 0);
+    rotundaGroup.add(oculusReveal);
+  }
 
-  // 4 Chamfered Corner Walls + Baseboards (instanced)
+  const rotSkylightGlassGeo = new THREE.CircleGeometry(7.2, rotSeg);
+  if (isMobile) {
+    _rotInstObj.position.set(0, ROTUNDA_HEIGHT + 0.45, 0);
+    _rotInstObj.rotation.set(Math.PI / 2, 0, 0);
+    _rotInstObj.scale.set(1, 1, 1);
+    _rotInstObj.updateMatrix();
+    globalGlassEntries.push({ geometry: rotSkylightGlassGeo, matrix: _rotInstObj.matrix.clone() });
+  } else {
+    const rotSkylightGlass = new THREE.Mesh(rotSkylightGlassGeo, skylightGlassMat);
+    rotSkylightGlass.position.set(0, ROTUNDA_HEIGHT + 0.45, 0);
+    rotSkylightGlass.rotation.x = Math.PI / 2;
+    rotundaGroup.add(rotSkylightGlass);
+  }
+
+  const rotSkylightRingGeo = new THREE.RingGeometry(7.2, 7.65, rotSeg);
+  if (isMobile) {
+    _rotInstObj.position.set(0, ROTUNDA_HEIGHT - 0.02, 0);
+    _rotInstObj.rotation.set(Math.PI / 2, 0, 0);
+    _rotInstObj.scale.set(1, 1, 1);
+    _rotInstObj.updateMatrix();
+    rotundaLambertEntries.push({ geometry: rotSkylightRingGeo, matrix: _rotInstObj.matrix.clone(), color: 0xd4aa62 });
+  } else {
+    const rotSkylightRing = new THREE.Mesh(rotSkylightRingGeo, brassMat);
+    rotSkylightRing.position.set(0, ROTUNDA_HEIGHT - 0.02, 0);
+    rotSkylightRing.rotation.x = Math.PI / 2;
+    rotundaGroup.add(rotSkylightRing);
+  }
+
+  // Architectural radial & concentric glass mullions on the oculus
+  const rotMullionGeo = new THREE.BoxGeometry(14.35, 0.06, 0.08);
+  if (isMobile) {
+    for (let i = 0; i < 6; i++) {
+      _rotInstObj.position.set(0, ROTUNDA_HEIGHT + 0.42, 0);
+      _rotInstObj.rotation.set(0, (i * Math.PI) / 6, 0);
+      _rotInstObj.scale.set(1, 1, 1);
+      _rotInstObj.updateMatrix();
+      rotundaLambertEntries.push({ geometry: rotMullionGeo, matrix: _rotInstObj.matrix.clone(), color: 0x4c505e });
+    }
+  } else {
+    const rotMullionInst = new THREE.InstancedMesh(rotMullionGeo, mullionMat, 6);
+    for (let i = 0; i < 6; i++) {
+      _rotInstObj.position.set(0, ROTUNDA_HEIGHT + 0.42, 0);
+      _rotInstObj.rotation.set(0, (i * Math.PI) / 6, 0);
+      _rotInstObj.scale.set(1, 1, 1);
+      _rotInstObj.updateMatrix();
+      rotMullionInst.setMatrixAt(i, _rotInstObj.matrix);
+    }
+    rotMullionInst.instanceMatrix.needsUpdate = true;
+    rotundaGroup.add(rotMullionInst);
+  }
+
+  const innerGlassRingGeo = new THREE.TorusGeometry(3.6, 0.045, isMobile ? 6 : 10, rotSeg);
+  if (isMobile) {
+    _rotInstObj.position.set(0, ROTUNDA_HEIGHT + 0.42, 0);
+    _rotInstObj.rotation.set(Math.PI / 2, 0, 0);
+    _rotInstObj.scale.set(1, 1, 1);
+    _rotInstObj.updateMatrix();
+    rotundaLambertEntries.push({ geometry: innerGlassRingGeo, matrix: _rotInstObj.matrix.clone(), color: 0x4c505e });
+  } else {
+    const innerGlassRing = new THREE.Mesh(innerGlassRingGeo, mullionMat);
+    innerGlassRing.position.set(0, ROTUNDA_HEIGHT + 0.42, 0);
+    innerGlassRing.rotation.x = Math.PI / 2;
+    rotundaGroup.add(innerGlassRing);
+  }
+
+  // 4 Chamfered Corner Walls + Baseboards
   const cornerLen = Math.hypot(6, 6) + 0.4;
   const cornerCoords = [
     { x: 11, z: -11, ry: -Math.PI / 4 },
@@ -1492,75 +1889,117 @@ export function buildMuseum(scene, exhibitionData, onTextureProgress, options = 
     { x: -11, z: 11, ry: -Math.PI / 4 },
     { x: -11, z: -11, ry: Math.PI / 4 },
   ];
-  const cornerWallInst = new THREE.InstancedMesh(new THREE.BoxGeometry(cornerLen, ROTUNDA_HEIGHT, 0.5), wallMat, 4);
-  const cornerBaseInst = new THREE.InstancedMesh(new THREE.BoxGeometry(cornerLen, 0.22, 0.58), baseboardMat, 4);
+  const cornerWallGeo = new THREE.BoxGeometry(cornerLen, ROTUNDA_HEIGHT, 0.5);
+  const cornerWallInst = isMobile ? null : new THREE.InstancedMesh(cornerWallGeo, wallMat, 4);
+  const cornerBaseGeo = new THREE.BoxGeometry(cornerLen, 0.22, 0.58);
+  const cornerBaseInst = isMobile ? null : new THREE.InstancedMesh(cornerBaseGeo, baseboardMat, 4);
   for (let i = 0; i < cornerCoords.length; i++) {
     const c = cornerCoords[i];
     _rotInstObj.position.set(c.x, ROTUNDA_HEIGHT / 2, c.z);
     _rotInstObj.rotation.set(0, c.ry, 0);
+    _rotInstObj.scale.set(1, 1, 1);
     _rotInstObj.updateMatrix();
-    cornerWallInst.setMatrixAt(i, _rotInstObj.matrix);
+    if (isMobile) {
+      rotundaLambertEntries.push({ geometry: cornerWallGeo, matrix: _rotInstObj.matrix.clone(), color: 0x262a34 });
+    } else {
+      cornerWallInst.setMatrixAt(i, _rotInstObj.matrix);
+    }
 
     _rotInstObj.position.set(c.x, 0.11, c.z);
     _rotInstObj.updateMatrix();
-    cornerBaseInst.setMatrixAt(i, _rotInstObj.matrix);
+    if (isMobile) {
+      rotundaLambertEntries.push({ geometry: cornerBaseGeo, matrix: _rotInstObj.matrix.clone(), color: 0x1e222c });
+    } else {
+      cornerBaseInst.setMatrixAt(i, _rotInstObj.matrix);
+    }
   }
-  cornerWallInst.instanceMatrix.needsUpdate = true;
-  cornerBaseInst.instanceMatrix.needsUpdate = true;
-  rotundaGroup.add(cornerWallInst, cornerBaseInst);
-  occluderMeshes.push(cornerWallInst);
+  if (!isMobile) {
+    cornerWallInst.instanceMatrix.needsUpdate = true;
+    cornerBaseInst.instanceMatrix.needsUpdate = true;
+    rotundaGroup.add(cornerWallInst, cornerBaseInst);
+    occluderMeshes.push(cornerWallInst);
+  }
 
-  // 8 Architectural Columns framing the 4 Wing Portals (instanced)
+  // 8 Architectural Columns framing the 4 Wing Portals
   const colPositions = [
     [7.8, -13.6], [-7.8, -13.6],
     [7.8, 13.6],  [-7.8, 13.6],
     [13.6, 7.8],  [13.6, -7.8],
     [-13.6, 7.8], [-13.6, -7.8],
   ];
-  const colShaftInst = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.42, 0.46, ROTUNDA_HEIGHT - 0.3, isMobile ? 16 : 24), travertineMat, 8);
-  const colBaseInst = new THREE.InstancedMesh(new THREE.BoxGeometry(1.15, 0.35, 1.15), baseboardMat, 8);
-  const colCapInst = new THREE.InstancedMesh(new THREE.BoxGeometry(1.15, 0.28, 1.15), cofferBeamMat, 8);
+  const colShaftGeo = new THREE.CylinderGeometry(0.42, 0.46, ROTUNDA_HEIGHT - 0.3, isMobile ? 16 : 24);
+  const colBaseGeo = new THREE.BoxGeometry(1.15, 0.35, 1.15);
+  const colCapGeo = new THREE.BoxGeometry(1.15, 0.28, 1.15);
+  const colShaftInst = isMobile ? null : new THREE.InstancedMesh(colShaftGeo, travertineMat, 8);
+  const colBaseInst = isMobile ? null : new THREE.InstancedMesh(colBaseGeo, baseboardMat, 8);
+  const colCapInst = isMobile ? null : new THREE.InstancedMesh(colCapGeo, cofferBeamMat, 8);
   _rotInstObj.rotation.set(0, 0, 0);
+  _rotInstObj.scale.set(1, 1, 1);
   for (let i = 0; i < colPositions.length; i++) {
     const [cx, cz] = colPositions[i];
     _rotInstObj.position.set(cx, ROTUNDA_HEIGHT / 2, cz);
     _rotInstObj.updateMatrix();
-    colShaftInst.setMatrixAt(i, _rotInstObj.matrix);
+    if (isMobile) {
+      rotundaLambertEntries.push({ geometry: colShaftGeo, matrix: _rotInstObj.matrix.clone(), color: 0x3a3e4a });
+    } else {
+      colShaftInst.setMatrixAt(i, _rotInstObj.matrix);
+    }
 
     _rotInstObj.position.set(cx, 0.175, cz);
     _rotInstObj.updateMatrix();
-    colBaseInst.setMatrixAt(i, _rotInstObj.matrix);
+    if (isMobile) {
+      rotundaLambertEntries.push({ geometry: colBaseGeo, matrix: _rotInstObj.matrix.clone(), color: 0x1e222c });
+    } else {
+      colBaseInst.setMatrixAt(i, _rotInstObj.matrix);
+    }
 
     _rotInstObj.position.set(cx, ROTUNDA_HEIGHT - 0.14, cz);
     _rotInstObj.updateMatrix();
-    colCapInst.setMatrixAt(i, _rotInstObj.matrix);
+    if (isMobile) {
+      rotundaLambertEntries.push({ geometry: colCapGeo, matrix: _rotInstObj.matrix.clone(), color: 0x282d3a });
+    } else {
+      colCapInst.setMatrixAt(i, _rotInstObj.matrix);
+    }
 
     colliders.push({ minX: cx - 0.75, maxX: cx + 0.75, minZ: cz - 0.75, maxZ: cz + 0.75 });
   }
-  colShaftInst.instanceMatrix.needsUpdate = true;
-  colBaseInst.instanceMatrix.needsUpdate = true;
-  colCapInst.instanceMatrix.needsUpdate = true;
-  rotundaGroup.add(colShaftInst, colBaseInst, colCapInst);
-  occluderMeshes.push(colShaftInst);
+  if (!isMobile) {
+    colShaftInst.instanceMatrix.needsUpdate = true;
+    colBaseInst.instanceMatrix.needsUpdate = true;
+    colCapInst.instanceMatrix.needsUpdate = true;
+    rotundaGroup.add(colShaftInst, colBaseInst, colCapInst);
+    occluderMeshes.push(colShaftInst);
+  }
 
-  // 4 Minimalist Indoor Gallery Planters / Olive Trees in Rotunda Corners (instanced)
+  // 4 Minimalist Indoor Gallery Planters / Olive Trees in Rotunda Corners
   const planterPositions = [
     [9.8, -9.8], [9.8, 9.8], [-9.8, 9.8], [-9.8, -9.8],
   ];
-  const potInst = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.55, 0.45, 0.72, isMobile ? 14 : 24), travertineMat, 4);
-  const trunkInst = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.06, 0.09, 1.35, isMobile ? 8 : 12), oakFrameMat, 4);
-  const crownInst = new THREE.InstancedMesh(new THREE.DodecahedronGeometry(1, isMobile ? 0 : 1), foliageMat, 12);
+  const potGeo = new THREE.CylinderGeometry(0.55, 0.45, 0.72, isMobile ? 14 : 24);
+  const trunkGeo = new THREE.CylinderGeometry(0.06, 0.09, 1.35, isMobile ? 8 : 12);
+  const crownGeo = new THREE.DodecahedronGeometry(1, isMobile ? 0 : 1);
+  const potInst = isMobile ? null : new THREE.InstancedMesh(potGeo, travertineMat, 4);
+  const trunkInst = isMobile ? null : new THREE.InstancedMesh(trunkGeo, oakFrameMat, 4);
+  const crownInst = isMobile ? null : new THREE.InstancedMesh(crownGeo, foliageMat, 12);
   let crownIdx = 0;
   for (let i = 0; i < planterPositions.length; i++) {
     const [px, pz] = planterPositions[i];
     _rotInstObj.position.set(px, 0.36, pz);
     _rotInstObj.scale.set(1, 1, 1);
     _rotInstObj.updateMatrix();
-    potInst.setMatrixAt(i, _rotInstObj.matrix);
+    if (isMobile) {
+      rotundaLambertEntries.push({ geometry: potGeo, matrix: _rotInstObj.matrix.clone(), color: 0x3a3e4a });
+    } else {
+      potInst.setMatrixAt(i, _rotInstObj.matrix);
+    }
 
     _rotInstObj.position.set(px, 1.35, pz);
     _rotInstObj.updateMatrix();
-    trunkInst.setMatrixAt(i, _rotInstObj.matrix);
+    if (isMobile) {
+      globalLambertEntries.push({ geometry: trunkGeo, matrix: _rotInstObj.matrix.clone(), color: 0x4a3829 });
+    } else {
+      trunkInst.setMatrixAt(i, _rotInstObj.matrix);
+    }
 
     const crowns = [
       [0, 2.2, 0, 0.62],
@@ -1571,60 +2010,134 @@ export function buildMuseum(scene, exhibitionData, onTextureProgress, options = 
       _rotInstObj.position.set(px + ox, oy, pz + oz);
       _rotInstObj.scale.set(r, r, r);
       _rotInstObj.updateMatrix();
-      crownInst.setMatrixAt(crownIdx++, _rotInstObj.matrix);
+      if (isMobile) {
+        rotundaLambertEntries.push({ geometry: crownGeo, matrix: _rotInstObj.matrix.clone(), color: 0x4c6344 });
+      } else {
+        crownInst.setMatrixAt(crownIdx++, _rotInstObj.matrix);
+      }
     }
 
     colliders.push({ minX: px - 0.85, maxX: px + 0.85, minZ: pz - 0.85, maxZ: pz + 0.85 });
   }
-  potInst.instanceMatrix.needsUpdate = true;
-  trunkInst.instanceMatrix.needsUpdate = true;
-  crownInst.instanceMatrix.needsUpdate = true;
-  rotundaGroup.add(potInst, trunkInst, crownInst);
+  if (!isMobile) {
+    potInst.instanceMatrix.needsUpdate = true;
+    trunkInst.instanceMatrix.needsUpdate = true;
+    crownInst.instanceMatrix.needsUpdate = true;
+    rotundaGroup.add(potInst, trunkInst, crownInst);
+  }
 
   // Central Monumental Plinth + Rotating Biresku Logo Emblem
-  const plinthBase = new THREE.Mesh(new THREE.CylinderGeometry(2.05, 2.25, 1.1, isMobile ? 24 : 40), travertineMat);
-  plinthBase.position.set(0, 0.55, 0);
-  rotundaGroup.add(plinthBase);
-  occluderMeshes.push(plinthBase);
+  const plinthBaseGeo = new THREE.CylinderGeometry(2.05, 2.25, 1.1, isMobile ? 24 : 40);
+  if (isMobile) {
+    _rotInstObj.position.set(0, 0.55, 0);
+    _rotInstObj.rotation.set(0, 0, 0);
+    _rotInstObj.scale.set(1, 1, 1);
+    _rotInstObj.updateMatrix();
+    rotundaLambertEntries.push({ geometry: plinthBaseGeo, matrix: _rotInstObj.matrix.clone(), color: 0x3a3e4a });
+  } else {
+    const plinthBase = new THREE.Mesh(plinthBaseGeo, travertineMat);
+    plinthBase.position.set(0, 0.55, 0);
+    rotundaGroup.add(plinthBase);
+    occluderMeshes.push(plinthBase);
+  }
 
-  const plinthRing = new THREE.Mesh(new THREE.CylinderGeometry(2.08, 2.08, 0.08, isMobile ? 24 : 40), brassMat);
-  plinthRing.position.set(0, 1.09, 0);
-  rotundaGroup.add(plinthRing);
+  const plinthRingGeo = new THREE.CylinderGeometry(2.08, 2.08, 0.08, isMobile ? 24 : 40);
+  if (isMobile) {
+    _rotInstObj.position.set(0, 1.09, 0);
+    _rotInstObj.rotation.set(0, 0, 0);
+    _rotInstObj.scale.set(1, 1, 1);
+    _rotInstObj.updateMatrix();
+    rotundaLambertEntries.push({ geometry: plinthRingGeo, matrix: _rotInstObj.matrix.clone(), color: 0xd4aa62 });
+  } else {
+    const plinthRing = new THREE.Mesh(plinthRingGeo, brassMat);
+    plinthRing.position.set(0, 1.09, 0);
+    rotundaGroup.add(plinthRing);
+  }
 
   const sculptureGroup = new THREE.Group();
   sculptureGroup.position.set(0, 2.54, 0);
 
-  // Sleek brass pedestal stem connecting plinth (y=1.09 -> local -1.45) cleanly to bottom of medallion (local -0.84)
-  const stemMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.11, 0.66, isMobile ? 12 : 24), brassMat);
-  stemMesh.position.set(0, -1.14, 0);
-  sculptureGroup.add(stemMesh);
-
-  // Outer & Inner Kinetic Gimbal Brass Rings
-  const outerHalo = new THREE.Mesh(new THREE.TorusGeometry(1.28, 0.04, isMobile ? 10 : 18, sculptSeg), brassMat);
-  sculptureGroup.add(outerHalo);
-
-  const innerHalo = new THREE.Mesh(new THREE.TorusGeometry(1.06, 0.024, isMobile ? 8 : 16, sculptSeg), brassMat);
-  innerHalo.rotation.x = Math.PI / 5;
-  sculptureGroup.add(innerHalo);
-
-  // Orbiting 3D golden sculptural spheres
-  const orbRing = new THREE.Group();
+  const stemGeo = new THREE.CylinderGeometry(0.06, 0.11, 0.66, isMobile ? 12 : 24);
+  const outerHaloGeo = new THREE.TorusGeometry(1.28, 0.04, isMobile ? 10 : 18, sculptSeg);
+  const innerHaloGeo = new THREE.TorusGeometry(1.06, 0.024, isMobile ? 8 : 16, sculptSeg);
   const orbGeo = new THREE.SphereGeometry(0.048, isMobile ? 8 : 16, isMobile ? 8 : 16);
-  for (let i = 0; i < 4; i++) {
-    const ang = (i * Math.PI) / 2;
-    const orb = new THREE.Mesh(orbGeo, brassMat);
-    orb.position.set(Math.cos(ang) * 1.06, Math.sin(ang) * 1.06, 0);
-    orbRing.add(orb);
+  const medallionCoreGeo = new THREE.CylinderGeometry(0.84, 0.84, 0.09, sculptSeg);
+  const medallionRimGeo = new THREE.TorusGeometry(0.84, 0.052, isMobile ? 10 : 20, sculptSeg);
+
+  let outerHalo = null;
+  let innerHalo = null;
+  let orbRing = null;
+  if (isMobile) {
+    const brassEntries = [];
+    const _sObj = new THREE.Object3D();
+
+    _sObj.position.set(0, -1.14, 0);
+    _sObj.rotation.set(0, 0, 0);
+    _sObj.scale.set(1, 1, 1);
+    _sObj.updateMatrix();
+    brassEntries.push({ geometry: stemGeo, matrix: _sObj.matrix.clone(), color: 0xd4aa62 });
+
+    _sObj.position.set(0, 0, 0);
+    _sObj.rotation.set(0, 0, 0);
+    _sObj.updateMatrix();
+    brassEntries.push({ geometry: outerHaloGeo, matrix: _sObj.matrix.clone(), color: 0xd4aa62 });
+    brassEntries.push({ geometry: medallionRimGeo, matrix: _sObj.matrix.clone(), color: 0xd4aa62 });
+
+    _sObj.rotation.set(Math.PI / 5, 0, 0);
+    _sObj.updateMatrix();
+    brassEntries.push({ geometry: innerHaloGeo, matrix: _sObj.matrix.clone(), color: 0xd4aa62 });
+
+    for (let i = 0; i < 4; i++) {
+      const ang = (i * Math.PI) / 2;
+      _sObj.position.set(Math.cos(ang) * 1.06, Math.sin(ang) * 1.06, 0);
+      _sObj.rotation.set(0, 0, 0);
+      _sObj.updateMatrix();
+      brassEntries.push({ geometry: orbGeo, matrix: _sObj.matrix.clone(), color: 0xd4aa62 });
+    }
+
+    _sObj.position.set(0, 0, 0);
+    _sObj.rotation.set(Math.PI / 2, 0, 0);
+    _sObj.updateMatrix();
+    brassEntries.push({ geometry: medallionCoreGeo, matrix: _sObj.matrix.clone(), color: 0xd4aa62 });
+
+    sculptureGroup.add(mergeUntexturedGeometriesToVertexColoredMesh(brassEntries, mobileLambertMat));
+  } else {
+    // Sleek brass pedestal stem connecting plinth (y=1.09 -> local -1.45) cleanly to bottom of medallion (local -0.84)
+    const stemMesh = new THREE.Mesh(stemGeo, brassMat);
+    stemMesh.position.set(0, -1.14, 0);
+    sculptureGroup.add(stemMesh);
+
+    // Outer & Inner Kinetic Gimbal Brass Rings
+    outerHalo = new THREE.Mesh(outerHaloGeo, brassMat);
+    sculptureGroup.add(outerHalo);
+
+    innerHalo = new THREE.Mesh(innerHaloGeo, brassMat);
+    innerHalo.rotation.x = Math.PI / 5;
+    sculptureGroup.add(innerHalo);
+
+    // Orbiting 3D golden sculptural spheres (instanced)
+    orbRing = new THREE.Group();
+    const orbInst = new THREE.InstancedMesh(orbGeo, brassMat, 4);
+    const _orbObj = new THREE.Object3D();
+    for (let i = 0; i < 4; i++) {
+      const ang = (i * Math.PI) / 2;
+      _orbObj.position.set(Math.cos(ang) * 1.06, Math.sin(ang) * 1.06, 0);
+      _orbObj.updateMatrix();
+      orbInst.setMatrixAt(i, _orbObj.matrix);
+    }
+    orbInst.instanceMatrix.needsUpdate = true;
+    orbInst.computeBoundingSphere();
+    orbRing.add(orbInst);
+    sculptureGroup.add(orbRing);
+
+    // Circular Sculpted Brass Medallion Core (Round, NOT square)
+    const medallionCore = new THREE.Mesh(medallionCoreGeo, brassMat);
+    medallionCore.rotation.x = Math.PI / 2;
+    sculptureGroup.add(medallionCore);
+
+    const medallionRim = new THREE.Mesh(medallionRimGeo, brassMat);
+    sculptureGroup.add(medallionRim);
   }
-  sculptureGroup.add(orbRing);
-
-  // Circular Sculpted Brass Medallion Core (Round, NOT square)
-  const medallionCore = new THREE.Mesh(new THREE.CylinderGeometry(0.84, 0.84, 0.09, sculptSeg), brassMat);
-  medallionCore.rotation.x = Math.PI / 2;
-  sculptureGroup.add(medallionCore);
-
-  const medallionRim = new THREE.Mesh(new THREE.TorusGeometry(0.84, 0.052, isMobile ? 10 : 20, sculptSeg), brassMat);
-  sculptureGroup.add(medallionRim);
 
   const logoTex = createBireskuFallbackLogoTexture(anisotropy);
   const logoFaceMat = makeMat({
@@ -1636,14 +2149,30 @@ export function buildMuseum(scene, exhibitionData, onTextureProgress, options = 
     alphaTest: 0.05,
   });
 
-  const logoFront = new THREE.Mesh(new THREE.CircleGeometry(0.81, sculptSeg), logoFaceMat);
-  logoFront.position.set(0, 0, 0.048);
-  sculptureGroup.add(logoFront);
+  const logoCircleGeo = new THREE.CircleGeometry(0.81, sculptSeg);
+  if (isMobile) {
+    const _lObj = new THREE.Object3D();
+    _lObj.position.set(0, 0, 0.048);
+    _lObj.rotation.set(0, 0, 0);
+    _lObj.updateMatrix();
+    const mFront = _lObj.matrix.clone();
+    _lObj.position.set(0, 0, -0.048);
+    _lObj.rotation.set(0, Math.PI, 0);
+    _lObj.updateMatrix();
+    sculptureGroup.add(mergeTexturedGeometries([
+      { geometry: logoCircleGeo, matrix: mFront },
+      { geometry: logoCircleGeo, matrix: _lObj.matrix.clone() },
+    ], logoFaceMat));
+  } else {
+    const logoFront = new THREE.Mesh(logoCircleGeo, logoFaceMat);
+    logoFront.position.set(0, 0, 0.048);
+    sculptureGroup.add(logoFront);
 
-  const logoBack = new THREE.Mesh(new THREE.CircleGeometry(0.81, sculptSeg), logoFaceMat);
-  logoBack.position.set(0, 0, -0.048);
-  logoBack.rotation.y = Math.PI;
-  sculptureGroup.add(logoBack);
+    const logoBack = new THREE.Mesh(logoCircleGeo, logoFaceMat);
+    logoBack.position.set(0, 0, -0.048);
+    logoBack.rotation.y = Math.PI;
+    sculptureGroup.add(logoBack);
+  }
 
   // Load sculpted circular medallion & relief bump map asynchronously
   const logoLoader = new THREE.TextureLoader();
@@ -1654,8 +2183,10 @@ export function buildMuseum(scene, exhibitionData, onTextureProgress, options = 
       tex.anisotropy = anisotropy;
       tex.generateMipmaps = true;
       tex.minFilter = THREE.LinearMipmapLinearFilter;
+      const oldMap = logoFaceMat.map;
       logoFaceMat.map = tex;
       logoFaceMat.needsUpdate = true;
+      if (oldMap && oldMap !== tex) oldMap.dispose();
     },
     undefined,
     () => {}
@@ -1676,49 +2207,75 @@ export function buildMuseum(scene, exhibitionData, onTextureProgress, options = 
   function updateSculpture(dt, elapsed) {
     sculptureGroup.rotation.y += dt * 0.42;
     sculptureGroup.position.y = 2.54 + Math.sin(elapsed * 1.35) * 0.055;
-    outerHalo.rotation.y += dt * 0.55;
-    outerHalo.rotation.x = Math.sin(elapsed * 0.7) * 0.24;
-    innerHalo.rotation.x += dt * 0.78;
-    innerHalo.rotation.z += dt * 0.42;
-    orbRing.rotation.z -= dt * 0.85;
-    orbRing.rotation.x = Math.cos(elapsed * 0.85) * 0.28;
+    if (outerHalo) {
+      outerHalo.rotation.y += dt * 0.55;
+      outerHalo.rotation.x = Math.sin(elapsed * 0.7) * 0.24;
+    }
+    if (innerHalo) {
+      innerHalo.rotation.x += dt * 0.78;
+      innerHalo.rotation.z += dt * 0.42;
+    }
+    if (orbRing) {
+      orbRing.rotation.z -= dt * 0.85;
+      orbRing.rotation.x = Math.cos(elapsed * 0.85) * 0.28;
+    }
   }
 
   rotundaGroup.add(sculptureGroup);
 
-  const rotSignTex = createEmbossedPlinthSignTextures(
-    'BİRESKU SANAL SANAT GALERİSİ',
-    anisotropy,
-    !isMobile
-  );
-  const rotSignMat = makeMat({
-    map: rotSignTex.map,
-    bumpMap: rotSignTex.bumpMap,
-    bumpScale: 0.035,
-    roughness: 0.34,
-    metalness: 0.36,
-  });
-
-  // Curved brass backing + embossed plaque matching the exact taper of plinthBase (rTop=2.05..rBottom=2.25 over y=0..1.1)
-  function createMountedPlinthSign(rotationY) {
-    const signGroup = new THREE.Group();
-    signGroup.position.set(0, 0.58, 0);
-    signGroup.rotation.y = rotationY;
-
-    const backing = new THREE.Mesh(
-      new THREE.CylinderGeometry(2.114, 2.19, 0.45, 36, 1, false, -0.46, 0.92),
-      brassMat
-    );
-    const face = new THREE.Mesh(
+  if (isMobile) {
+    const backingGeo = new THREE.CylinderGeometry(2.114, 2.19, 0.45, 36, 1, false, -0.46, 0.92);
+    const faceGeo = remapGeometryUVs(
       new THREE.CylinderGeometry(2.12, 2.196, 0.41, 36, 1, true, -0.44, 0.88),
-      rotSignMat
+      sharedSignAtlas.rects.get('plinth')
     );
-    signGroup.add(backing, face);
-    return signGroup;
-  }
+    for (const rotY of [0, Math.PI]) {
+      _rotInstObj.position.set(0, 0.58, 0);
+      _rotInstObj.rotation.set(0, rotY, 0);
+      _rotInstObj.scale.set(1, 1, 1);
+      _rotInstObj.updateMatrix();
+      const mat = _rotInstObj.matrix.clone();
+      rotundaLambertEntries.push({ geometry: backingGeo, matrix: mat, color: 0xd4aa62 });
+      rotundaSignEntries.push({ geometry: faceGeo, matrix: mat });
+    }
+    const rotundaMergedLambert = mergeUntexturedGeometriesToVertexColoredMesh(rotundaLambertEntries, mobileLambertMat);
+    rotundaGroup.add(rotundaMergedLambert);
+    occluderMeshes.push(rotundaMergedLambert);
+  } else {
+    const rotSignTex = createEmbossedPlinthSignTextures(
+      'BİRESKU SANAL SANAT GALERİSİ',
+      anisotropy,
+      true
+    );
+    const rotSignMat = makeMat({
+      map: rotSignTex.map,
+      bumpMap: rotSignTex.bumpMap,
+      bumpScale: 0.035,
+      roughness: 0.34,
+      metalness: 0.36,
+    });
 
-  rotundaGroup.add(createMountedPlinthSign(0));
-  rotundaGroup.add(createMountedPlinthSign(Math.PI));
+    // Curved brass backing + embossed plaque matching the exact taper of plinthBase (rTop=2.05..rBottom=2.25 over y=0..1.1)
+    const createMountedPlinthSign = (rotationY) => {
+      const signGroup = new THREE.Group();
+      signGroup.position.set(0, 0.58, 0);
+      signGroup.rotation.y = rotationY;
+
+      const backing = new THREE.Mesh(
+        new THREE.CylinderGeometry(2.114, 2.19, 0.45, 36, 1, false, -0.46, 0.92),
+        brassMat
+      );
+      const face = new THREE.Mesh(
+        new THREE.CylinderGeometry(2.12, 2.196, 0.41, 36, 1, true, -0.44, 0.88),
+        rotSignMat
+      );
+      signGroup.add(backing, face);
+      return signGroup;
+    };
+
+    rotundaGroup.add(createMountedPlinthSign(0));
+    rotundaGroup.add(createMountedPlinthSign(Math.PI));
+  }
 
   colliders.push({ minX: -2.45, maxX: 2.45, minZ: -2.45, maxZ: 2.45 });
 
@@ -1741,7 +2298,7 @@ export function buildMuseum(scene, exhibitionData, onTextureProgress, options = 
   const lensMat = new THREE.MeshBasicMaterial({ color: 0xffe49e });
   const sharedFrameGeo = new THREE.BoxGeometry(1.74, 1.74, 0.04);
   const sharedPassepartoutGeo = new THREE.BoxGeometry(1.64, 1.64, 0.024);
-  const sharedWashGeo = isMobile ? new THREE.PlaneGeometry(2.3, 2.2) : new THREE.PlaneGeometry(3.5, 3.4);
+  const sharedWashGeo = isMobile ? new THREE.PlaneGeometry(2.0, 1.9) : new THREE.PlaneGeometry(3.5, 3.4);
   const sharedCanvasGeo = new THREE.PlaneGeometry(1.54, 1.54);
 
   const _partObj = new THREE.Object3D();
@@ -1787,100 +2344,228 @@ export function buildMuseum(scene, exhibitionData, onTextureProgress, options = 
     wingPassepartoutInst.setMatrixAt(instIdx, _partObj.matrix);
   }
 
-  function resizeMobileTextureImage(origImg, maxDim = 320) {
-    const origW = origImg.width;
-    const origH = origImg.height;
-    const scale = maxDim / Math.max(origW, origH);
-    const cw = Math.max(1, Math.round(origW * scale));
-    const ch = Math.max(1, Math.round(origH * scale));
-
-    let src = origImg;
-    // Two-step downscale for >2x reductions to prevent moiré shimmer on distant paintings
-    if (Math.max(origW, origH) > maxDim * 2) {
-      const midW = Math.max(cw, Math.round(origW * 0.5));
-      const midH = Math.max(ch, Math.round(origH * 0.5));
-      const midCanvas = document.createElement('canvas');
-      midCanvas.width = midW;
-      midCanvas.height = midH;
-      const mCtx = midCanvas.getContext('2d');
-      mCtx.imageSmoothingEnabled = true;
-      mCtx.imageSmoothingQuality = 'high';
-      mCtx.drawImage(origImg, 0, 0, midW, midH);
-      src = midCanvas;
-    }
-
-    const downCanvas = document.createElement('canvas');
-    downCanvas.width = cw;
-    downCanvas.height = ch;
-    const dCtx = downCanvas.getContext('2d');
-    dCtx.imageSmoothingEnabled = true;
-    dCtx.imageSmoothingQuality = 'high';
-    dCtx.drawImage(src, 0, 0, cw, ch);
-    return downCanvas;
-  }
-
   const dummyObj = new THREE.Object3D();
   dummyObj.rotation.order = 'YXZ';
   const lensObj = new THREE.Object3D();
   lensObj.rotation.order = 'YXZ';
+  const _glassObj = new THREE.Object3D();
+  _glassObj.rotation.order = 'YXZ';
   const _downDir = new THREE.Vector3(0, -1, 0);
   const _fwdDir = new THREE.Vector3(0, 0, 1);
 
+  const unitBoxGeo = new THREE.BoxGeometry(1, 1, 1);
+  const maxTextureSize = options.maxTextureSize || 4096;
+
+  function writeQuadVertices(posArr, idx, worldPos, cosR, sinR, centerY, halfW, halfH, zOff) {
+    const o = idx * 12;
+    const x0 = worldPos.x + zOff * sinR;
+    const z0 = worldPos.z + zOff * cosR;
+    const dx = halfW * cosR;
+    const dz = -halfW * sinR;
+    const yTop = centerY + halfH;
+    const yBot = centerY - halfH;
+    posArr[o] = x0 - dx;     posArr[o + 1] = yTop; posArr[o + 2] = z0 - dz;
+    posArr[o + 3] = x0 + dx; posArr[o + 4] = yTop; posArr[o + 5] = z0 + dz;
+    posArr[o + 6] = x0 - dx; posArr[o + 7] = yBot; posArr[o + 8] = z0 - dz;
+    posArr[o + 9] = x0 + dx; posArr[o + 10] = yBot; posArr[o + 11] = z0 + dz;
+  }
+
+  function createWingMobileAtlas(wing) {
+    const count = Math.max(1, wing.artworks.length);
+    const cols = 5;
+    const rows = Math.ceil(count / cols);
+    let cellSize = 256;
+    while ((cols * cellSize > maxTextureSize || rows * cellSize > maxTextureSize) && cellSize > 64) {
+      cellSize = Math.floor(cellSize / 2);
+    }
+    const pad = Math.max(4, Math.round((cellSize * 8) / 256));
+    const innerSize = cellSize - pad * 2;
+    const atlasW = cols * cellSize;
+    const atlasH = rows * cellSize;
+
+    const canvas = document.createElement('canvas');
+    canvas.width = atlasW;
+    canvas.height = atlasH;
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#e8e4dc';
+    ctx.fillRect(0, 0, atlasW, atlasH);
+
+    const tex = new THREE.CanvasTexture(canvas);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.anisotropy = anisotropy;
+    tex.generateMipmaps = true;
+    tex.minFilter = THREE.LinearMipmapLinearFilter;
+    tex.magFilter = THREE.LinearFilter;
+    tex.needsUpdate = true;
+
+    return {
+      wingId: wing.id,
+      canvas,
+      ctx,
+      tex,
+      cols,
+      rows,
+      cellSize,
+      pad,
+      innerSize,
+      atlasW,
+      atlasH,
+      dirty: false,
+      lastUploadMs: -250,
+      loadedInWing: 0,
+      totalInWing: wing.artworks.length,
+    };
+  }
+
+  function drawImageToWingAtlas(atlas, idx, img) {
+    const col = idx % atlas.cols;
+    const row = Math.floor(idx / atlas.cols);
+    const cellX = col * atlas.cellSize;
+    const cellY = row * atlas.cellSize;
+    const ix = cellX + atlas.pad;
+    const iy = cellY + atlas.pad;
+    const iw = atlas.innerSize;
+    const ih = atlas.innerSize;
+    const { ctx, canvas, pad } = atlas;
+
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(img, ix, iy, iw, ih);
+
+    // Extrude 8px clamp-border strips + 4 corners from the inner rect edge pixels
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(canvas, ix, iy, iw, 1, ix, cellY, iw, pad);
+    ctx.drawImage(canvas, ix, iy + ih - 1, iw, 1, ix, iy + ih, iw, pad);
+    ctx.drawImage(canvas, ix, iy, 1, ih, cellX, iy, pad, ih);
+    ctx.drawImage(canvas, ix + iw - 1, iy, 1, ih, ix + iw, iy, pad, ih);
+    ctx.drawImage(canvas, ix, iy, 1, 1, cellX, cellY, pad, pad);
+    ctx.drawImage(canvas, ix + iw - 1, iy, 1, 1, ix + iw, cellY, pad, pad);
+    ctx.drawImage(canvas, ix, iy + ih - 1, 1, 1, cellX, iy + ih, pad, pad);
+    ctx.drawImage(canvas, ix + iw - 1, iy + ih - 1, 1, 1, ix + iw, iy + ih, pad, pad);
+    ctx.imageSmoothingEnabled = true;
+    atlas.dirty = true;
+  }
+
   // --- Build 4 Exhibition Wings ---
-  const textureLoader = new THREE.TextureLoader();
+  const textureLoader = isMobile ? null : new THREE.TextureLoader();
   const textureQueue = [];
   const pendingUploads = [];
+  const wingAtlases = [];
   let activeTextureLoads = 0;
   const maxConcurrentLoads = isMobile ? 4 : 16;
   function pumpTextureQueue() {
     while (activeTextureLoads < maxConcurrentLoads && textureQueue.length > 0) {
       const job = textureQueue.shift();
       activeTextureLoads++;
-      textureLoader.load(
-        job.url,
-        (tex) => {
+      if (isMobile) {
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = () => {
           activeTextureLoads--;
-          pendingUploads.push(() => job.onLoad(tex));
+          job.onLoad(img);
           pumpTextureQueue();
-        },
-        undefined,
-        () => {
+        };
+        img.onerror = () => {
           activeTextureLoads--;
           job.onError();
           pumpTextureQueue();
-        }
-      );
+        };
+        img.src = job.url;
+      } else {
+        textureLoader.load(
+          job.url,
+          (tex) => {
+            activeTextureLoads--;
+            pendingUploads.push((renderer) => job.onLoad(tex, renderer));
+            pumpTextureQueue();
+          },
+          undefined,
+          () => {
+            activeTextureLoads--;
+            job.onError();
+            pumpTextureQueue();
+          }
+        );
+      }
     }
   }
-  function processTextureUploads(maxPerFrame = 1) {
+  function processTextureUploads(maxPerFrame = 2, renderer = null) {
+    if (isMobile) {
+      const now = performance.now();
+      const limit = Math.max(1, maxPerFrame);
+      for (let pass = 0; pass < limit; pass++) {
+        let candidate = null;
+        for (let i = 0; i < wingAtlases.length; i++) {
+          const a = wingAtlases[i];
+          if (!a.dirty) continue;
+          if (a.loadedInWing >= a.totalInWing) {
+            candidate = a;
+            break;
+          }
+          if (!candidate && now - a.lastUploadMs >= 250) {
+            candidate = a;
+          }
+        }
+        if (!candidate) break;
+        candidate.tex.needsUpdate = true;
+        if (renderer && typeof renderer.initTexture === 'function') {
+          renderer.initTexture(candidate.tex);
+        }
+        candidate.dirty = false;
+        candidate.lastUploadMs = now;
+        if (candidate.loadedInWing < candidate.totalInWing) {
+          break;
+        }
+      }
+      return;
+    }
     let count = 0;
     while (pendingUploads.length > 0 && count < maxPerFrame) {
       const fn = pendingUploads.shift();
-      fn();
+      fn(renderer);
       count++;
+    }
+  }
+  function warmup(renderer) {
+    if (!renderer || typeof renderer.initTexture !== 'function') return;
+    if (isMobile) {
+      const now = performance.now();
+      for (let i = 0; i < wingAtlases.length; i++) {
+        const a = wingAtlases[i];
+        if (a.dirty) {
+          a.tex.needsUpdate = true;
+          a.dirty = false;
+          a.lastUploadMs = now;
+        }
+        renderer.initTexture(a.tex);
+      }
+      if (sharedSignAtlas) renderer.initTexture(sharedSignAtlas.tex);
+      if (sharedPlaqueAtlas) renderer.initTexture(sharedPlaqueAtlas.tex);
+      renderer.initTexture(floorTex.map);
+      renderer.initTexture(wallTex.map);
+      renderer.initTexture(woodTex.map);
+      renderer.initTexture(leatherTex.map);
+      renderer.initTexture(spotWashTex);
     }
   }
   let loadedCount = 0;
   const totalArtworks = exhibitionData.totalCount;
+  function hasPendingTextures() {
+    if (isMobile) {
+      return loadedCount < totalArtworks || wingAtlases.some((a) => a.dirty);
+    }
+    return loadedCount < totalArtworks || pendingUploads.length > 0;
+  }
+  function getLoadedCount() {
+    return { loaded: loadedCount, total: totalArtworks };
+  }
 
   const wingGeometry = {
-    sideWall: new THREE.BoxGeometry(0.4, WING_HEIGHT, WING_LENGTH),
-    sideBaseboard: new THREE.BoxGeometry(0.46, 0.22, WING_LENGTH),
-    endWall: new THREE.BoxGeometry(WING_HALF_W * 2 + 0.4, WING_HEIGHT, 0.4),
-    endBaseboard: new THREE.BoxGeometry(WING_HALF_W * 2 + 0.4, 0.22, 0.46),
     ceiling: createWingCeilingGeometry(),
-    cofferBeam: new THREE.BoxGeometry(WING_HALF_W * 2, 0.24, 0.36),
-    trackRail: new THREE.BoxGeometry(0.08, 0.06, WING_LENGTH - 2),
-    island: new THREE.BoxGeometry(4.8, 3.8, 0.65),
-    islandBase: new THREE.BoxGeometry(4.86, 0.2, 0.71),
-    lintel: new THREE.BoxGeometry(WING_HALF_W * 2, ROTUNDA_HEIGHT - 5.0, 0.5),
     skylightGlass: new THREE.PlaneGeometry(3.6, 8.0),
-    islandCap: new THREE.BoxGeometry(4.86, 0.08, 0.7),
-    islandRail: new THREE.BoxGeometry(0.08, 0.06, 2.8),
   };
 
   const wingGroups = [];
-  const plaqueEntries = [];
   const cofferMatrices = [];
   const mullionMatrices = [];
   const baseboardMatrices = [];
@@ -1895,6 +2580,24 @@ export function buildMuseum(scene, exhibitionData, onTextureProgress, options = 
     targetList.push(_instObj.matrix.clone());
   }
 
+  const globalWashInst = isMobile
+    ? new THREE.InstancedMesh(sharedWashGeo, spotWashMat, Math.max(1, totalArtworks))
+    : null;
+  const globalFrameInst = isMobile
+    ? new THREE.InstancedMesh(sharedFrameGeo, oakFrameMat, Math.max(1, totalArtworks))
+    : null;
+  const globalPassepartoutInst = isMobile
+    ? new THREE.InstancedMesh(sharedPassepartoutGeo, passepartoutMat, Math.max(1, totalArtworks))
+    : null;
+  const globalPlaquePositions = isMobile ? new Float32Array(Math.max(1, totalArtworks) * 4 * 3) : null;
+  const globalPlaqueNormals = isMobile ? new Float32Array(Math.max(1, totalArtworks) * 4 * 3) : null;
+  const globalPlaqueUVs = isMobile ? new Float32Array(Math.max(1, totalArtworks) * 4 * 2) : null;
+  const globalPlaqueIndices = isMobile ? new Uint16Array(Math.max(1, totalArtworks) * 6) : null;
+  const globalPlaqueGeo = isMobile ? new THREE.BufferGeometry() : null;
+  if (isMobile) {
+    scene.add(globalWashInst, globalFrameInst, globalPassepartoutInst);
+  }
+
   for (const wing of exhibitionData.wings) {
     const fwd = new THREE.Vector3(wing.direction.x, 0, wing.direction.z);
     const right = new THREE.Vector3(-fwd.z, 0, fwd.x);
@@ -1902,29 +2605,40 @@ export function buildMuseum(scene, exhibitionData, onTextureProgress, options = 
 
     const wingGroup = new THREE.Group();
     scene.add(wingGroup);
-    wingGroups.push({ id: wing.id, group: wingGroup, dirVec: fwd.clone() });
 
-    const plaqueAtlas = createWingPlaqueAtlas(wing.artworks, anisotropy, isMobile);
-    const wingPlaqueMat = new THREE.MeshBasicMaterial({ map: plaqueAtlas.tex });
+    const boxMin = fwd.clone().multiplyScalar(13.5).addScaledVector(right, -9);
+    const boxMax = fwd.clone().multiplyScalar(69.5).addScaledVector(right, 9);
+    boxMin.y = -0.5;
+    boxMax.y = 9.2;
+    const wingBox = new THREE.Box3().setFromPoints([boxMin, boxMax]);
+    wingGroups.push({ id: wing.id, group: wingGroup, box: wingBox, dirVec: fwd.clone() });
+
+    const plaqueAtlas = isMobile
+      ? sharedPlaqueAtlas
+      : createWingPlaqueAtlas(wing.artworks, anisotropy, false);
+    const wingPlaqueMat = isMobile
+      ? sharedPlaqueMat
+      : new THREE.MeshBasicMaterial({ map: plaqueAtlas.tex });
 
     const wingArtCount = Math.max(1, wing.artworks.length);
-    const wingWashInstanced = new THREE.InstancedMesh(sharedWashGeo, spotWashMat, wingArtCount);
-    const wingFrameInstanced = new THREE.InstancedMesh(sharedFrameGeo, oakFrameMat, wingArtCount);
-    const wingPassepartoutInstanced = new THREE.InstancedMesh(sharedPassepartoutGeo, passepartoutMat, wingArtCount);
-    const wingFixtureInstanced = new THREE.InstancedMesh(fixtureGeo, trackRailMat, wingArtCount);
-    const wingLensInstanced = new THREE.InstancedMesh(lensGeo, lensMat, wingArtCount);
-    wingGroup.add(wingWashInstanced, wingFrameInstanced, wingPassepartoutInstanced, wingFixtureInstanced, wingLensInstanced);
+    const wingWashInstanced = isMobile ? globalWashInst : new THREE.InstancedMesh(sharedWashGeo, spotWashMat, wingArtCount);
+    const wingFrameInstanced = isMobile ? globalFrameInst : new THREE.InstancedMesh(sharedFrameGeo, oakFrameMat, wingArtCount);
+    const wingPassepartoutInstanced = isMobile ? globalPassepartoutInst : new THREE.InstancedMesh(sharedPassepartoutGeo, passepartoutMat, wingArtCount);
+    const wingFixtureInstanced = isMobile ? null : new THREE.InstancedMesh(fixtureGeo, trackRailMat, wingArtCount);
+    const wingLensInstanced = isMobile ? null : new THREE.InstancedMesh(lensGeo, lensMat, wingArtCount);
+    if (!isMobile) {
+      wingGroup.add(wingWashInstanced, wingFrameInstanced, wingPassepartoutInstanced, wingFixtureInstanced, wingLensInstanced);
+    }
 
     const midD = ROTUNDA_HALF + WING_LENGTH / 2;
+
+    // Batch 6 static wallMat boxes per wing (2 side walls + 1 end wall + 1 lintel + 2 islands)
+    const wingWallMatrices = [];
 
     // Left & Right Walls + Baseboards + Overhead Track Rails
     for (const sideSign of [-1, 1]) {
       const wallPos = fwd.clone().multiplyScalar(midD).add(right.clone().multiplyScalar(sideSign * (WING_HALF_W + 0.2)));
-      const wall = new THREE.Mesh(wingGeometry.sideWall, wallMat);
-      wall.position.set(wallPos.x, WING_HEIGHT / 2, wallPos.z);
-      wall.rotation.y = wingAngle;
-      wingGroup.add(wall);
-      occluderMeshes.push(wall);
+      pushBoxInstance(wingWallMatrices, wallPos.x, WING_HEIGHT / 2, wallPos.z, 0.4, WING_HEIGHT, WING_LENGTH, wingAngle);
 
       pushBoxInstance(baseboardMatrices, wallPos.x, 0.11, wallPos.z, 0.46, 0.22, WING_LENGTH, wingAngle);
 
@@ -1934,36 +2648,51 @@ export function buildMuseum(scene, exhibitionData, onTextureProgress, options = 
 
     // Far End Wall + Baseboard
     const endPos = fwd.clone().multiplyScalar(ROTUNDA_HALF + WING_LENGTH + 0.2);
-    const endWall = new THREE.Mesh(wingGeometry.endWall, wallMat);
-    endWall.position.set(endPos.x, WING_HEIGHT / 2, endPos.z);
-    endWall.rotation.y = wingAngle;
-    wingGroup.add(endWall);
-    occluderMeshes.push(endWall);
-
+    pushBoxInstance(wingWallMatrices, endPos.x, WING_HEIGHT / 2, endPos.z, WING_HALF_W * 2 + 0.4, WING_HEIGHT, 0.4, wingAngle);
     pushBoxInstance(baseboardMatrices, endPos.x, 0.11, endPos.z, WING_HALF_W * 2 + 0.4, 0.22, 0.46, wingAngle);
 
     // Wing Ceiling with 3 Real Transparent Glass Skylights
     const ceilPos = fwd.clone().multiplyScalar(midD);
-    const ceil = new THREE.Mesh(wingGeometry.ceiling, ceilingMat);
-    ceil.position.set(ceilPos.x, WING_HEIGHT, ceilPos.z);
-    ceil.rotation.order = 'YXZ';
-    ceil.rotation.set(Math.PI / 2, wingAngle, 0);
-    wingGroup.add(ceil);
+    if (isMobile) {
+      _instObj.position.set(ceilPos.x, WING_HEIGHT, ceilPos.z);
+      _instObj.rotation.order = 'YXZ';
+      _instObj.rotation.set(Math.PI / 2, wingAngle, 0);
+      _instObj.scale.set(1, 1, 1);
+      _instObj.updateMatrix();
+      globalLambertEntries.push({
+        geometry: wingGeometry.ceiling,
+        matrix: _instObj.matrix.clone(),
+        color: 0x323848,
+      });
+      _instObj.rotation.order = 'XYZ';
+    } else {
+      const ceil = new THREE.Mesh(wingGeometry.ceiling, ceilingMat);
+      ceil.position.set(ceilPos.x, WING_HEIGHT, ceilPos.z);
+      ceil.rotation.order = 'YXZ';
+      ceil.rotation.set(Math.PI / 2, wingAngle, 0);
+      wingGroup.add(ceil);
+    }
 
     for (const beamD of [19, 29, 39, 49, 59]) {
       const bPos = fwd.clone().multiplyScalar(beamD);
       pushBoxInstance(cofferMatrices, bPos.x, WING_HEIGHT - 0.12, bPos.z, WING_HALF_W * 2, 0.24, 0.36, wingAngle);
     }
 
+    const wingGlassInstanced = isMobile ? null : new THREE.InstancedMesh(wingGeometry.skylightGlass, skylightGlassMat, 3);
+    let glassIdx = 0;
     for (const stripD of [24, 40, 56]) {
       const sPos = fwd.clone().multiplyScalar(stripD);
 
       // Transparent glass pane
-      const glassPane = new THREE.Mesh(wingGeometry.skylightGlass, skylightGlassMat);
-      glassPane.position.set(sPos.x, WING_HEIGHT + 0.18, sPos.z);
-      glassPane.rotation.order = 'YXZ';
-      glassPane.rotation.set(Math.PI / 2, wingAngle, 0);
-      wingGroup.add(glassPane);
+      _glassObj.position.set(sPos.x, WING_HEIGHT + 0.18, sPos.z);
+      _glassObj.rotation.set(Math.PI / 2, wingAngle, 0);
+      _glassObj.scale.set(1, 1, 1);
+      _glassObj.updateMatrix();
+      if (isMobile) {
+        globalGlassEntries.push({ geometry: wingGeometry.skylightGlass, matrix: _glassObj.matrix.clone() });
+      } else {
+        wingGlassInstanced.setMatrixAt(glassIdx++, _glassObj.matrix);
+      }
 
       // Recessed skylight trim & glass mullions (instanced)
       const f1 = sPos.clone().add(right.clone().multiplyScalar(-1.8));
@@ -1978,25 +2707,44 @@ export function buildMuseum(scene, exhibitionData, onTextureProgress, options = 
       }
       pushBoxInstance(mullionMatrices, sPos.x, WING_HEIGHT + 0.16, sPos.z, 0.07, 0.06, 8.0, wingAngle);
     }
+    if (!isMobile) {
+      wingGlassInstanced.instanceMatrix.needsUpdate = true;
+      wingGlassInstanced.computeBoundingSphere();
+      wingGroup.add(wingGlassInstanced);
+    }
 
     // Wing Entrance Lintel + Sign
     const lintelPos = fwd.clone().multiplyScalar(ROTUNDA_HALF);
-    const lintel = new THREE.Mesh(wingGeometry.lintel, wallMat);
-    lintel.position.set(lintelPos.x, 5.0 + (ROTUNDA_HEIGHT - 5.0) / 2, lintelPos.z);
-    lintel.rotation.y = wingAngle;
-    wingGroup.add(lintel);
-
-    const signTex = createSignTexture(wing.name, wing.subtitle, anisotropy);
-    const signMesh = new THREE.Mesh(
-      new THREE.PlaneGeometry(5.8, 1.25),
-      new THREE.MeshBasicMaterial({ map: signTex })
+    pushBoxInstance(
+      wingWallMatrices,
+      lintelPos.x,
+      5.0 + (ROTUNDA_HEIGHT - 5.0) / 2,
+      lintelPos.z,
+      WING_HALF_W * 2,
+      ROTUNDA_HEIGHT - 5.0,
+      0.5,
+      wingAngle
     );
-    const signPos = fwd.clone().multiplyScalar(ROTUNDA_HALF - 0.32);
-    signMesh.position.set(signPos.x, 5.85, signPos.z);
-    signMesh.rotation.y = Math.atan2(-fwd.x, -fwd.z);
-    wingGroup.add(signMesh);
 
-    // Warm Gallery Fill PointLights per Wing (desktop only; mobile moves rotundaLight dynamically)
+    const signGeo = new THREE.PlaneGeometry(5.8, 1.25);
+    const signPos = fwd.clone().multiplyScalar(ROTUNDA_HALF - 0.32);
+    const signRotY = Math.atan2(-fwd.x, -fwd.z);
+    if (isMobile) {
+      remapGeometryUVs(signGeo, sharedSignAtlas.rects.get(wing.id));
+      _instObj.position.set(signPos.x, 5.85, signPos.z);
+      _instObj.rotation.set(0, signRotY, 0);
+      _instObj.scale.set(1, 1, 1);
+      _instObj.updateMatrix();
+      rotundaSignEntries.push({ geometry: signGeo, matrix: _instObj.matrix.clone() });
+    } else {
+      const signTex = createSignTexture(wing.name, wing.subtitle, anisotropy);
+      const signMesh = new THREE.Mesh(signGeo, new THREE.MeshBasicMaterial({ map: signTex }));
+      signMesh.position.set(signPos.x, 5.85, signPos.z);
+      signMesh.rotation.y = signRotY;
+      wingGroup.add(signMesh);
+    }
+
+    // Warm Gallery Fill PointLights per Wing (desktop only)
     if (!isMobile) {
       for (const lightD of [26, 52]) {
         const lPos = fwd.clone().multiplyScalar(lightD);
@@ -2009,11 +2757,7 @@ export function buildMuseum(scene, exhibitionData, onTextureProgress, options = 
     // 2 Central Partition Islands + Baseboards + Top Caps + Island Track Rails
     for (const islandD of [32, 50]) {
       const iPos = fwd.clone().multiplyScalar(islandD);
-      const island = new THREE.Mesh(wingGeometry.island, wallMat);
-      island.position.set(iPos.x, 1.9, iPos.z);
-      island.rotation.y = wingAngle;
-      wingGroup.add(island);
-      occluderMeshes.push(island);
+      pushBoxInstance(wingWallMatrices, iPos.x, 1.9, iPos.z, 4.8, 3.8, 0.65, wingAngle);
 
       pushBoxInstance(baseboardMatrices, iPos.x, 0.1, iPos.z, 4.86, 0.2, 0.71, wingAngle);
       pushBoxInstance(islandCapMatrices, iPos.x, 3.82, iPos.z, 4.86, 0.08, 0.7, wingAngle);
@@ -2022,11 +2766,46 @@ export function buildMuseum(scene, exhibitionData, onTextureProgress, options = 
       addOrientedBoxCollider(colliders, iPos.x, iPos.z, 4.9, 0.8, wingAngle);
     }
 
+    const wingWallInstanced = new THREE.InstancedMesh(unitBoxGeo, wallMat, wingWallMatrices.length);
+    for (let wi = 0; wi < wingWallMatrices.length; wi++) {
+      wingWallInstanced.setMatrixAt(wi, wingWallMatrices[wi]);
+    }
+    wingWallInstanced.instanceMatrix.needsUpdate = true;
+    wingWallInstanced.computeBoundingSphere();
+    wingGroup.add(wingWallInstanced);
+    occluderMeshes.push(wingWallInstanced);
+
     // 2 Benches per Wing (instanced)
     for (const benchD of [23, 41]) {
       const bPos = fwd.clone().multiplyScalar(benchD);
       benchPlacements.push({ x: bPos.x, z: bPos.z, ry: wingAngle });
       addOrientedBoxCollider(colliders, bPos.x, bPos.z, 2.6, 1.1, wingAngle);
+    }
+
+    // Desktop per-wing merged plaque BufferGeometry; mobile uses globalPlaqueGeo
+    const artLen = wing.artworks.length;
+    const plaquePositions = isMobile ? globalPlaquePositions : new Float32Array(artLen * 4 * 3);
+    const plaqueNormals = isMobile ? globalPlaqueNormals : new Float32Array(artLen * 4 * 3);
+    const plaqueUVs = isMobile ? globalPlaqueUVs : new Float32Array(artLen * 4 * 2);
+    const plaqueIndices = isMobile ? globalPlaqueIndices : new Uint16Array(artLen * 6);
+    const wingPlaqueGeo = isMobile ? globalPlaqueGeo : new THREE.BufferGeometry();
+
+    // Per-wing merged artwork BufferGeometry + dynamic atlas (mobile only)
+    let wingAtlas = null;
+    let wingArtGeo = null;
+    let wingArtMesh = null;
+    let artPositions = null;
+    let artNormals = null;
+    let artUVs = null;
+    let artIndices = null;
+    if (isMobile) {
+      wingAtlas = createWingMobileAtlas(wing);
+      wingAtlases.push(wingAtlas);
+      artPositions = new Float32Array(artLen * 4 * 3);
+      artNormals = new Float32Array(artLen * 4 * 3);
+      artUVs = new Float32Array(artLen * 4 * 2);
+      artIndices = new Uint16Array(artLen * 6);
+      wingArtGeo = new THREE.BufferGeometry();
     }
 
     // Place Wing Artworks
@@ -2043,16 +2822,14 @@ export function buildMuseum(scene, exhibitionData, onTextureProgress, options = 
       else normal = fwd.clone();
 
       const ry = Math.atan2(normal.x, normal.z);
-
-      const artGroup = new THREE.Group();
-      artGroup.position.set(worldPos.x, ARTWORK_CENTER_Y, worldPos.z);
-      artGroup.rotation.y = ry;
-      wingGroup.add(artGroup);
+      const cosR = Math.cos(ry);
+      const sinR = Math.sin(ry);
+      const instIdx = isMobile ? artwork.index : idx;
 
       updateArtworkInstancedParts(
         wingFrameInstanced,
         wingPassepartoutInstanced,
-        idx,
+        instIdx,
         worldPos,
         ry,
         1,
@@ -2060,31 +2837,95 @@ export function buildMuseum(scene, exhibitionData, onTextureProgress, options = 
         1,
         1,
         wingWashInstanced,
-        idx
+        instIdx
       );
 
-      const canvasMat = isMobile
-        ? new THREE.MeshBasicMaterial({ color: 0xe8e4dc })
-        : makeMat({
-            color: 0xe8e4dc,
-            bumpMap: canvasWeaveBump,
-            bumpScale: 0.004,
-            roughness: 0.58,
-            metalness: 0.02,
-          });
-      const canvasMesh = new THREE.Mesh(sharedCanvasGeo, canvasMat);
-      canvasMesh.position.set(0, 0, 0.14);
-      canvasMesh.userData = { artwork };
-      artGroup.add(canvasMesh);
-      clickableMeshes.push(canvasMesh);
+      // Populate merged plaque quad
+      writeQuadVertices(plaquePositions, instIdx, worldPos, cosR, sinR, ARTWORK_CENTER_Y - 1.12, 0.46, 0.13, 0.035);
+      for (let v = 0; v < 4; v++) {
+        const nBase = instIdx * 12 + v * 3;
+        plaqueNormals[nBase] = normal.x;
+        plaqueNormals[nBase + 1] = 0;
+        plaqueNormals[nBase + 2] = normal.z;
+      }
+      {
+        const pIdx = isMobile ? artwork.index : idx;
+        const pCol = pIdx % plaqueAtlas.cols;
+        const pRow = Math.floor(pIdx / plaqueAtlas.cols);
+        const pu0 = (pCol * plaqueAtlas.cellW) / plaqueAtlas.totalW;
+        const pu1 = ((pCol + 1) * plaqueAtlas.cellW) / plaqueAtlas.totalW;
+        const pv1 = 1 - (pRow * plaqueAtlas.cellH) / plaqueAtlas.totalH;
+        const pv0 = 1 - ((pRow + 1) * plaqueAtlas.cellH) / plaqueAtlas.totalH;
+        const uBase = instIdx * 8;
+        plaqueUVs[uBase] = pu0;     plaqueUVs[uBase + 1] = pv1;
+        plaqueUVs[uBase + 2] = pu1; plaqueUVs[uBase + 3] = pv1;
+        plaqueUVs[uBase + 4] = pu0; plaqueUVs[uBase + 5] = pv0;
+        plaqueUVs[uBase + 6] = pu1; plaqueUVs[uBase + 7] = pv0;
 
-      const plaqueMesh = new THREE.Mesh(
-        createPlaqueGeometryFromAtlas(plaqueAtlas, idx),
-        wingPlaqueMat
-      );
-      plaqueMesh.position.set(0, -1.12, 0.035);
-      artGroup.add(plaqueMesh);
-      plaqueEntries.push({ mesh: plaqueMesh, pos: worldPos.clone(), wingGroup });
+        const vBase = instIdx * 4;
+        const iBase = instIdx * 6;
+        plaqueIndices[iBase] = vBase;
+        plaqueIndices[iBase + 1] = vBase + 2;
+        plaqueIndices[iBase + 2] = vBase + 1;
+        plaqueIndices[iBase + 3] = vBase + 2;
+        plaqueIndices[iBase + 4] = vBase + 3;
+        plaqueIndices[iBase + 5] = vBase + 1;
+      }
+
+      let canvasMat = null;
+      let canvasMesh = null;
+      if (isMobile) {
+        writeQuadVertices(artPositions, idx, worldPos, cosR, sinR, ARTWORK_CENTER_Y, 0.77, 0.77, 0.15);
+        for (let v = 0; v < 4; v++) {
+          const nBase = idx * 12 + v * 3;
+          artNormals[nBase] = normal.x;
+          artNormals[nBase + 1] = 0;
+          artNormals[nBase + 2] = normal.z;
+        }
+        const aCol = idx % wingAtlas.cols;
+        const aRow = Math.floor(idx / wingAtlas.cols);
+        const ix = aCol * wingAtlas.cellSize + wingAtlas.pad;
+        const iy = aRow * wingAtlas.cellSize + wingAtlas.pad;
+        const au0 = ix / wingAtlas.atlasW;
+        const au1 = (ix + wingAtlas.innerSize) / wingAtlas.atlasW;
+        const av1 = 1 - iy / wingAtlas.atlasH;
+        const av0 = 1 - (iy + wingAtlas.innerSize) / wingAtlas.atlasH;
+        const uBase = idx * 8;
+        artUVs[uBase] = au0;     artUVs[uBase + 1] = av1;
+        artUVs[uBase + 2] = au1; artUVs[uBase + 3] = av1;
+        artUVs[uBase + 4] = au0; artUVs[uBase + 5] = av0;
+        artUVs[uBase + 6] = au1; artUVs[uBase + 7] = av0;
+
+        const vBase = idx * 4;
+        const iBase = idx * 6;
+        artIndices[iBase] = vBase;
+        artIndices[iBase + 1] = vBase + 2;
+        artIndices[iBase + 2] = vBase + 1;
+        artIndices[iBase + 3] = vBase + 2;
+        artIndices[iBase + 4] = vBase + 3;
+        artIndices[iBase + 5] = vBase + 1;
+      } else {
+        const artGroup = new THREE.Group();
+        artGroup.position.set(worldPos.x, ARTWORK_CENTER_Y, worldPos.z);
+        artGroup.rotation.y = ry;
+        wingGroup.add(artGroup);
+
+        canvasMat = makeMat({
+          color: 0xe8e4dc,
+          bumpMap: canvasWeaveBump,
+          bumpScale: 0.004,
+          roughness: 0.58,
+          metalness: 0.02,
+          polygonOffset: true,
+          polygonOffsetFactor: -1,
+          polygonOffsetUnits: -1,
+        });
+        canvasMesh = new THREE.Mesh(sharedCanvasGeo, canvasMat);
+        canvasMesh.position.set(0, 0, 0.15);
+        canvasMesh.userData = { artwork };
+        artGroup.add(canvasMesh);
+        clickableMeshes.push(canvasMesh);
+      }
 
       const viewPos = worldPos.clone().add(normal.clone().multiplyScalar(3.3));
       viewPos.y = 1.72;
@@ -2101,16 +2942,29 @@ export function buildMuseum(scene, exhibitionData, onTextureProgress, options = 
       const aimDir = lookPos.clone().sub(spotOrigin).normalize();
       dummyObj.position.copy(spotOrigin);
       dummyObj.quaternion.setFromUnitVectors(_downDir, aimDir);
+      dummyObj.scale.set(1, 1, 1);
       dummyObj.updateMatrix();
-      wingFixtureInstanced.setMatrixAt(idx, dummyObj.matrix);
+      if (isMobile) {
+        globalLambertEntries.push({ geometry: fixtureGeo, matrix: dummyObj.matrix.clone(), color: 0x3e424c });
+      } else {
+        wingFixtureInstanced.setMatrixAt(idx, dummyObj.matrix);
+      }
 
       // Glowing warm bulb lens flush inside the wide mouth of the fixture
       lensObj.position.copy(spotOrigin).addScaledVector(aimDir, 0.122);
       lensObj.quaternion.setFromUnitVectors(_fwdDir, aimDir);
+      lensObj.scale.set(1, 1, 1);
       lensObj.updateMatrix();
-      wingLensInstanced.setMatrixAt(idx, lensObj.matrix);
+      if (isMobile) {
+        globalLensMatrices.push(lensObj.matrix.clone());
+      } else {
+        wingLensInstanced.setMatrixAt(idx, lensObj.matrix);
+      }
 
-      artworkPlacements.push({
+      const placedWorldPos = worldPos.clone();
+      const startDistSq = (placedWorldPos.x * placedWorldPos.x) + ((placedWorldPos.z - 9.5) * (placedWorldPos.z - 9.5));
+
+      const placementEntry = {
         artwork,
         mesh: canvasMesh,
         position: worldPos.clone(),
@@ -2118,28 +2972,39 @@ export function buildMuseum(scene, exhibitionData, onTextureProgress, options = 
         spotOrigin,
         viewPos,
         lookPos,
-      });
+      };
+      artworkPlacements.push(placementEntry);
 
-      const placedWorldPos = worldPos.clone();
-      const startDistSq = (placedWorldPos.x * placedWorldPos.x) + ((placedWorldPos.z - 9.5) * (placedWorldPos.z - 9.5));
       textureQueue.push({
         url: artwork.thumbUrl,
         distSq: startDistSq,
-        onLoad: (tex) => {
-          const origImg = tex.image;
-          const origW = origImg ? origImg.width : 0;
-          const origH = origImg ? origImg.height : 0;
-          if (isMobile && origImg && (origW > 320 || origH > 320)) {
-            tex.image = resizeMobileTextureImage(origImg, 320);
+        onLoad: (loadedAsset, renderer = null) => {
+          let origW = 0;
+          let origH = 0;
+          if (isMobile) {
+            const origImg = loadedAsset;
+            origW = origImg ? origImg.width : 0;
+            origH = origImg ? origImg.height : 0;
+            if (origImg) {
+              drawImageToWingAtlas(wingAtlas, idx, origImg);
+            }
+          } else {
+            const tex = loadedAsset;
+            const origImg = tex.image;
+            origW = origImg ? origImg.width : 0;
+            origH = origImg ? origImg.height : 0;
+            tex.colorSpace = THREE.SRGBColorSpace;
+            tex.anisotropy = anisotropy;
+            tex.generateMipmaps = true;
+            tex.minFilter = THREE.LinearMipmapLinearFilter;
+            tex.magFilter = THREE.LinearFilter;
+            canvasMat.map = tex;
+            canvasMat.color.setHex(0xffffff);
+            canvasMat.needsUpdate = true;
+            if (renderer && typeof renderer.initTexture === 'function') {
+              renderer.initTexture(tex);
+            }
           }
-          tex.colorSpace = THREE.SRGBColorSpace;
-          tex.anisotropy = anisotropy;
-          tex.generateMipmaps = true;
-          tex.minFilter = THREE.LinearMipmapLinearFilter;
-          tex.magFilter = THREE.LinearFilter;
-          canvasMat.map = tex;
-          canvasMat.color.setHex(0xffffff);
-          canvasMat.needsUpdate = true;
 
           if (origW && origH) {
             const aspect = origW / origH;
@@ -2153,11 +3018,20 @@ export function buildMuseum(scene, exhibitionData, onTextureProgress, options = 
               w = h * aspect;
               if (w > 2.2) { w = 2.2; h = w / aspect; }
             }
-            canvasMesh.scale.set(w / 1.54, h / 1.54, 1);
+
+            if (isMobile && wingArtGeo) {
+              writeQuadVertices(artPositions, idx, placedWorldPos, cosR, sinR, ARTWORK_CENTER_Y, w / 2, h / 2, 0.15);
+              wingArtGeo.attributes.position.needsUpdate = true;
+              wingArtGeo.computeBoundingBox();
+              wingArtGeo.computeBoundingSphere();
+            } else if (canvasMesh) {
+              canvasMesh.scale.set(w / 1.54, h / 1.54, 1);
+            }
+
             updateArtworkInstancedParts(
               wingFrameInstanced,
               wingPassepartoutInstanced,
-              idx,
+              instIdx,
               placedWorldPos,
               ry,
               (w + 0.19) / 1.74,
@@ -2165,182 +3039,321 @@ export function buildMuseum(scene, exhibitionData, onTextureProgress, options = 
               (w + 0.09) / 1.64,
               (h + 0.09) / 1.64,
               null,
-              idx
+              instIdx
             );
             wingFrameInstanced.instanceMatrix.needsUpdate = true;
             wingPassepartoutInstanced.instanceMatrix.needsUpdate = true;
-            plaqueMesh.position.y = -(h / 2) - 0.28;
+            wingFrameInstanced.computeBoundingSphere();
+            wingPassepartoutInstanced.computeBoundingSphere();
+
+            const pArr = wingPlaqueGeo.attributes.position.array;
+            const pBase = instIdx * 12;
+            const plaqueCenterY = ARTWORK_CENTER_Y - (h / 2) - 0.28;
+            pArr[pBase + 1] = plaqueCenterY + 0.13;
+            pArr[pBase + 4] = plaqueCenterY + 0.13;
+            pArr[pBase + 7] = plaqueCenterY - 0.13;
+            pArr[pBase + 10] = plaqueCenterY - 0.13;
+            wingPlaqueGeo.attributes.position.needsUpdate = true;
+            wingPlaqueGeo.computeBoundingBox();
+            wingPlaqueGeo.computeBoundingSphere();
           }
 
+          if (wingAtlas) wingAtlas.loadedInWing++;
           loadedCount++;
           if (onTextureProgress) onTextureProgress(loadedCount, totalArtworks);
         },
         onError: () => {
+          if (wingAtlas) wingAtlas.loadedInWing++;
           loadedCount++;
           if (onTextureProgress) onTextureProgress(loadedCount, totalArtworks);
         },
       });
     });
-    wingWashInstanced.instanceMatrix.needsUpdate = true;
-    wingFrameInstanced.instanceMatrix.needsUpdate = true;
-    wingPassepartoutInstanced.instanceMatrix.needsUpdate = true;
-    wingFixtureInstanced.instanceMatrix.needsUpdate = true;
-    wingLensInstanced.instanceMatrix.needsUpdate = true;
 
-    wingWashInstanced.computeBoundingSphere();
-    wingFrameInstanced.computeBoundingSphere();
-    wingPassepartoutInstanced.computeBoundingSphere();
-    wingFixtureInstanced.computeBoundingSphere();
-    wingLensInstanced.computeBoundingSphere();
+    if (artLen > 0) {
+      if (!isMobile) {
+        wingPlaqueGeo.setAttribute('position', new THREE.BufferAttribute(plaquePositions, 3));
+        wingPlaqueGeo.setAttribute('normal', new THREE.BufferAttribute(plaqueNormals, 3));
+        wingPlaqueGeo.setAttribute('uv', new THREE.BufferAttribute(plaqueUVs, 2));
+        wingPlaqueGeo.setIndex(new THREE.BufferAttribute(plaqueIndices, 1));
+        wingPlaqueGeo.computeBoundingBox();
+        wingPlaqueGeo.computeBoundingSphere();
+        const wingPlaqueMesh = new THREE.Mesh(wingPlaqueGeo, wingPlaqueMat);
+        wingGroup.add(wingPlaqueMesh);
+      } else {
+        wingArtGeo.setAttribute('position', new THREE.BufferAttribute(artPositions, 3));
+        wingArtGeo.setAttribute('normal', new THREE.BufferAttribute(artNormals, 3));
+        wingArtGeo.setAttribute('uv', new THREE.BufferAttribute(artUVs, 2));
+        wingArtGeo.setIndex(new THREE.BufferAttribute(artIndices, 1));
+        wingArtGeo.computeBoundingBox();
+        wingArtGeo.computeBoundingSphere();
+        const wingArtMat = new THREE.MeshBasicMaterial({
+          map: wingAtlas.tex,
+          toneMapped: false,
+          polygonOffset: true,
+          polygonOffsetFactor: -1,
+          polygonOffsetUnits: -1,
+        });
+        wingArtMesh = new THREE.Mesh(wingArtGeo, wingArtMat);
+        wingArtMesh.userData.getArtworkForHit = (hit) => wing.artworks[Math.floor(hit.faceIndex / 2)] || null;
+        wingGroup.add(wingArtMesh);
+        clickableMeshes.push(wingArtMesh);
+        for (let ai = artworkPlacements.length - artLen; ai < artworkPlacements.length; ai++) {
+          artworkPlacements[ai].mesh = wingArtMesh;
+        }
+      }
+    }
+
+    if (!isMobile) {
+      wingWashInstanced.instanceMatrix.needsUpdate = true;
+      wingFrameInstanced.instanceMatrix.needsUpdate = true;
+      wingPassepartoutInstanced.instanceMatrix.needsUpdate = true;
+      wingFixtureInstanced.instanceMatrix.needsUpdate = true;
+      wingLensInstanced.instanceMatrix.needsUpdate = true;
+
+      wingWashInstanced.computeBoundingSphere();
+      wingFrameInstanced.computeBoundingSphere();
+      wingPassepartoutInstanced.computeBoundingSphere();
+      wingFixtureInstanced.computeBoundingSphere();
+      wingLensInstanced.computeBoundingSphere();
+    }
+  }
+
+  if (isMobile) {
+    if (rotundaSignEntries.length > 0) {
+      rotundaGroup.add(mergeTexturedGeometries(rotundaSignEntries, sharedSignAtlasMat));
+    }
+    if (totalArtworks > 0) {
+      globalPlaqueGeo.setAttribute('position', new THREE.BufferAttribute(globalPlaquePositions, 3));
+      globalPlaqueGeo.setAttribute('normal', new THREE.BufferAttribute(globalPlaqueNormals, 3));
+      globalPlaqueGeo.setAttribute('uv', new THREE.BufferAttribute(globalPlaqueUVs, 2));
+      globalPlaqueGeo.setIndex(new THREE.BufferAttribute(globalPlaqueIndices, 1));
+      globalPlaqueGeo.computeBoundingBox();
+      globalPlaqueGeo.computeBoundingSphere();
+      scene.add(new THREE.Mesh(globalPlaqueGeo, sharedPlaqueMat));
+    }
+    globalWashInst.instanceMatrix.needsUpdate = true;
+    globalFrameInst.instanceMatrix.needsUpdate = true;
+    globalPassepartoutInst.instanceMatrix.needsUpdate = true;
+    globalWashInst.computeBoundingSphere();
+    globalFrameInst.computeBoundingSphere();
+    globalPassepartoutInst.computeBoundingSphere();
   }
 
   textureQueue.sort((a, b) => a.distSq - b.distSq);
   pumpTextureQueue();
 
-  // Build InstancedMesh for all coffer beams, skylight mullions, and benches
-  if (cofferMatrices.length > 0) {
-    const cofferInst = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), cofferBeamMat, cofferMatrices.length);
-    for (let i = 0; i < cofferMatrices.length; i++) cofferInst.setMatrixAt(i, cofferMatrices[i]);
-    cofferInst.instanceMatrix.needsUpdate = true;
-    cofferInst.computeBoundingSphere();
-    scene.add(cofferInst);
-  }
-  if (mullionMatrices.length > 0) {
-    const mullionInst = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), mullionMat, mullionMatrices.length);
-    for (let i = 0; i < mullionMatrices.length; i++) mullionInst.setMatrixAt(i, mullionMatrices[i]);
-    mullionInst.instanceMatrix.needsUpdate = true;
-    mullionInst.computeBoundingSphere();
-    scene.add(mullionInst);
-  }
-  const unitBoxGeo = new THREE.BoxGeometry(1, 1, 1);
-  if (baseboardMatrices.length > 0) {
-    const baseboardInst = new THREE.InstancedMesh(unitBoxGeo, baseboardMat, baseboardMatrices.length);
-    for (let i = 0; i < baseboardMatrices.length; i++) baseboardInst.setMatrixAt(i, baseboardMatrices[i]);
-    baseboardInst.instanceMatrix.needsUpdate = true;
-    baseboardInst.computeBoundingSphere();
-    scene.add(baseboardInst);
-  }
-  if (trackRailMatrices.length > 0) {
-    const trackRailInst = new THREE.InstancedMesh(unitBoxGeo, trackRailMat, trackRailMatrices.length);
-    for (let i = 0; i < trackRailMatrices.length; i++) trackRailInst.setMatrixAt(i, trackRailMatrices[i]);
-    trackRailInst.instanceMatrix.needsUpdate = true;
-    trackRailInst.computeBoundingSphere();
-    scene.add(trackRailInst);
-  }
-  if (islandCapMatrices.length > 0) {
-    const islandCapInst = new THREE.InstancedMesh(unitBoxGeo, oakFrameMat, islandCapMatrices.length);
-    for (let i = 0; i < islandCapMatrices.length; i++) islandCapInst.setMatrixAt(i, islandCapMatrices[i]);
-    islandCapInst.instanceMatrix.needsUpdate = true;
-    islandCapInst.computeBoundingSphere();
-    scene.add(islandCapInst);
-  }
-  if (benchPlacements.length > 0) {
-    const bCount = benchPlacements.length;
-    const seatInst = new THREE.InstancedMesh(new THREE.BoxGeometry(2.3, 0.14, 0.86), benchLeatherMat, bCount);
-    const frameInst = new THREE.InstancedMesh(new THREE.BoxGeometry(2.36, 0.06, 0.9), oakFrameMat, bCount);
-    const legInst = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.04, 0.04, 0.36, 10), brassMat, bCount * 4);
-    const bObj = new THREE.Object3D();
-    const lObj = new THREE.Object3D();
-    const lLocal = new THREE.Vector3();
-    const lQuat = new THREE.Quaternion();
-    let legIdx = 0;
-    for (let i = 0; i < bCount; i++) {
-      const bp = benchPlacements[i];
-      bObj.position.set(bp.x, 0.47, bp.z);
-      bObj.rotation.set(0, bp.ry, 0);
-      bObj.updateMatrix();
-      seatInst.setMatrixAt(i, bObj.matrix);
+  // Build global scene-root batched meshes (on mobile, merges all untextured Lambert geometry + shared Oak + Glass + Lenses)
+  if (isMobile) {
+    for (let i = 0; i < cofferMatrices.length; i++) {
+      globalLambertEntries.push({ geometry: unitBoxGeo, matrix: cofferMatrices[i], color: 0x282d3a });
+    }
+    for (let i = 0; i < mullionMatrices.length; i++) {
+      globalLambertEntries.push({ geometry: unitBoxGeo, matrix: mullionMatrices[i], color: 0x4c505e });
+    }
+    for (let i = 0; i < baseboardMatrices.length; i++) {
+      globalLambertEntries.push({ geometry: unitBoxGeo, matrix: baseboardMatrices[i], color: 0x1e222c });
+    }
+    for (let i = 0; i < trackRailMatrices.length; i++) {
+      globalLambertEntries.push({ geometry: unitBoxGeo, matrix: trackRailMatrices[i], color: 0x3e424c });
+    }
+    for (let i = 0; i < islandCapMatrices.length; i++) {
+      globalLambertEntries.push({ geometry: unitBoxGeo, matrix: islandCapMatrices[i], color: 0x4a3829 });
+    }
 
-      bObj.position.set(bp.x, 0.37, bp.z);
-      bObj.updateMatrix();
-      frameInst.setMatrixAt(i, bObj.matrix);
+    if (benchPlacements.length > 0) {
+      const bCount = benchPlacements.length;
+      const seatInst = new THREE.InstancedMesh(new THREE.BoxGeometry(2.3, 0.14, 0.86), benchLeatherMat, bCount);
+      const benchFrameGeo = new THREE.BoxGeometry(2.36, 0.06, 0.9);
+      const legGeo = new THREE.CylinderGeometry(0.04, 0.04, 0.36, 10);
+      const bObj = new THREE.Object3D();
+      const lObj = new THREE.Object3D();
+      const lLocal = new THREE.Vector3();
+      const lQuat = new THREE.Quaternion();
+      for (let i = 0; i < bCount; i++) {
+        const bp = benchPlacements[i];
+        bObj.position.set(bp.x, 0.47, bp.z);
+        bObj.rotation.set(0, bp.ry, 0);
+        bObj.scale.set(1, 1, 1);
+        bObj.updateMatrix();
+        seatInst.setMatrixAt(i, bObj.matrix);
 
-      lQuat.setFromAxisAngle(_yAxis, bp.ry);
-      for (const lx of [-0.95, 0.95]) {
-        for (const lz of [-0.3, 0.3]) {
-          lLocal.set(lx, 0.18, lz).applyQuaternion(lQuat);
-          lObj.position.set(bp.x + lLocal.x, 0.18, bp.z + lLocal.z);
-          lObj.quaternion.copy(lQuat);
-          lObj.updateMatrix();
-          legInst.setMatrixAt(legIdx++, lObj.matrix);
+        bObj.position.set(bp.x, 0.37, bp.z);
+        bObj.updateMatrix();
+        globalLambertEntries.push({ geometry: benchFrameGeo, matrix: bObj.matrix.clone(), color: 0x4a3829 });
+
+        lQuat.setFromAxisAngle(_yAxis, bp.ry);
+        for (const lx of [-0.95, 0.95]) {
+          for (const lz of [-0.3, 0.3]) {
+            lLocal.set(lx, 0.18, lz).applyQuaternion(lQuat);
+            lObj.position.set(bp.x + lLocal.x, 0.18, bp.z + lLocal.z);
+            lObj.quaternion.copy(lQuat);
+            lObj.scale.set(1, 1, 1);
+            lObj.updateMatrix();
+            globalLambertEntries.push({ geometry: legGeo, matrix: lObj.matrix.clone(), color: 0xd4aa62 });
+          }
         }
       }
+      seatInst.instanceMatrix.needsUpdate = true;
+      seatInst.computeBoundingSphere();
+      scene.add(seatInst);
+      occluderMeshes.push(seatInst);
     }
-    seatInst.instanceMatrix.needsUpdate = true;
-    frameInst.instanceMatrix.needsUpdate = true;
-    legInst.instanceMatrix.needsUpdate = true;
-    seatInst.computeBoundingSphere();
-    frameInst.computeBoundingSphere();
-    legInst.computeBoundingSphere();
-    scene.add(seatInst, frameInst, legInst);
-    occluderMeshes.push(seatInst);
+
+    if (globalLambertEntries.length > 0) {
+      scene.add(mergeUntexturedGeometriesToVertexColoredMesh(globalLambertEntries, mobileLambertMat));
+    }
+    if (globalGlassEntries.length > 0) {
+      scene.add(mergeTexturedGeometries(globalGlassEntries, skylightGlassMat));
+    }
+    if (globalLensMatrices.length > 0) {
+      const globalLensInst = new THREE.InstancedMesh(lensGeo, lensMat, globalLensMatrices.length);
+      for (let i = 0; i < globalLensMatrices.length; i++) globalLensInst.setMatrixAt(i, globalLensMatrices[i]);
+      globalLensInst.instanceMatrix.needsUpdate = true;
+      globalLensInst.computeBoundingSphere();
+      scene.add(globalLensInst);
+    }
+  } else {
+    if (cofferMatrices.length > 0) {
+      const cofferInst = new THREE.InstancedMesh(unitBoxGeo, cofferBeamMat, cofferMatrices.length);
+      for (let i = 0; i < cofferMatrices.length; i++) cofferInst.setMatrixAt(i, cofferMatrices[i]);
+      cofferInst.instanceMatrix.needsUpdate = true;
+      cofferInst.computeBoundingSphere();
+      scene.add(cofferInst);
+    }
+    if (mullionMatrices.length > 0) {
+      const mullionInst = new THREE.InstancedMesh(unitBoxGeo, mullionMat, mullionMatrices.length);
+      for (let i = 0; i < mullionMatrices.length; i++) mullionInst.setMatrixAt(i, mullionMatrices[i]);
+      mullionInst.instanceMatrix.needsUpdate = true;
+      mullionInst.computeBoundingSphere();
+      scene.add(mullionInst);
+    }
+    if (baseboardMatrices.length > 0) {
+      const baseboardInst = new THREE.InstancedMesh(unitBoxGeo, baseboardMat, baseboardMatrices.length);
+      for (let i = 0; i < baseboardMatrices.length; i++) baseboardInst.setMatrixAt(i, baseboardMatrices[i]);
+      baseboardInst.instanceMatrix.needsUpdate = true;
+      baseboardInst.computeBoundingSphere();
+      scene.add(baseboardInst);
+    }
+    if (trackRailMatrices.length > 0) {
+      const trackRailInst = new THREE.InstancedMesh(unitBoxGeo, trackRailMat, trackRailMatrices.length);
+      for (let i = 0; i < trackRailMatrices.length; i++) trackRailInst.setMatrixAt(i, trackRailMatrices[i]);
+      trackRailInst.instanceMatrix.needsUpdate = true;
+      trackRailInst.computeBoundingSphere();
+      scene.add(trackRailInst);
+    }
+    if (islandCapMatrices.length > 0) {
+      const islandCapInst = new THREE.InstancedMesh(unitBoxGeo, oakFrameMat, islandCapMatrices.length);
+      for (let i = 0; i < islandCapMatrices.length; i++) islandCapInst.setMatrixAt(i, islandCapMatrices[i]);
+      islandCapInst.instanceMatrix.needsUpdate = true;
+      islandCapInst.computeBoundingSphere();
+      scene.add(islandCapInst);
+    }
+    if (benchPlacements.length > 0) {
+      const bCount = benchPlacements.length;
+      const seatInst = new THREE.InstancedMesh(new THREE.BoxGeometry(2.3, 0.14, 0.86), benchLeatherMat, bCount);
+      const frameInst = new THREE.InstancedMesh(new THREE.BoxGeometry(2.36, 0.06, 0.9), oakFrameMat, bCount);
+      const legInst = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.04, 0.04, 0.36, 10), brassMat, bCount * 4);
+      const bObj = new THREE.Object3D();
+      const lObj = new THREE.Object3D();
+      const lLocal = new THREE.Vector3();
+      const lQuat = new THREE.Quaternion();
+      let legIdx = 0;
+      for (let i = 0; i < bCount; i++) {
+        const bp = benchPlacements[i];
+        bObj.position.set(bp.x, 0.47, bp.z);
+        bObj.rotation.set(0, bp.ry, 0);
+        bObj.updateMatrix();
+        seatInst.setMatrixAt(i, bObj.matrix);
+
+        bObj.position.set(bp.x, 0.37, bp.z);
+        bObj.updateMatrix();
+        frameInst.setMatrixAt(i, bObj.matrix);
+
+        lQuat.setFromAxisAngle(_yAxis, bp.ry);
+        for (const lx of [-0.95, 0.95]) {
+          for (const lz of [-0.3, 0.3]) {
+            lLocal.set(lx, 0.18, lz).applyQuaternion(lQuat);
+            lObj.position.set(bp.x + lLocal.x, 0.18, bp.z + lLocal.z);
+            lObj.quaternion.copy(lQuat);
+            lObj.updateMatrix();
+            legInst.setMatrixAt(legIdx++, lObj.matrix);
+          }
+        }
+      }
+      seatInst.instanceMatrix.needsUpdate = true;
+      frameInst.instanceMatrix.needsUpdate = true;
+      legInst.instanceMatrix.needsUpdate = true;
+      seatInst.computeBoundingSphere();
+      frameInst.computeBoundingSphere();
+      legInst.computeBoundingSphere();
+      scene.add(seatInst, frameInst, legInst);
+      occluderMeshes.push(seatInst);
+    }
   }
 
-  // Wing-level occlusion culling + plaque distance culling + mobile fill light tracking
-  const _visDir = new THREE.Vector3();
+  // Exact Frustum + Corrected One-Sided 2D Portal Culling
+  const _projScreenMatrix = new THREE.Matrix4();
+  const _frustum = new THREE.Frustum();
+  const rotundaBox = new THREE.Box3(
+    new THREE.Vector3(-15.5, -0.5, -15.5),
+    new THREE.Vector3(15.5, 9.8, 15.5)
+  );
   function updateVisibility(camera) {
-    const camPos = camera.position;
-    camera.getWorldDirection(_visDir);
+    camera.updateMatrixWorld();
+    _projScreenMatrix.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
+    _frustum.setFromProjectionMatrix(_projScreenMatrix);
 
-    const inNorth = camPos.z < -14.5;
-    const inSouth = camPos.z > 14.5;
-    const inEast = camPos.x > 14.5;
-    const inWest = camPos.x < -14.5;
-    const inRotunda = !inNorth && !inSouth && !inEast && !inWest;
+    const camPos = camera.position;
+    let camWing = null;
+    let dCam = 0;
+    for (let i = 0; i < wingGroups.length; i++) {
+      const w = wingGroups[i];
+      const d = camPos.x * w.dirVec.x + camPos.z * w.dirVec.z;
+      if (d > 14.8) {
+        camWing = w;
+        dCam = d;
+        break;
+      }
+    }
+
+    let rightCamX = 0;
+    let rightCamZ = 0;
+    let latCam = 0;
+    if (camWing) {
+      rightCamX = -camWing.dirVec.z;
+      rightCamZ = camWing.dirVec.x;
+      latCam = camPos.x * rightCamX + camPos.z * rightCamZ;
+    }
 
     for (let i = 0; i < wingGroups.length; i++) {
       const wg = wingGroups[i];
+      if (!_frustum.intersectsBox(wg.box)) {
+        wg.group.visible = false;
+        continue;
+      }
+
       let vis = true;
-      if (inNorth) {
-        if (wg.id === 'east' || wg.id === 'west') vis = false;
-        else if (wg.id === 'south' && (_visDir.z < (camPos.z < -22 ? 0.15 : -0.35))) vis = false;
-      } else if (inSouth) {
-        if (wg.id === 'east' || wg.id === 'west') vis = false;
-        else if (wg.id === 'north' && (_visDir.z > (camPos.z > 22 ? -0.15 : 0.35))) vis = false;
-      } else if (inEast) {
-        if (wg.id === 'north' || wg.id === 'south') vis = false;
-        else if (wg.id === 'west' && (_visDir.x > (camPos.x > 22 ? -0.15 : 0.35))) vis = false;
-      } else if (inWest) {
-        if (wg.id === 'north' || wg.id === 'south') vis = false;
-        else if (wg.id === 'east' && (_visDir.x < (camPos.x < -22 ? 0.15 : -0.35))) vis = false;
-      } else {
-        // In Rotunda: hide wings strictly behind camera
-        const dot = _visDir.x * wg.dirVec.x + _visDir.z * wg.dirVec.z;
-        if (dot < -0.55) vis = false;
+      if (camWing && wg !== camWing) {
+        const dotRight = wg.dirVec.x * rightCamX + wg.dirVec.z * rightCamZ;
+        const s = dotRight > 0.5 ? 1 : dotRight < -0.5 ? -1 : 0;
+        if (s !== 0) {
+          const sLat = s * latCam;
+          if (sLat >= 8.75) {
+            vis = false;
+          } else {
+            const t = (13.5 - sLat) / (8.75 - sLat);
+            const dHit = dCam + t * (13.5 - dCam);
+            if (dHit < -8.75) {
+              vis = false;
+            }
+          }
+        }
       }
       wg.group.visible = vis;
     }
 
-    // Hide rotundaGroup when deep inside a wing and looking away from the center
-    const hideRotunda =
-      (inNorth && camPos.z < -24 && _visDir.z < -0.25) ||
-      (inSouth && camPos.z > 24 && _visDir.z > 0.25) ||
-      (inEast && camPos.x > 24 && _visDir.x > 0.25) ||
-      (inWest && camPos.x < -24 && _visDir.x < -0.25);
-    rotundaGroup.visible = !hideRotunda;
-
-    // Hide plaques > 10m away on mobile (14m desktop) — saves ~50-90% plaque draw calls
-    const plaqueMaxDistSq = isMobile ? 100 : 196;
-    for (let i = 0; i < plaqueEntries.length; i++) {
-      const pe = plaqueEntries[i];
-      if (!pe.wingGroup.visible) continue;
-      pe.mesh.visible = camPos.distanceToSquared(pe.pos) < plaqueMaxDistSq;
-    }
-
-    // On mobile, smoothly keep the single fill PointLight in the active room
-    if (isMobile) {
-      if (inRotunda) {
-        rotundaLight.position.set(0, 7.6, 0);
-      } else if (inNorth) {
-        rotundaLight.position.set(0, 5.5, -38);
-      } else if (inSouth) {
-        rotundaLight.position.set(0, 5.5, 38);
-      } else if (inEast) {
-        rotundaLight.position.set(38, 5.5, 0);
-      } else if (inWest) {
-        rotundaLight.position.set(-38, 5.5, 0);
-      }
-    }
+    rotundaGroup.visible = _frustum.intersectsBox(rotundaBox);
   }
 
   // Assign the pooled real 3D SpotLights to the nearest artworks to the camera (throttled every 6 frames)
@@ -2352,14 +3365,6 @@ export function buildMuseum(scene, exhibitionData, onTextureProgress, options = 
     if (_spotFrame++ % 6 !== 0) return;
     camera.getWorldDirection(_tmpDir);
     const camPos = camera.position;
-
-    if (isMobile && Math.abs(camPos.x) < 14 && Math.abs(camPos.z) < 14) {
-      const spot = spotPool[0];
-      spot.position.set(0, ROTUNDA_HEIGHT - 0.5, 2.8);
-      spot.target.position.set(0, 2.48, 0);
-      spot.intensity = 26;
-      return;
-    }
 
     const scored = [];
     for (let i = 0; i < artworkPlacements.length; i++) {
@@ -2393,11 +3398,16 @@ export function buildMuseum(scene, exhibitionData, onTextureProgress, options = 
     colliders,
     artworkPlacements,
     sculptureGroup,
+    wingGroups,
+    rotundaGroup,
     updateSculpture,
     spaceEnv,
     updateVisibility,
     updateArtworkSpotlights,
     processTextureUploads,
+    hasPendingTextures,
+    getLoadedCount,
+    warmup,
   };
 }
 

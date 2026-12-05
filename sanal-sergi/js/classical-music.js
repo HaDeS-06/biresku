@@ -210,26 +210,41 @@ export class ClassicalMusicPlayer {
   _ensureAudioContext() {
     if (this.ctx) return;
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
-    this.ctx = new AudioCtx();
+    this.ctx = new AudioCtx({ latencyHint: 'playback' });
 
     this.masterGain = this.ctx.createGain();
     this.masterGain.gain.value = this.volume;
 
-    // Gentle museum hall convolution reverb
-    this.reverbNode = this.ctx.createConvolver();
-    this.reverbNode.buffer = this._createHallImpulse(2.4, 2.8);
+    // Ultra-lightweight dual-tap delay reverb (zero convolution CPU overhead on mobile)
+    const dryGain = this.ctx.createGain();
+    dryGain.gain.value = 0.82;
+
+    const delayA = this.ctx.createDelay(0.5);
+    delayA.delayTime.value = 0.11;
+    const delayB = this.ctx.createDelay(0.5);
+    delayB.delayTime.value = 0.21;
+
+    const dampFilter = this.ctx.createBiquadFilter();
+    dampFilter.type = 'lowpass';
+    dampFilter.frequency.value = 1800;
+
+    const fbGain = this.ctx.createGain();
+    fbGain.gain.value = 0.24;
 
     const wetGain = this.ctx.createGain();
-    wetGain.gain.value = 0.38;
-    const dryGain = this.ctx.createGain();
-    dryGain.gain.value = 0.72;
+    wetGain.gain.value = 0.28;
 
     this.dryBus = dryGain;
-    this.wetBus = this.reverbNode;
+    this.wetBus = delayA;
 
     dryGain.connect(this.masterGain);
-    this.reverbNode.connect(wetGain);
+    delayA.connect(dampFilter);
+    dampFilter.connect(delayB);
+    delayB.connect(fbGain);
+    fbGain.connect(delayA);
+    dampFilter.connect(wetGain);
     wetGain.connect(this.masterGain);
+
     this.masterGain.connect(this.ctx.destination);
   }
 
@@ -334,7 +349,11 @@ export class ClassicalMusicPlayer {
   _scheduleAhead() {
     if (!this.isPlaying || !this.ctx) return;
     const track = this.tracks[this.currentTrackIndex];
-    const lookahead = 0.25;
+    // Wide 0.9s lookahead prevents audio stutter even if main thread dips on mobile
+    const lookahead = 0.9;
+    if (this._nextStepTime < this.ctx.currentTime) {
+      this._nextStepTime = this.ctx.currentTime + 0.04;
+    }
 
     while (this._nextStepTime < this.ctx.currentTime + lookahead) {
       const step = this._currentStep;
@@ -364,7 +383,7 @@ export class ClassicalMusicPlayer {
     if (this.isPlaying) return;
     this.isPlaying = true;
     this._nextStepTime = this.ctx.currentTime + 0.05;
-    this._timerId = window.setInterval(() => this._scheduleAhead(), 70);
+    this._timerId = window.setInterval(() => this._scheduleAhead(), 160);
     this._emitState();
   }
 

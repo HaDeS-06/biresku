@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>BİRESKU | 100 Eserlik 3D Sanal Sergi</title>
   <meta name="description" content="Biresku Birleşmiş Ressamlar Kulübü 100 eserlik büyük ölçekli 3D iç mekan sanal sanat galerisi.">
   <link rel="icon" href="data:,">
@@ -41,6 +41,14 @@
   <header class="hud-top">
     <div class="hud-brand-group">
       <a class="hud-back-link" href="/dergi/sanatcilar/" title="Sanatçılar Dizini">← Portal</a>
+      <button type="button" id="btn-fullscreen" class="hud-btn hud-btn-icon" aria-label="Tam ekran" aria-pressed="false" title="Tam ekran">
+        <svg class="fs-icon-enter" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/>
+        </svg>
+        <svg class="fs-icon-exit" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"/>
+        </svg>
+      </button>
       <div class="hud-title-wrap">
         <span class="hud-title">BİRESKU SANAL SERGİ</span>
         <span id="location-badge">Merkez Rotunda</span>
@@ -78,6 +86,16 @@
       <span aria-hidden="true">♪</span>
       <input type="range" id="music-volume" min="0" max="100" value="42" aria-label="Ses seviyesi">
     </label>
+  </div>
+
+  <!-- Mobil Dokunmatik Yürüyüş Kontrolleri -->
+  <div class="mobile-pad" aria-label="Mobil yürüyüş kontrolleri">
+    <button type="button" class="pad-btn pad-up" data-key="KeyW" aria-label="İleri yürü">▲</button>
+    <div class="pad-mid">
+      <button type="button" class="pad-btn" data-key="KeyA" aria-label="Sola yürü">◀</button>
+      <button type="button" class="pad-btn" data-key="KeyS" aria-label="Geri yürü">▼</button>
+      <button type="button" class="pad-btn" data-key="KeyD" aria-label="Sağa yürü">▶</button>
+    </div>
   </div>
 
   <!-- Sağ Alt 2D Kat Planı Mini Harita -->

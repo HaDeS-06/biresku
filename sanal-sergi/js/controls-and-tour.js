@@ -41,10 +41,25 @@ export class MuseumController {
     // Drag & PointerLock state
     this.isPointerLocked = false;
     this.isDragging = false;
+    this.activeLookPointerId = null;
+    this.activeLookPointerType = 'mouse';
     this.dragDistance = 0;
     this.lastDragDistance = 0;
     this.lastPointer = { x: 0, y: 0 };
     this.hoveredArtwork = null;
+
+    // Pre-allocated scratch vectors (zero per-frame GC)
+    this._fwd = new THREE.Vector3();
+    this._right = new THREE.Vector3();
+    this._up = new THREE.Vector3(0, 1, 0);
+    this._move = new THREE.Vector3();
+    this._minimapDir = new THREE.Vector3();
+
+    // Cached static minimap layer + dirty state
+    this._minimapStaticCanvas = null;
+    this._lastMinimapPx = NaN;
+    this._lastMinimapPz = NaN;
+    this._lastMinimapAngle = NaN;
 
     // Smooth Glide / Teleport state
     this.glideActive = false;
@@ -64,8 +79,21 @@ export class MuseumController {
     // Floor teleport ring
     this.teleportRing = this._createTeleportRing();
 
+    this.wingsById = new Map((exhibitionData?.wings || []).map((w) => [w.id, w]));
+    this._padResetCallbacks = [];
     this.lastWingName = '';
     this._bindEvents();
+  }
+
+  releaseAllInputs() {
+    this.keys.clear();
+    this.glideActive = false;
+    this.isDragging = false;
+    this.activeLookPointerId = null;
+    this.dragDistance = 0;
+    for (const resetPad of this._padResetCallbacks) {
+      resetPad();
+    }
   }
 
   _createTeleportRing() {
@@ -115,7 +143,13 @@ export class MuseumController {
         this._inspectCenterOrPointer(0, 0);
         return;
       }
+      if (this.activeLookPointerId !== null && this.activeLookPointerId !== e.pointerId) {
+        this.lastDragDistance = 999;
+        return;
+      }
       this.isDragging = true;
+      this.activeLookPointerId = e.pointerId;
+      this.activeLookPointerType = e.pointerType || 'mouse';
       this.dragDistance = 0;
       this.lastPointer = { x: e.clientX, y: e.clientY };
     });
@@ -133,6 +167,7 @@ export class MuseumController {
       }
 
       if (this.isDragging) {
+        if (e.pointerId !== this.activeLookPointerId) return;
         const dx = e.clientX - this.lastPointer.x;
         const dy = e.clientY - this.lastPointer.y;
         this.dragDistance += Math.hypot(dx, dy);
@@ -143,12 +178,16 @@ export class MuseumController {
           if (this.tourActive) this.stopTour();
         }
 
+        const isTouch = this.activeLookPointerType === 'touch';
+        const sensX = isTouch ? 0.0046 : 0.0032;
+        const sensY = isTouch ? 0.0040 : 0.0028;
+
         this.euler.setFromQuaternion(this.camera.quaternion);
-        this.euler.y += dx * 0.0032;
-        this.euler.x += dy * 0.0028;
+        this.euler.y += dx * sensX;
+        this.euler.x += dy * sensY;
         this.euler.x = THREE.MathUtils.clamp(this.euler.x, -Math.PI / 2.4, Math.PI / 2.4);
         this.camera.quaternion.setFromEuler(this.euler);
-      } else {
+      } else if (e.pointerType !== 'touch') {
         const rect = this.domElement.getBoundingClientRect();
         const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
         const ny = -((e.clientY - rect.top) / rect.height) * 2 + 1;
@@ -156,19 +195,27 @@ export class MuseumController {
       }
     });
 
-    window.addEventListener('pointerup', () => {
-      if (!this.isDragging) return;
+    window.addEventListener('pointerup', (e) => {
+      if (!this.isDragging || e.pointerId !== this.activeLookPointerId) return;
       this.isDragging = false;
+      this.activeLookPointerId = null;
       this.lastDragDistance = this.dragDistance;
     });
 
-    window.addEventListener('pointercancel', () => {
+    window.addEventListener('pointercancel', (e) => {
+      if (e.pointerId !== this.activeLookPointerId) return;
       this.isDragging = false;
+      this.activeLookPointerId = null;
     });
 
     window.addEventListener('blur', () => {
-      this.isDragging = false;
-      this.keys.clear();
+      this.releaseAllInputs();
+    });
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        this.releaseAllInputs();
+      }
     });
 
     this.domElement.addEventListener('click', (e) => {
@@ -195,6 +242,42 @@ export class MuseumController {
         this.glideTo(target, null, 0.75);
       });
     }
+
+    // Mobile touch walk pad buttons
+    document.querySelectorAll('.mobile-pad .pad-btn[data-key]').forEach((btn) => {
+      const code = btn.dataset.key;
+      let padPointerId = null;
+      const resetPad = () => {
+        const pid = padPointerId;
+        padPointerId = null;
+        this.keys.delete(code);
+        btn.classList.remove('pressed');
+        if (pid !== null && btn.hasPointerCapture?.(pid)) {
+          try { btn.releasePointerCapture(pid); } catch {}
+        }
+      };
+      this._padResetCallbacks.push(resetPad);
+      const press = (e) => {
+        e.preventDefault();
+        if (padPointerId !== null) return;
+        padPointerId = e.pointerId;
+        if (btn.setPointerCapture) {
+          try { btn.setPointerCapture(e.pointerId); } catch {}
+        }
+        this.glideActive = false;
+        if (this.tourActive) this.stopTour();
+        this.keys.add(code);
+        btn.classList.add('pressed');
+      };
+      const release = (e) => {
+        if (e && e.pointerId !== undefined && e.pointerId !== padPointerId) return;
+        resetPad();
+      };
+      btn.addEventListener('pointerdown', press);
+      btn.addEventListener('pointerup', release);
+      btn.addEventListener('pointercancel', release);
+      btn.addEventListener('lostpointercapture', release);
+    });
   }
 
   requestPointerLock() {
@@ -214,13 +297,19 @@ export class MuseumController {
     }
   }
 
+  _resolveHitArtwork(hit) {
+    if (!hit || !hit.object || !hit.object.userData) return null;
+    const ud = hit.object.userData;
+    return (typeof ud.getArtworkForHit === 'function' ? ud.getArtworkForHit(hit) : ud.artwork) || null;
+  }
+
   _updateHover(nx, ny) {
     this.pointerNDC.set(nx, ny);
     this.raycaster.setFromCamera(this.pointerNDC, this.camera);
     const hits = this.raycaster.intersectObjects(this.museumData.clickableMeshes, false);
+    const art = hits.length > 0 && hits[0].distance < 22 ? this._resolveHitArtwork(hits[0]) : null;
 
-    if (hits.length > 0 && hits[0].distance < 22) {
-      const art = hits[0].object.userData.artwork;
+    if (art) {
       this.hoveredArtwork = art;
       this.domElement.style.cursor = 'pointer';
       if (this.hoverBadgeEl) {
@@ -242,7 +331,8 @@ export class MuseumController {
     this.raycaster.setFromCamera(this.pointerNDC, this.camera);
     const hits = this.raycaster.intersectObjects(this.museumData.clickableMeshes, false);
     if (hits.length > 0 && hits[0].distance < 22) {
-      const art = hits[0].object.userData.artwork;
+      const art = this._resolveHitArtwork(hits[0]);
+      if (!art) return false;
       this.exitPointerLock();
       this.onOpenArtwork(art);
       return true;
@@ -298,7 +388,7 @@ export class MuseumController {
 
   teleportToWing(wingId) {
     this.stopTour();
-    const wing = this.exhibitionData.wings.find((w) => w.id === wingId);
+    const wing = this.wingsById.get(wingId);
     if (!wing) return;
     const fwd = new THREE.Vector3(wing.direction.x, 0, wing.direction.z);
     const pos = fwd.clone().multiplyScalar(15.5);
@@ -400,13 +490,13 @@ export class MuseumController {
       }
     } else {
       // WASD / Arrow Key Walk
-      const forward = new THREE.Vector3();
+      const forward = this._fwd;
       this.camera.getWorldDirection(forward);
       forward.y = 0;
       forward.normalize();
 
-      const right = new THREE.Vector3().crossVectors(forward, new THREE.Vector3(0, 1, 0)).normalize();
-      const move = new THREE.Vector3();
+      const right = this._right.crossVectors(forward, this._up).normalize();
+      const move = this._move.set(0, 0, 0);
 
       if (this.keys.has('KeyW') || this.keys.has('ArrowUp')) move.add(forward);
       if (this.keys.has('KeyS') || this.keys.has('ArrowDown')) move.sub(forward);
@@ -446,7 +536,7 @@ export class MuseumController {
 
     let current = 'Merkez Rotunda';
     if (wingId) {
-      const wing = this.exhibitionData.wings.find((w) => w.id === wingId);
+      const wing = this.wingsById.get(wingId);
       current = wing ? (wing.subtitle ? `${wing.name} · ${wing.subtitle}` : wing.name) : wingId;
     }
 
@@ -456,16 +546,17 @@ export class MuseumController {
     }
   }
 
-  _drawMinimap() {
-    if (!this.minimapCtx || !this.minimapCanvas) return;
-    const ctx = this.minimapCtx;
+  _buildStaticMinimap() {
     const w = this.minimapCanvas.width;
     const h = this.minimapCanvas.height;
+    const staticCanvas = document.createElement('canvas');
+    staticCanvas.width = w;
+    staticCanvas.height = h;
+    const ctx = staticCanvas.getContext('2d');
     const scale = w / 152; // -76 to +76 meters
     const toX = (wx) => w / 2 + wx * scale;
     const toY = (wz) => h / 2 + wz * scale;
 
-    ctx.clearRect(0, 0, w, h);
     ctx.fillStyle = 'rgba(16, 18, 24, 0.94)';
     ctx.fillRect(0, 0, w, h);
 
@@ -502,13 +593,40 @@ export class MuseumController {
       ctx.fillRect(toX(p.position.x) - 1.3, toY(p.position.z) - 1.3, 2.6, 2.6);
     }
 
-    // Player Position + FOV Cone
-    const px = toX(this.camera.position.x);
-    const pz = toY(this.camera.position.z);
-    const dir = new THREE.Vector3();
-    this.camera.getWorldDirection(dir);
-    const angle = Math.atan2(dir.z, dir.x);
+    this._minimapStaticCanvas = staticCanvas;
+  }
 
+  _drawMinimap() {
+    if (!this.minimapCtx || !this.minimapCanvas) return;
+    const w = this.minimapCanvas.width;
+    const h = this.minimapCanvas.height;
+    if (!this._minimapStaticCanvas) {
+      this._buildStaticMinimap();
+    }
+
+    const scale = w / 152;
+    const px = w / 2 + this.camera.position.x * scale;
+    const pz = h / 2 + this.camera.position.z * scale;
+    this.camera.getWorldDirection(this._minimapDir);
+    const angle = Math.atan2(this._minimapDir.z, this._minimapDir.x);
+
+    // Skip 2D canvas redraw when camera hasn't moved or rotated meaningfully
+    if (
+      Math.abs(px - this._lastMinimapPx) < 0.15 &&
+      Math.abs(pz - this._lastMinimapPz) < 0.15 &&
+      Math.abs(angle - this._lastMinimapAngle) < 0.02
+    ) {
+      return;
+    }
+    this._lastMinimapPx = px;
+    this._lastMinimapPz = pz;
+    this._lastMinimapAngle = angle;
+
+    const ctx = this.minimapCtx;
+    ctx.clearRect(0, 0, w, h);
+    ctx.drawImage(this._minimapStaticCanvas, 0, 0);
+
+    // Player Position + FOV Cone
     ctx.fillStyle = 'rgba(212, 175, 99, 0.28)';
     ctx.beginPath();
     ctx.moveTo(px, pz);
