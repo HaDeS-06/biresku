@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BİRESKU | 100 Eserlik 3D Sanal Sergi</title>
+  <meta name="description" content="Biresku Birleşmiş Ressamlar Kulübü 100 eserlik büyük ölçekli 3D iç mekan sanal sanat galerisi.">
+  <link rel="icon" href="data:,">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/sanal-sergi/css/gallery.css">
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "/sanal-sergi/vendor/three/three.module.js",
+      "three/addons/": "/sanal-sergi/vendor/three/addons/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <!-- Yükleme Ekranı -->
+  <div id="loading-overlay" role="status" aria-live="polite">
+    <h1 class="loading-brand">SANAL SANAT GALERİSİ</h1>
+    <p id="loading-sub" class="loading-sub">100 Seçkin Eser · 4 Sergi Kanadı</p>
+    <div class="loading-bar-track">
+      <div id="loading-bar-fill"></div>
+    </div>
+    <span id="loading-status">Galeri mimarisi hazırlanıyor…</span>
+  </div>
+
+  <!-- 3D WebGL Sahne -->
+  <canvas id="museum-canvas" aria-label="Biresku 3D Sanal Sanat Galerisi"></canvas>
+  <div class="crosshair" aria-hidden="true"></div>
+
+  <!-- Üst HUD Barı -->
+  <header class="hud-top">
+    <div class="hud-brand-group">
+      <a class="hud-back-link" href="/dergi/sanatcilar/" title="Sanatçılar Dizini">← Portal</a>
+      <div class="hud-title-wrap">
+        <span class="hud-title">BİRESKU SANAL SERGİ</span>
+        <span id="location-badge">Merkez Rotunda</span>
+      </div>
+    </div>
+
+    <div class="hud-actions">
+      <button type="button" id="btn-walk-mode" class="hud-btn">Serbest Yürüyüş</button>
+      <button type="button" id="btn-tour-prev" class="hud-btn" hidden aria-label="Önceki durak">‹</button>
+      <button type="button" id="btn-tour-toggle" class="hud-btn"><span class="icon">▶</span> Rehberli Tur</button>
+      <button type="button" id="btn-tour-next" class="hud-btn" hidden aria-label="Sonraki durak">›</button>
+      <button type="button" id="btn-drawer-toggle" class="hud-btn">Kanatlar &amp; Sanatçılar</button>
+    </div>
+  </header>
+
+  <!-- Etkileşim & Tur Bildirimleri -->
+  <div id="tour-banner" aria-live="polite"></div>
+  <div id="hover-badge" aria-live="polite"></div>
+
+  <!-- Sol Alt Kontrol İpucu -->
+  <aside class="controls-hint" aria-label="Kontrol kısayolları">
+    <strong>Yürüyüş:</strong> WASD / Ok Tuşları &nbsp;·&nbsp;
+    <strong>Bakış:</strong> Sürükle veya Serbest Yürüyüş<br>
+    <strong>Işınlan:</strong> Zemine veya Haritaya Tıkla &nbsp;·&nbsp;
+    <strong>İncele:</strong> Tabloya Tıkla
+  </aside>
+
+  <!-- Alt Orta Klasik Müzik Çalar -->
+  <div class="music-bar" role="region" aria-label="Galeri müziği">
+    <button type="button" id="music-prev" class="music-btn" title="Önceki beste" aria-label="Önceki beste">‹</button>
+    <button type="button" id="music-toggle" class="music-btn" title="Müziği başlat / duraklat" aria-label="Müziği başlat veya duraklat">▶</button>
+    <button type="button" id="music-next" class="music-btn" title="Sonraki beste" aria-label="Sonraki beste">›</button>
+    <select id="music-track-select" aria-label="Klasik müzik bestesi seçin"></select>
+    <label class="music-vol-wrap" title="Müzik sesi">
+      <span aria-hidden="true">♪</span>
+      <input type="range" id="music-volume" min="0" max="100" value="42" aria-label="Ses seviyesi">
+    </label>
+  </div>
+
+  <!-- Sağ Alt 2D Kat Planı Mini Harita -->
+  <div class="minimap-wrap">
+    <canvas id="minimap-canvas" width="168" height="168" title="Kat planında ışınlanmak için tıklayın"></canvas>
+    <span class="minimap-label">2D Kat Planı</span>
+  </div>
+
+  <!-- Sağ Çekmece: Kanatlar & Sanatçılar -->
+  <aside id="nav-drawer" aria-label="Sergi kanatları ve sanatçılar">
+    <div class="drawer-header">
+      <h2>SERGİ REHBERİ</h2>
+      <button type="button" id="btn-drawer-close" class="modal-icon-btn" aria-label="Menüyü kapat">✕</button>
+    </div>
+    <div class="drawer-body">
+      <button type="button" id="btn-rotunda" class="drawer-wing-btn">
+        <span class="wing-title">Merkez Rotunda</span>
+        <span class="wing-sub">Karşılama Holü &amp; Biresku Anıtı</span>
+      </button>
+
+      <section>
+        <h3 id="drawer-wings-title" class="drawer-section-title">Sergi Kanatları</h3>
+        <div id="drawer-wing-list" class="drawer-list"></div>
+      </section>
+
+      <section>
+        <h3 id="drawer-artists-title" class="drawer-section-title">Sanatçılar</h3>
+        <div id="drawer-artist-list" class="drawer-list"></div>
+      </section>
+    </div>
+  </aside>
+
+  <!-- 2D Tam Çözünürlüklü Eser İnceleme Modalı -->
+  <dialog id="artwork-modal" closedby="any" aria-labelledby="modal-artist-name">
+    <div class="modal-media-pane">
+      <div id="modal-img-wrap" title="Yakınlaştırmak için tıklayın">
+        <img id="modal-artwork-img" src="" alt="">
+      </div>
+      <span id="modal-hd-spinner" hidden>Tam çözünürlük yükleniyor…</span>
+    </div>
+
+    <div class="modal-info-pane">
+      <div class="modal-top-row">
+        <span id="modal-wing-tag"></span>
+        <form method="dialog" class="modal-close-form">
+          <button type="submit" class="modal-icon-btn" aria-label="Kapat" autofocus>✕</button>
+        </form>
+      </div>
+
+      <h1 id="modal-artist-name"></h1>
+      <p id="modal-artwork-title" hidden></p>
+
+      <div class="modal-submeta">
+        <span id="modal-artist-discipline"></span>
+        <span id="modal-artist-period"></span>
+      </div>
+
+      <blockquote id="modal-artist-quote" hidden></blockquote>
+      <p id="modal-artist-bio"></p>
+
+      <div class="modal-actions-row">
+        <button type="button" id="modal-zoom" class="hud-btn">Yakınlaştır</button>
+        <button type="button" id="modal-teleport" class="hud-btn">Tablonun Önüne Git</button>
+        <a id="modal-profile-link" class="modal-primary-link" href="#">Sanatçı Profili →</a>
+      </div>
+
+      <div class="modal-nav-footer">
+        <button type="button" id="modal-prev" class="hud-btn">← Önceki Eser</button>
+        <span id="modal-counter">1 / 100</span>
+        <button type="button" id="modal-next" class="hud-btn">Sonraki Eser →</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script type="module" src="/sanal-sergi/js/app.js"></script>
+</body>
+</html>

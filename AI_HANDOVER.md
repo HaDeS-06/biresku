@@ -630,3 +630,17 @@ Kullanıcının *"2. fotodaki gibi bir görüntüde istiyorum ben orda mesela bi
    - `dergi/sanatcilar/index.html`: `#catalogGrid` başına Alev Özas kartı ve `ARTIST_ALIASES` eklendi.
    - `index.html`: `#artistsRail` akışının ilk sırasına Alev Özas flow kartı eklendi.
    - `sitemap.xml`: `https://biresku.com/dergi/sanatcilar/alev-ozas/` eklendi.
+
+
+---
+
+## 22. Kadir Ablak & 100 Eserlik 3D Sanal Sergi Modülü (`/sanal-sergi/` & `/sanalsergi/`)
+
+1. **Kadir Ablak Monografi Sayfası (`dergi/sanatcilar/kadir-ablak/index.html`):**
+   - 15 sayfalık Biresku monografi dergisi, birebir özgeçmiş (CV), hayata ve sanata bakışı, özel söyleşi yanıtı ve 10 seçkin eser (`eser-01.jpg` – `eser-10.jpg`) eklendi; `assets/artists-data.js` ve `dergi/assets/artists-data.js` senkronize edildi.
+2. **100 Eserlik Büyük İç Mekan 3D Sanal Sergi (`sanal-sergi/`):**
+   - Three.js ESM (`sanal-sergi/vendor/three/`) tabanlı Aydınlık Çağdaş Galeri (Merkez Rotunda + 4 Ana Sergi Kanadı), klasik müzik oynatıcı (`js/classical-music.js`), çift modlu gezinme (`WASD` + PointerLock, zemine tıklama, mini harita, rehberli tur) ve 2D tam çözünürlüklü eser inceleme modalı (`<dialog>`).
+   - 100 eserlik bağımsız veri kaynağı: `sanal-sergi/data/exhibition-100.json`.
+   - Optimize 3D duvar önizlemeleri: `assets/gallery-thumbs/` (100 görsel).
+   - Logo ve kabartma dokuları hem `assets/` hem `dergi/assets/` içinde senkron: `biresku-logo-hd.png`, `biresku-logo-sculpt.png`, `biresku-logo-bump.png`.
+   - `/sanalsergi/index.html` yönlendirme rotası, `index.html` navigasyon/hero butonları ve `sitemap.xml` entegrasyonu tamamlandı.
