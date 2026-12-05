@@ -3102,6 +3102,63 @@
       color: var(--accent-hover);
       transform: translateX(3px);
     }
+
+    /* Editorial Gate CTA Buttons */
+    .gate-cta-row {
+      margin-top: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+    .gate-cta-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 26px;
+      background: var(--accent, #c09a58);
+      color: #0f1013;
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: 1px solid var(--accent, #c09a58);
+      border-radius: 4px;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+    .gate-cta-primary:hover {
+      background: var(--accent-hover, #d4af37);
+      border-color: var(--accent-hover, #d4af37);
+      transform: translateY(-1px);
+    }
+    .gate-cta-primary .gate-cta-arrow {
+      transition: transform 0.2s ease;
+    }
+    .gate-cta-primary:hover .gate-cta-arrow {
+      transform: translateX(3px);
+    }
+    .gate-cta-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 22px;
+      background: transparent;
+      color: var(--text, #e6e8ec);
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      text-decoration: none;
+      border: 1px solid var(--border, rgba(255, 255, 255, 0.14));
+      border-radius: 4px;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+    .gate-cta-secondary:hover {
+      border-color: var(--accent, #c09a58);
+      color: var(--accent, #c09a58);
+    }
   </style>
   <link rel="stylesheet" href="/assets/biresku-auth.css?v=20261109_v45">
 </head>
@@ -3437,28 +3494,13 @@
             Aşağıdaki özel bölümlerden dilediğinize doğrudan geçiş yapabilirsiniz.
           </p>
 
-          <div class="reception-stats-bar">
-            <div class="reception-stat-pill">
-              <span>🏛️ Aktif Alanlar:</span>
-              <strong>3 Özel Alan</strong>
-            </div>
-            <div class="reception-stat-pill">
-              <span>🎨 Arşiv &amp; Koleksiyon:</span>
-              <strong>Güncel Seçki</strong>
-            </div>
-            <div class="reception-stat-pill">
-              <span>🛡️ Sanat İnisiyatifi:</span>
-              <strong>Bağımsız Platform</strong>
-            </div>
-          </div>
-
-          <div style="margin-top: 1.5rem; display: flex; flex-wrap: wrap; gap: 12px;">
-            <a href="/sanalsergi/" style="display: inline-flex; align-items: center; gap: 10px; background: linear-gradient(135deg, #c09a58 0%, #d4af37 100%); color: #0f1013; font-weight: 700; font-size: 0.98rem; padding: 13px 24px; border-radius: 10px; text-decoration: none; box-shadow: 0 8px 24px rgba(192, 154, 88, 0.35); transition: transform 0.2s ease;">
-              <span>🏛️ 3D Sanal Sergi'yi Gez (100 Eser)</span>
-              <span>&rarr;</span>
+          <div class="gate-cta-row">
+            <a href="/sanalsergi/" class="gate-cta-primary">
+              <span>3D Sanal Sergi</span>
+              <span class="gate-cta-arrow">&rarr;</span>
             </a>
-            <a href="/dergi/" style="display: inline-flex; align-items: center; gap: 8px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(192, 154, 88, 0.45); color: #f4f5f7; font-weight: 600; font-size: 0.95rem; padding: 13px 20px; border-radius: 10px; text-decoration: none;">
-              <span>📖 Biresku Dergi</span>
+            <a href="/dergi/" class="gate-cta-secondary">
+              <span>Biresku Dergi</span>
             </a>
           </div>
         </div>
