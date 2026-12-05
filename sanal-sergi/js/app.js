@@ -163,7 +163,8 @@ async function init() {
     const height = Math.max(1, Math.floor(document.documentElement.clientHeight || window.innerHeight));
     camera.aspect = width / height;
     camera.updateProjectionMatrix();
-    renderer.setPixelRatio(isMobile ? 1 : Math.min(window.devicePixelRatio, 2));
+    const mobileDpr = Math.min(Math.max(1, Math.round(window.devicePixelRatio || 1)), 2);
+    renderer.setPixelRatio(isMobile ? mobileDpr : Math.min(window.devicePixelRatio, 2));
     renderer.setSize(width, height);
     if (document.hidden || artworkModal.open || (isMobile && navDrawer.classList.contains('open') && width <= 420)) {
       renderer.render(scene, camera);
@@ -228,7 +229,7 @@ async function init() {
         }
       }
     },
-    { maxAnisotropy: renderer.capabilities.getMaxAnisotropy(), isMobile }
+    { maxAnisotropy: renderer.capabilities.getMaxAnisotropy(), maxTextureSize: renderer.capabilities.maxTextureSize, isMobile }
   );
 
   // Fallback dismiss loader after 3.5s even if a texture is slow

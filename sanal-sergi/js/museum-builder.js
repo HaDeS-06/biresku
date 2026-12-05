@@ -27,7 +27,7 @@ function applyTextureQuality(tex, anisotropy = 8, repeatX = 1, repeatY = 1, isSR
   return tex;
 }
 
-function createFloorTextures(anisotropy, generatePBRMaps = true, size = 1024) {
+function createFloorTextures(anisotropy, generatePBRMaps = true, size = 1024, isMobile = false) {
   const s = size / 1024;
   const colorCanvas = document.createElement('canvas');
   colorCanvas.width = size;
@@ -49,7 +49,7 @@ function createFloorTextures(anisotropy, generatePBRMaps = true, size = 1024) {
   }
 
   // Base honed dark basalt / obsidian museum stone
-  ctx.fillStyle = '#181a20';
+  ctx.fillStyle = isMobile ? '#353b47' : '#181a20';
   ctx.fillRect(0, 0, size, size);
   if (bCtx) {
     bCtx.fillStyle = '#c8c8c8';
@@ -64,10 +64,13 @@ function createFloorTextures(anisotropy, generatePBRMaps = true, size = 1024) {
   const tileSize = size / tiles;
 
   // Subtle per-tile tonal variation
+  const baseR = isMobile ? 53 : 24;
+  const baseG = isMobile ? 59 : 26;
+  const baseB = isMobile ? 71 : 32;
   for (let ty = 0; ty < tiles; ty++) {
     for (let tx = 0; tx < tiles; tx++) {
       const shift = Math.floor((Math.random() - 0.5) * 8);
-      ctx.fillStyle = `rgb(${24 + shift}, ${26 + shift}, ${32 + shift})`;
+      ctx.fillStyle = `rgb(${baseR + shift}, ${baseG + shift}, ${baseB + shift})`;
       ctx.fillRect(tx * tileSize, ty * tileSize, tileSize, tileSize);
 
       if (rCtx) {
@@ -86,7 +89,7 @@ function createFloorTextures(anisotropy, generatePBRMaps = true, size = 1024) {
     const y = Math.random() * size;
     const w = (8 + Math.random() * 48) * s;
     const h = (1 + Math.random() * 2.6) * s;
-    const shade = 28 + Math.floor(Math.random() * 22);
+    const shade = (isMobile ? 58 : 28) + Math.floor(Math.random() * (isMobile ? 26 : 22));
     const alpha = 0.08 + Math.random() * 0.16;
     ctx.fillStyle = `rgba(${shade}, ${shade + 2}, ${shade + 7}, ${alpha})`;
     ctx.fillRect(x, y, w, h);
@@ -104,7 +107,7 @@ function createFloorTextures(anisotropy, generatePBRMaps = true, size = 1024) {
     const x = Math.random() * size;
     const y = Math.random() * size;
     const r = 0.6 + Math.random() * 1.4;
-    ctx.fillStyle = 'rgba(10, 11, 15, 0.28)';
+    ctx.fillStyle = isMobile ? 'rgba(28, 32, 40, 0.24)' : 'rgba(10, 11, 15, 0.28)';
     ctx.fillRect(x, y, r * 2, r);
     if (bCtx) {
       bCtx.fillStyle = 'rgba(130, 130, 130, 0.3)';
@@ -117,7 +120,7 @@ function createFloorTextures(anisotropy, generatePBRMaps = true, size = 1024) {
   }
 
   // Precision stone tile grout joints
-  ctx.strokeStyle = 'rgba(10, 11, 14, 0.72)';
+  ctx.strokeStyle = isMobile ? 'rgba(24, 27, 35, 0.62)' : 'rgba(10, 11, 14, 0.72)';
   ctx.lineWidth = 3;
   if (bCtx) {
     bCtx.strokeStyle = '#606060';
@@ -153,7 +156,7 @@ function createFloorTextures(anisotropy, generatePBRMaps = true, size = 1024) {
   };
 }
 
-function createWallTextures(anisotropy, generatePBRMaps = true, size = 1024) {
+function createWallTextures(anisotropy, generatePBRMaps = true, size = 1024, isMobile = false) {
   const s = size / 1024;
   const colorCanvas = document.createElement('canvas');
   colorCanvas.width = size;
@@ -174,8 +177,8 @@ function createWallTextures(anisotropy, generatePBRMaps = true, size = 1024) {
     roughCanvas.height = size;
   }
 
-  // Dark charcoal museum gallery Venetian plaster (#21242c)
-  ctx.fillStyle = '#21242c';
+  // Dark charcoal museum gallery Venetian plaster (#21242c desktop / #4c5362 mobile)
+  ctx.fillStyle = isMobile ? '#4c5362' : '#21242c';
   ctx.fillRect(0, 0, size, size);
   if (bCtx) {
     bCtx.fillStyle = '#808080';
@@ -194,8 +197,8 @@ function createWallTextures(anisotropy, generatePBRMaps = true, size = 1024) {
     const rx = (20 + Math.random() * 52) * s;
     const ry = (10 + Math.random() * 30) * s;
     const angle = Math.random() * Math.PI;
-    const v = 28 + Math.floor(Math.random() * 18);
-    ctx.fillStyle = `rgba(${v},${v + 2},${v + 8},0.22)`;
+    const v = (isMobile ? 70 : 28) + Math.floor(Math.random() * (isMobile ? 24 : 18));
+    ctx.fillStyle = isMobile ? `rgba(${v},${v + 5},${v + 15},0.22)` : `rgba(${v},${v + 2},${v + 8},0.22)`;
     ctx.beginPath();
     ctx.ellipse(x, y, rx, ry, angle, 0, Math.PI * 2);
     ctx.fill();
@@ -222,8 +225,8 @@ function createWallTextures(anisotropy, generatePBRMaps = true, size = 1024) {
   for (let i = 0; i < grainCount; i++) {
     const x = Math.random() * size;
     const y = Math.random() * size;
-    const v = 24 + Math.floor(Math.random() * 26);
-    ctx.fillStyle = `rgba(${v},${v + 2},${v + 8},0.28)`;
+    const v = (isMobile ? 66 : 24) + Math.floor(Math.random() * (isMobile ? 30 : 26));
+    ctx.fillStyle = isMobile ? `rgba(${v},${v + 5},${v + 15},0.22)` : `rgba(${v},${v + 2},${v + 8},0.28)`;
     ctx.fillRect(x, y, 1.5, 1.5);
 
     if (bCtx) {
@@ -367,7 +370,7 @@ function createBrushedMetalTexture(anisotropy) {
 }
 
 function createSpotWashTexture(isMobile = false) {
-  const size = isMobile ? 128 : 512;
+  const size = isMobile ? 256 : 512;
   const s = size / 512;
   const canvas = document.createElement('canvas');
   canvas.width = size;
@@ -375,9 +378,9 @@ function createSpotWashTexture(isMobile = false) {
   const ctx = canvas.getContext('2d');
   // Warm 2900K museum halogen/LED elliptical wash from top-center
   const grad = ctx.createRadialGradient(256 * s, 170 * s, 18 * s, 256 * s, 230 * s, 245 * s);
-  grad.addColorStop(0, 'rgba(255, 224, 148, 0.50)');
-  grad.addColorStop(0.35, 'rgba(255, 214, 128, 0.24)');
-  grad.addColorStop(0.7, 'rgba(255, 205, 115, 0.07)');
+  grad.addColorStop(0, isMobile ? 'rgba(255, 228, 158, 0.68)' : 'rgba(255, 224, 148, 0.50)');
+  grad.addColorStop(0.35, isMobile ? 'rgba(255, 218, 136, 0.36)' : 'rgba(255, 214, 128, 0.24)');
+  grad.addColorStop(0.7, isMobile ? 'rgba(255, 208, 120, 0.12)' : 'rgba(255, 205, 115, 0.07)');
   grad.addColorStop(1, 'rgba(255, 200, 110, 0)');
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, size, size);
@@ -443,8 +446,8 @@ function createBrightStarTexture() {
 }
 
 function createSpaceDomeTexture(isMobile = false) {
-  const w = isMobile ? 1024 : 2048;
-  const h = isMobile ? 512 : 1024;
+  const w = isMobile ? 1536 : 2048;
+  const h = isMobile ? 768 : 1024;
   const s = w / 2048;
   const canvas = document.createElement('canvas');
   canvas.width = w;
@@ -612,8 +615,8 @@ function createSharedPlaqueAtlas(artworks, anisotropy, maxTextureSize = 4096) {
   const count = Math.max(1, artworks.length);
   const cols = 8;
   const rows = Math.ceil(count / cols);
-  let cellW = 256;
-  let cellH = 72;
+  let cellW = 512;
+  let cellH = 144;
   while ((cols * cellW > maxTextureSize || rows * cellH > maxTextureSize) && cellW > 128) {
     cellW = Math.floor(cellW / 2);
     cellH = Math.floor(cellH / 2);
@@ -702,13 +705,17 @@ function drawPlinthSignToContext(ctx, text) {
   ctx.fillText(upperText, w / 2, h / 2);
 }
 
-function createSharedSignAtlas(wings, plinthText, anisotropy) {
-  const totalW = 1024;
-  const totalH = 512;
+function createSharedSignAtlas(wings, plinthText, anisotropy, maxTextureSize = 4096) {
+  let totalW = 2048;
+  let totalH = 1024;
+  while ((totalW > maxTextureSize || totalH > maxTextureSize) && totalW > 1024) {
+    totalW = Math.floor(totalW / 2);
+    totalH = Math.floor(totalH / 2);
+  }
   const cols = 2;
   const rows = 4;
-  const cellW = totalW / cols; // 512
-  const cellH = totalH / rows; // 128
+  const cellW = totalW / cols; // 1024
+  const cellH = totalH / rows; // 256
 
   const canvas = document.createElement('canvas');
   canvas.width = totalW;
@@ -1539,8 +1546,9 @@ function computeWingSlots(artworkCount) {
 
 export function buildMuseum(scene, exhibitionData, onTextureProgress, options = {}) {
   const isMobile = Boolean(options.isMobile);
+  const maxTextureSize = options.maxTextureSize || 4096;
   const maxAniso = options.maxAnisotropy || 4;
-  const anisotropy = isMobile ? Math.min(maxAniso, 4) : Math.min(maxAniso, 16);
+  const anisotropy = isMobile ? Math.min(maxAniso, 8) : Math.min(maxAniso, 16);
 
   const makeMat = (stdOpts, lambertOpts = {}) => {
     if (!isMobile) return new THREE.MeshStandardMaterial(stdOpts);
@@ -1561,7 +1569,7 @@ export function buildMuseum(scene, exhibitionData, onTextureProgress, options = 
     return new THREE.MeshBasicMaterial(opts);
   };
 
-  const floorTex = createFloorTextures(anisotropy, !isMobile, isMobile ? 512 : 1024);
+  const floorTex = createFloorTextures(anisotropy, !isMobile, 1024, isMobile);
   const floorMat = makeMat({
     map: floorTex.map,
     bumpMap: isMobile ? null : floorTex.bumpMap,
@@ -1572,7 +1580,7 @@ export function buildMuseum(scene, exhibitionData, onTextureProgress, options = 
     envMapIntensity: 0.55,
   });
 
-  const wallTex = createWallTextures(anisotropy, !isMobile, isMobile ? 512 : 1024);
+  const wallTex = createWallTextures(anisotropy, !isMobile, 1024, isMobile);
   const wallMat = makeMat({
     map: wallTex.map,
     bumpMap: isMobile ? null : wallTex.bumpMap,
@@ -1631,7 +1639,7 @@ export function buildMuseum(scene, exhibitionData, onTextureProgress, options = 
   });
 
   const passepartoutMat = makeMat({
-    color: isMobile ? 0xedeae2 : 0xfcfbf8,
+    color: isMobile ? 0xf7f5ef : 0xfcfbf8,
     roughness: 0.9,
     metalness: 0.0,
     polygonOffset: true,
@@ -1652,13 +1660,13 @@ export function buildMuseum(scene, exhibitionData, onTextureProgress, options = 
     map: floorTex.map,
     bumpMap: isMobile ? null : floorTex.bumpMap,
     bumpScale: 0.008,
-    color: 0x3a3e4a,
+    color: isMobile ? 0x586070 : 0x3a3e4a,
     roughness: 0.44,
     metalness: 0.08,
   });
 
   const foliageMat = makeMat({
-    color: 0x4c6344,
+    color: isMobile ? 0x5e7c52 : 0x4c6344,
     roughness: 0.78,
     metalness: 0.02,
   });
@@ -1696,7 +1704,7 @@ export function buildMuseum(scene, exhibitionData, onTextureProgress, options = 
     transparent: true,
     depthWrite: false,
     blending: THREE.AdditiveBlending,
-    opacity: 0.52,
+    opacity: isMobile ? 0.72 : 0.52,
     polygonOffset: true,
     polygonOffsetFactor: 6,
     polygonOffsetUnits: 6,
@@ -1711,22 +1719,32 @@ export function buildMuseum(scene, exhibitionData, onTextureProgress, options = 
   // --- Outer Space Sky (visible through ceiling glass) ---
   const spaceEnv = buildSpaceEnvironment(scene, isMobile);
 
-  // --- Realistic Dark Gallery Lighting ---
+  // --- Realistic Dark Gallery Lighting (mobile uses bright contemporary gallery fill + 1 dynamic room light) ---
+  if (isMobile) {
+    const ambientLight = new THREE.AmbientLight(0xf0f2f8, 0.78);
+    scene.add(ambientLight);
+  }
+
   const hemiLight = new THREE.HemisphereLight(
-    isMobile ? 0xa8c0e8 : 0x88a4d4,
-    isMobile ? 0x36322c : 0x1e1d1a,
-    isMobile ? 1.35 : 0.44
+    isMobile ? 0xe0ebff : 0x88a4d4,
+    isMobile ? 0x746b5f : 0x1e1d1a,
+    isMobile ? 1.55 : 0.44
   );
   scene.add(hemiLight);
 
   const dirLight = new THREE.DirectionalLight(
-    isMobile ? 0xfff1d8 : 0xffedd0,
-    isMobile ? 0.72 : 0.22
+    isMobile ? 0xfff4e0 : 0xffedd0,
+    isMobile ? 0.95 : 0.22
   );
   dirLight.position.set(14, 28, 16);
   scene.add(dirLight);
 
-  if (!isMobile) {
+  let mobileRoomLight = null;
+  if (isMobile) {
+    mobileRoomLight = new THREE.PointLight(0xffe4b8, 12.0, 62, 1.0);
+    mobileRoomLight.position.set(0, 7.6, 0);
+    scene.add(mobileRoomLight);
+  } else {
     const rotundaLight = new THREE.PointLight(0xffdfb0, 0.95, 36, 1.2);
     rotundaLight.position.set(0, 7.6, 0);
     scene.add(rotundaLight);
@@ -1774,13 +1792,13 @@ export function buildMuseum(scene, exhibitionData, onTextureProgress, options = 
     ? new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide })
     : null;
   const sharedSignAtlas = isMobile
-    ? createSharedSignAtlas(exhibitionData.wings, 'BİRESKU SANAL SANAT GALERİSİ', anisotropy)
+    ? createSharedSignAtlas(exhibitionData.wings, 'BİRESKU SANAL SANAT GALERİSİ', anisotropy, maxTextureSize)
     : null;
   const sharedSignAtlasMat = sharedSignAtlas
     ? new THREE.MeshBasicMaterial({ map: sharedSignAtlas.tex, toneMapped: false })
     : null;
   const sharedPlaqueAtlas = isMobile
-    ? createSharedPlaqueAtlas(exhibitionData.artworks, anisotropy, options.maxTextureSize || 4096)
+    ? createSharedPlaqueAtlas(exhibitionData.artworks, anisotropy, maxTextureSize)
     : null;
   const sharedPlaqueMat = sharedPlaqueAtlas
     ? new THREE.MeshBasicMaterial({ map: sharedPlaqueAtlas.tex, toneMapped: false })
@@ -1793,7 +1811,7 @@ export function buildMuseum(scene, exhibitionData, onTextureProgress, options = 
     _rotInstObj.rotation.set(Math.PI / 2, 0, 0);
     _rotInstObj.scale.set(1, 1, 1);
     _rotInstObj.updateMatrix();
-    rotundaLambertEntries.push({ geometry: rotCeilingGeo, matrix: _rotInstObj.matrix.clone(), color: 0x323848 });
+    rotundaLambertEntries.push({ geometry: rotCeilingGeo, matrix: _rotInstObj.matrix.clone(), color: 0x586070 });
   } else {
     const rotCeiling = new THREE.Mesh(rotCeilingGeo, ceilingMat);
     rotCeiling.position.set(0, ROTUNDA_HEIGHT, 0);
@@ -1808,7 +1826,7 @@ export function buildMuseum(scene, exhibitionData, onTextureProgress, options = 
     _rotInstObj.rotation.set(0, 0, 0);
     _rotInstObj.scale.set(1, 1, 1);
     _rotInstObj.updateMatrix();
-    rotundaLambertEntries.push({ geometry: oculusRevealGeo, matrix: _rotInstObj.matrix.clone(), color: 0x282d3a });
+    rotundaLambertEntries.push({ geometry: oculusRevealGeo, matrix: _rotInstObj.matrix.clone(), color: 0x464e5e });
   } else {
     const oculusReveal = new THREE.Mesh(oculusRevealGeo, cofferBeamMat);
     oculusReveal.material.side = THREE.DoubleSide;
@@ -1836,7 +1854,7 @@ export function buildMuseum(scene, exhibitionData, onTextureProgress, options = 
     _rotInstObj.rotation.set(Math.PI / 2, 0, 0);
     _rotInstObj.scale.set(1, 1, 1);
     _rotInstObj.updateMatrix();
-    rotundaLambertEntries.push({ geometry: rotSkylightRingGeo, matrix: _rotInstObj.matrix.clone(), color: 0xd4aa62 });
+    rotundaLambertEntries.push({ geometry: rotSkylightRingGeo, matrix: _rotInstObj.matrix.clone(), color: 0xe4bc72 });
   } else {
     const rotSkylightRing = new THREE.Mesh(rotSkylightRingGeo, brassMat);
     rotSkylightRing.position.set(0, ROTUNDA_HEIGHT - 0.02, 0);
@@ -1852,7 +1870,7 @@ export function buildMuseum(scene, exhibitionData, onTextureProgress, options = 
       _rotInstObj.rotation.set(0, (i * Math.PI) / 6, 0);
       _rotInstObj.scale.set(1, 1, 1);
       _rotInstObj.updateMatrix();
-      rotundaLambertEntries.push({ geometry: rotMullionGeo, matrix: _rotInstObj.matrix.clone(), color: 0x4c505e });
+      rotundaLambertEntries.push({ geometry: rotMullionGeo, matrix: _rotInstObj.matrix.clone(), color: 0x687082 });
     }
   } else {
     const rotMullionInst = new THREE.InstancedMesh(rotMullionGeo, mullionMat, 6);
@@ -1873,7 +1891,7 @@ export function buildMuseum(scene, exhibitionData, onTextureProgress, options = 
     _rotInstObj.rotation.set(Math.PI / 2, 0, 0);
     _rotInstObj.scale.set(1, 1, 1);
     _rotInstObj.updateMatrix();
-    rotundaLambertEntries.push({ geometry: innerGlassRingGeo, matrix: _rotInstObj.matrix.clone(), color: 0x4c505e });
+    rotundaLambertEntries.push({ geometry: innerGlassRingGeo, matrix: _rotInstObj.matrix.clone(), color: 0x687082 });
   } else {
     const innerGlassRing = new THREE.Mesh(innerGlassRingGeo, mullionMat);
     innerGlassRing.position.set(0, ROTUNDA_HEIGHT + 0.42, 0);
@@ -1900,7 +1918,7 @@ export function buildMuseum(scene, exhibitionData, onTextureProgress, options = 
     _rotInstObj.scale.set(1, 1, 1);
     _rotInstObj.updateMatrix();
     if (isMobile) {
-      rotundaLambertEntries.push({ geometry: cornerWallGeo, matrix: _rotInstObj.matrix.clone(), color: 0x262a34 });
+      rotundaLambertEntries.push({ geometry: cornerWallGeo, matrix: _rotInstObj.matrix.clone(), color: 0x485060 });
     } else {
       cornerWallInst.setMatrixAt(i, _rotInstObj.matrix);
     }
@@ -1908,7 +1926,7 @@ export function buildMuseum(scene, exhibitionData, onTextureProgress, options = 
     _rotInstObj.position.set(c.x, 0.11, c.z);
     _rotInstObj.updateMatrix();
     if (isMobile) {
-      rotundaLambertEntries.push({ geometry: cornerBaseGeo, matrix: _rotInstObj.matrix.clone(), color: 0x1e222c });
+      rotundaLambertEntries.push({ geometry: cornerBaseGeo, matrix: _rotInstObj.matrix.clone(), color: 0x303642 });
     } else {
       cornerBaseInst.setMatrixAt(i, _rotInstObj.matrix);
     }
@@ -1940,7 +1958,7 @@ export function buildMuseum(scene, exhibitionData, onTextureProgress, options = 
     _rotInstObj.position.set(cx, ROTUNDA_HEIGHT / 2, cz);
     _rotInstObj.updateMatrix();
     if (isMobile) {
-      rotundaLambertEntries.push({ geometry: colShaftGeo, matrix: _rotInstObj.matrix.clone(), color: 0x3a3e4a });
+      rotundaLambertEntries.push({ geometry: colShaftGeo, matrix: _rotInstObj.matrix.clone(), color: 0x5e6678 });
     } else {
       colShaftInst.setMatrixAt(i, _rotInstObj.matrix);
     }
@@ -1948,7 +1966,7 @@ export function buildMuseum(scene, exhibitionData, onTextureProgress, options = 
     _rotInstObj.position.set(cx, 0.175, cz);
     _rotInstObj.updateMatrix();
     if (isMobile) {
-      rotundaLambertEntries.push({ geometry: colBaseGeo, matrix: _rotInstObj.matrix.clone(), color: 0x1e222c });
+      rotundaLambertEntries.push({ geometry: colBaseGeo, matrix: _rotInstObj.matrix.clone(), color: 0x303642 });
     } else {
       colBaseInst.setMatrixAt(i, _rotInstObj.matrix);
     }
@@ -1956,7 +1974,7 @@ export function buildMuseum(scene, exhibitionData, onTextureProgress, options = 
     _rotInstObj.position.set(cx, ROTUNDA_HEIGHT - 0.14, cz);
     _rotInstObj.updateMatrix();
     if (isMobile) {
-      rotundaLambertEntries.push({ geometry: colCapGeo, matrix: _rotInstObj.matrix.clone(), color: 0x282d3a });
+      rotundaLambertEntries.push({ geometry: colCapGeo, matrix: _rotInstObj.matrix.clone(), color: 0x464e5e });
     } else {
       colCapInst.setMatrixAt(i, _rotInstObj.matrix);
     }
@@ -1988,7 +2006,7 @@ export function buildMuseum(scene, exhibitionData, onTextureProgress, options = 
     _rotInstObj.scale.set(1, 1, 1);
     _rotInstObj.updateMatrix();
     if (isMobile) {
-      rotundaLambertEntries.push({ geometry: potGeo, matrix: _rotInstObj.matrix.clone(), color: 0x3a3e4a });
+      rotundaLambertEntries.push({ geometry: potGeo, matrix: _rotInstObj.matrix.clone(), color: 0x5e6678 });
     } else {
       potInst.setMatrixAt(i, _rotInstObj.matrix);
     }
@@ -1996,7 +2014,7 @@ export function buildMuseum(scene, exhibitionData, onTextureProgress, options = 
     _rotInstObj.position.set(px, 1.35, pz);
     _rotInstObj.updateMatrix();
     if (isMobile) {
-      globalLambertEntries.push({ geometry: trunkGeo, matrix: _rotInstObj.matrix.clone(), color: 0x4a3829 });
+      globalLambertEntries.push({ geometry: trunkGeo, matrix: _rotInstObj.matrix.clone(), color: 0x644d39 });
     } else {
       trunkInst.setMatrixAt(i, _rotInstObj.matrix);
     }
@@ -2011,7 +2029,7 @@ export function buildMuseum(scene, exhibitionData, onTextureProgress, options = 
       _rotInstObj.scale.set(r, r, r);
       _rotInstObj.updateMatrix();
       if (isMobile) {
-        rotundaLambertEntries.push({ geometry: crownGeo, matrix: _rotInstObj.matrix.clone(), color: 0x4c6344 });
+        rotundaLambertEntries.push({ geometry: crownGeo, matrix: _rotInstObj.matrix.clone(), color: 0x5e7c52 });
       } else {
         crownInst.setMatrixAt(crownIdx++, _rotInstObj.matrix);
       }
@@ -2033,7 +2051,7 @@ export function buildMuseum(scene, exhibitionData, onTextureProgress, options = 
     _rotInstObj.rotation.set(0, 0, 0);
     _rotInstObj.scale.set(1, 1, 1);
     _rotInstObj.updateMatrix();
-    rotundaLambertEntries.push({ geometry: plinthBaseGeo, matrix: _rotInstObj.matrix.clone(), color: 0x3a3e4a });
+    rotundaLambertEntries.push({ geometry: plinthBaseGeo, matrix: _rotInstObj.matrix.clone(), color: 0x5e6678 });
   } else {
     const plinthBase = new THREE.Mesh(plinthBaseGeo, travertineMat);
     plinthBase.position.set(0, 0.55, 0);
@@ -2047,7 +2065,7 @@ export function buildMuseum(scene, exhibitionData, onTextureProgress, options = 
     _rotInstObj.rotation.set(0, 0, 0);
     _rotInstObj.scale.set(1, 1, 1);
     _rotInstObj.updateMatrix();
-    rotundaLambertEntries.push({ geometry: plinthRingGeo, matrix: _rotInstObj.matrix.clone(), color: 0xd4aa62 });
+    rotundaLambertEntries.push({ geometry: plinthRingGeo, matrix: _rotInstObj.matrix.clone(), color: 0xe4bc72 });
   } else {
     const plinthRing = new THREE.Mesh(plinthRingGeo, brassMat);
     plinthRing.position.set(0, 1.09, 0);
@@ -2075,30 +2093,30 @@ export function buildMuseum(scene, exhibitionData, onTextureProgress, options = 
     _sObj.rotation.set(0, 0, 0);
     _sObj.scale.set(1, 1, 1);
     _sObj.updateMatrix();
-    brassEntries.push({ geometry: stemGeo, matrix: _sObj.matrix.clone(), color: 0xd4aa62 });
+    brassEntries.push({ geometry: stemGeo, matrix: _sObj.matrix.clone(), color: 0xe4bc72 });
 
     _sObj.position.set(0, 0, 0);
     _sObj.rotation.set(0, 0, 0);
     _sObj.updateMatrix();
-    brassEntries.push({ geometry: outerHaloGeo, matrix: _sObj.matrix.clone(), color: 0xd4aa62 });
-    brassEntries.push({ geometry: medallionRimGeo, matrix: _sObj.matrix.clone(), color: 0xd4aa62 });
+    brassEntries.push({ geometry: outerHaloGeo, matrix: _sObj.matrix.clone(), color: 0xe4bc72 });
+    brassEntries.push({ geometry: medallionRimGeo, matrix: _sObj.matrix.clone(), color: 0xe4bc72 });
 
     _sObj.rotation.set(Math.PI / 5, 0, 0);
     _sObj.updateMatrix();
-    brassEntries.push({ geometry: innerHaloGeo, matrix: _sObj.matrix.clone(), color: 0xd4aa62 });
+    brassEntries.push({ geometry: innerHaloGeo, matrix: _sObj.matrix.clone(), color: 0xe4bc72 });
 
     for (let i = 0; i < 4; i++) {
       const ang = (i * Math.PI) / 2;
       _sObj.position.set(Math.cos(ang) * 1.06, Math.sin(ang) * 1.06, 0);
       _sObj.rotation.set(0, 0, 0);
       _sObj.updateMatrix();
-      brassEntries.push({ geometry: orbGeo, matrix: _sObj.matrix.clone(), color: 0xd4aa62 });
+      brassEntries.push({ geometry: orbGeo, matrix: _sObj.matrix.clone(), color: 0xe4bc72 });
     }
 
     _sObj.position.set(0, 0, 0);
     _sObj.rotation.set(Math.PI / 2, 0, 0);
     _sObj.updateMatrix();
-    brassEntries.push({ geometry: medallionCoreGeo, matrix: _sObj.matrix.clone(), color: 0xd4aa62 });
+    brassEntries.push({ geometry: medallionCoreGeo, matrix: _sObj.matrix.clone(), color: 0xe4bc72 });
 
     sculptureGroup.add(mergeUntexturedGeometriesToVertexColoredMesh(brassEntries, mobileLambertMat));
   } else {
@@ -2235,7 +2253,7 @@ export function buildMuseum(scene, exhibitionData, onTextureProgress, options = 
       _rotInstObj.scale.set(1, 1, 1);
       _rotInstObj.updateMatrix();
       const mat = _rotInstObj.matrix.clone();
-      rotundaLambertEntries.push({ geometry: backingGeo, matrix: mat, color: 0xd4aa62 });
+      rotundaLambertEntries.push({ geometry: backingGeo, matrix: mat, color: 0xe4bc72 });
       rotundaSignEntries.push({ geometry: faceGeo, matrix: mat });
     }
     const rotundaMergedLambert = mergeUntexturedGeometriesToVertexColoredMesh(rotundaLambertEntries, mobileLambertMat);
@@ -2298,7 +2316,7 @@ export function buildMuseum(scene, exhibitionData, onTextureProgress, options = 
   const lensMat = new THREE.MeshBasicMaterial({ color: 0xffe49e });
   const sharedFrameGeo = new THREE.BoxGeometry(1.74, 1.74, 0.04);
   const sharedPassepartoutGeo = new THREE.BoxGeometry(1.64, 1.64, 0.024);
-  const sharedWashGeo = isMobile ? new THREE.PlaneGeometry(2.0, 1.9) : new THREE.PlaneGeometry(3.5, 3.4);
+  const sharedWashGeo = new THREE.PlaneGeometry(3.5, 3.4);
   const sharedCanvasGeo = new THREE.PlaneGeometry(1.54, 1.54);
 
   const _partObj = new THREE.Object3D();
@@ -2354,7 +2372,6 @@ export function buildMuseum(scene, exhibitionData, onTextureProgress, options = 
   const _fwdDir = new THREE.Vector3(0, 0, 1);
 
   const unitBoxGeo = new THREE.BoxGeometry(1, 1, 1);
-  const maxTextureSize = options.maxTextureSize || 4096;
 
   function writeQuadVertices(posArr, idx, worldPos, cosR, sinR, centerY, halfW, halfH, zOff) {
     const o = idx * 12;
@@ -2374,11 +2391,11 @@ export function buildMuseum(scene, exhibitionData, onTextureProgress, options = 
     const count = Math.max(1, wing.artworks.length);
     const cols = 5;
     const rows = Math.ceil(count / cols);
-    let cellSize = 256;
+    let cellSize = 512;
     while ((cols * cellSize > maxTextureSize || rows * cellSize > maxTextureSize) && cellSize > 64) {
       cellSize = Math.floor(cellSize / 2);
     }
-    const pad = Math.max(4, Math.round((cellSize * 8) / 256));
+    const pad = Math.max(8, Math.min(12, Math.round((cellSize * 8) / 256)));
     const innerSize = cellSize - pad * 2;
     const atlasW = cols * cellSize;
     const atlasH = rows * cellSize;
@@ -2662,7 +2679,7 @@ export function buildMuseum(scene, exhibitionData, onTextureProgress, options = 
       globalLambertEntries.push({
         geometry: wingGeometry.ceiling,
         matrix: _instObj.matrix.clone(),
-        color: 0x323848,
+        color: 0x586070,
       });
       _instObj.rotation.order = 'XYZ';
     } else {
@@ -2945,7 +2962,7 @@ export function buildMuseum(scene, exhibitionData, onTextureProgress, options = 
       dummyObj.scale.set(1, 1, 1);
       dummyObj.updateMatrix();
       if (isMobile) {
-        globalLambertEntries.push({ geometry: fixtureGeo, matrix: dummyObj.matrix.clone(), color: 0x3e424c });
+        globalLambertEntries.push({ geometry: fixtureGeo, matrix: dummyObj.matrix.clone(), color: 0x687082 });
       } else {
         wingFixtureInstanced.setMatrixAt(idx, dummyObj.matrix);
       }
@@ -3146,19 +3163,19 @@ export function buildMuseum(scene, exhibitionData, onTextureProgress, options = 
   // Build global scene-root batched meshes (on mobile, merges all untextured Lambert geometry + shared Oak + Glass + Lenses)
   if (isMobile) {
     for (let i = 0; i < cofferMatrices.length; i++) {
-      globalLambertEntries.push({ geometry: unitBoxGeo, matrix: cofferMatrices[i], color: 0x282d3a });
+      globalLambertEntries.push({ geometry: unitBoxGeo, matrix: cofferMatrices[i], color: 0x464e5e });
     }
     for (let i = 0; i < mullionMatrices.length; i++) {
-      globalLambertEntries.push({ geometry: unitBoxGeo, matrix: mullionMatrices[i], color: 0x4c505e });
+      globalLambertEntries.push({ geometry: unitBoxGeo, matrix: mullionMatrices[i], color: 0x687082 });
     }
     for (let i = 0; i < baseboardMatrices.length; i++) {
-      globalLambertEntries.push({ geometry: unitBoxGeo, matrix: baseboardMatrices[i], color: 0x1e222c });
+      globalLambertEntries.push({ geometry: unitBoxGeo, matrix: baseboardMatrices[i], color: 0x303642 });
     }
     for (let i = 0; i < trackRailMatrices.length; i++) {
-      globalLambertEntries.push({ geometry: unitBoxGeo, matrix: trackRailMatrices[i], color: 0x3e424c });
+      globalLambertEntries.push({ geometry: unitBoxGeo, matrix: trackRailMatrices[i], color: 0x687082 });
     }
     for (let i = 0; i < islandCapMatrices.length; i++) {
-      globalLambertEntries.push({ geometry: unitBoxGeo, matrix: islandCapMatrices[i], color: 0x4a3829 });
+      globalLambertEntries.push({ geometry: unitBoxGeo, matrix: islandCapMatrices[i], color: 0x644d39 });
     }
 
     if (benchPlacements.length > 0) {
@@ -3180,7 +3197,7 @@ export function buildMuseum(scene, exhibitionData, onTextureProgress, options = 
 
         bObj.position.set(bp.x, 0.37, bp.z);
         bObj.updateMatrix();
-        globalLambertEntries.push({ geometry: benchFrameGeo, matrix: bObj.matrix.clone(), color: 0x4a3829 });
+        globalLambertEntries.push({ geometry: benchFrameGeo, matrix: bObj.matrix.clone(), color: 0x644d39 });
 
         lQuat.setFromAxisAngle(_yAxis, bp.ry);
         for (const lx of [-0.95, 0.95]) {
@@ -3190,7 +3207,7 @@ export function buildMuseum(scene, exhibitionData, onTextureProgress, options = 
             lObj.quaternion.copy(lQuat);
             lObj.scale.set(1, 1, 1);
             lObj.updateMatrix();
-            globalLambertEntries.push({ geometry: legGeo, matrix: lObj.matrix.clone(), color: 0xd4aa62 });
+            globalLambertEntries.push({ geometry: legGeo, matrix: lObj.matrix.clone(), color: 0xe4bc72 });
           }
         }
       }
@@ -3314,6 +3331,19 @@ export function buildMuseum(scene, exhibitionData, onTextureProgress, options = 
         camWing = w;
         dCam = d;
         break;
+      }
+    }
+
+    if (mobileRoomLight) {
+      if (camWing) {
+        const clampedD = THREE.MathUtils.clamp(dCam, 22, 58);
+        mobileRoomLight.position.set(
+          camWing.dirVec.x * clampedD,
+          5.5,
+          camWing.dirVec.z * clampedD
+        );
+      } else {
+        mobileRoomLight.position.set(0, 7.6, 0);
       }
     }
 
