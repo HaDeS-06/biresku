@@ -67,40 +67,47 @@ async function init() {
   scene.background = new THREE.Color(0x02040a);
   scene.fog = new THREE.FogExp2(0x0b0c12, 0.0024);
 
-  const camera = new THREE.PerspectiveCamera(62, window.innerWidth / window.innerHeight, 0.1, 350);
+  const camera = new THREE.PerspectiveCamera(62, window.innerWidth / window.innerHeight, 0.5, 240);
   camera.position.set(0, 1.72, 9.5);
   camera.lookAt(0, 2.2, 0);
+
+  const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) ||
+    window.matchMedia('(max-width: 820px)').matches ||
+    window.matchMedia('(pointer: coarse)').matches;
 
   const renderer = new THREE.WebGLRenderer({
     canvas,
     antialias: true,
     powerPreference: 'high-performance',
   });
+  const mobileMaxDpr = 1;
   renderer.setSize(window.innerWidth, window.innerHeight);
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setPixelRatio(isMobile ? Math.min(window.devicePixelRatio, mobileMaxDpr) : Math.min(window.devicePixelRatio, 2));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.08;
 
-  // Lightweight procedural environment map for realistic brass & glass reflections
-  const pmrem = new THREE.PMREMGenerator(renderer);
-  const envScene = new THREE.Scene();
-  envScene.background = new THREE.Color(0x1a1c24);
-  const envTop = new THREE.Mesh(
-    new THREE.PlaneGeometry(20, 20),
-    new THREE.MeshBasicMaterial({ color: 0xfff0d4, side: THREE.DoubleSide })
-  );
-  envTop.position.set(0, 6, 0);
-  envTop.rotation.x = Math.PI / 2;
-  envScene.add(envTop);
-  const envFloor = new THREE.Mesh(
-    new THREE.PlaneGeometry(20, 20),
-    new THREE.MeshBasicMaterial({ color: 0xd8cbb4, side: THREE.DoubleSide })
-  );
-  envFloor.position.set(0, -6, 0);
-  envFloor.rotation.x = Math.PI / 2;
-  envScene.add(envFloor);
-  scene.environment = pmrem.fromScene(envScene, 0.04).texture;
-  pmrem.dispose();
+  // Lightweight procedural environment map on desktop (skipped on mobile for 60fps fill-rate)
+  if (!isMobile) {
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    const envScene = new THREE.Scene();
+    envScene.background = new THREE.Color(0x1a1c24);
+    const envTop = new THREE.Mesh(
+      new THREE.PlaneGeometry(20, 20),
+      new THREE.MeshBasicMaterial({ color: 0xfff0d4, side: THREE.DoubleSide })
+    );
+    envTop.position.set(0, 6, 0);
+    envTop.rotation.x = Math.PI / 2;
+    envScene.add(envTop);
+    const envFloor = new THREE.Mesh(
+      new THREE.PlaneGeometry(20, 20),
+      new THREE.MeshBasicMaterial({ color: 0xd8cbb4, side: THREE.DoubleSide })
+    );
+    envFloor.position.set(0, -6, 0);
+    envFloor.rotation.x = Math.PI / 2;
+    envScene.add(envFloor);
+    scene.environment = pmrem.fromScene(envScene, 0.04).texture;
+    pmrem.dispose();
+  }
 
   const museumData = buildMuseum(
     scene,
@@ -113,7 +120,7 @@ async function init() {
         setTimeout(() => loaderOverlay.classList.add('hidden'), 260);
       }
     },
-    { maxAnisotropy: renderer.capabilities.getMaxAnisotropy() }
+    { maxAnisotropy: renderer.capabilities.getMaxAnisotropy(), isMobile }
   );
 
   // Fallback dismiss loader after 3.5s even if a texture is slow
@@ -156,6 +163,7 @@ async function init() {
   window.addEventListener('resize', () => {
     camera.aspect = window.innerWidth / window.innerHeight;
     camera.updateProjectionMatrix();
+    renderer.setPixelRatio(isMobile ? Math.min(window.devicePixelRatio, mobileMaxDpr) : Math.min(window.devicePixelRatio, 2));
     renderer.setSize(window.innerWidth, window.innerHeight);
   });
 
@@ -164,6 +172,12 @@ async function init() {
     requestAnimationFrame(animate);
     const dt = Math.min(clock.getDelta(), 0.1);
     const elapsed = clock.elapsedTime;
+    if (museumData.processTextureUploads) {
+      museumData.processTextureUploads(isMobile ? 1 : 4);
+    }
+    if (document.hidden || artworkModal.open) {
+      return;
+    }
     if (museumData.updateSculpture) {
       museumData.updateSculpture(dt, elapsed);
     }
@@ -171,6 +185,9 @@ async function init() {
       museumData.spaceEnv.updateSpace(dt, elapsed);
     }
     controller.update(dt);
+    if (museumData.updateVisibility) {
+      museumData.updateVisibility(camera);
+    }
     if (museumData.updateArtworkSpotlights) {
       museumData.updateArtworkSpotlights(camera);
     }
@@ -317,6 +334,24 @@ function bindUIEvents() {
     const zoomed = modalImgWrap.classList.toggle('zoomed');
     modalBtnZoom.textContent = zoomed ? 'Uzaklaştır' : 'Yakınlaştır';
   });
+
+  // Touch swipe left/right inside modal to switch artworks on phones
+  let modalSwipeStartX = 0;
+  let modalSwipeStartY = 0;
+  modalImgWrap.addEventListener('touchstart', (e) => {
+    if (modalImgWrap.classList.contains('zoomed') || e.touches.length !== 1) return;
+    modalSwipeStartX = e.touches[0].clientX;
+    modalSwipeStartY = e.touches[0].clientY;
+  }, { passive: true });
+  modalImgWrap.addEventListener('touchend', (e) => {
+    if (modalImgWrap.classList.contains('zoomed') || e.changedTouches.length !== 1) return;
+    const dx = e.changedTouches[0].clientX - modalSwipeStartX;
+    const dy = e.changedTouches[0].clientY - modalSwipeStartY;
+    if (Math.abs(dx) > 52 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+      if (dx < 0) modalBtnNext.click();
+      else modalBtnPrev.click();
+    }
+  }, { passive: true });
 
   modalBtnTeleport.addEventListener('click', () => {
     artworkModal.close();

@@ -20,11 +20,15 @@ html, body {
   padding: 0;
   width: 100%;
   height: 100%;
+  height: 100dvh;
   overflow: hidden;
+  overscroll-behavior: none;
   background-color: var(--bg-obsidian);
   color: var(--text-primary);
   font-family: var(--font-sans);
   user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -32,6 +36,7 @@ html, body {
   display: block;
   width: 100vw;
   height: 100vh;
+  height: 100dvh;
   cursor: grab;
   touch-action: none;
 }
@@ -103,7 +108,7 @@ html, body {
   justify-content: space-between;
   gap: 0.75rem;
   padding: 0.85rem 1.25rem;
-  background: linear-gradient(180deg, rgba(244, 241, 234, 0.92) 0%, rgba(244, 241, 234, 0) 100%);
+  background: linear-gradient(180deg, rgba(11, 12, 16, 0.9) 0%, rgba(11, 12, 16, 0) 100%);
   pointer-events: none;
 }
 
@@ -186,9 +191,9 @@ html, body {
 }
 
 .hud-btn.active {
-  background: rgba(156, 120, 56, 0.16);
+  background: rgba(212, 175, 99, 0.2);
   border-color: var(--gold);
-  color: #5e4418;
+  color: var(--gold);
 }
 
 .hud-btn[hidden] {
@@ -234,11 +239,11 @@ html, body {
 }
 
 #hover-badge {
-  bottom: 1.4rem;
+  bottom: 4.1rem;
 }
 
 #tour-banner {
-  bottom: 4.2rem;
+  bottom: 6.6rem;
   display: flex;
   align-items: center;
   gap: 0.75rem;
@@ -499,6 +504,7 @@ dialog#artwork-modal[open] {
   cursor: zoom-out;
   align-items: flex-start;
   justify-content: flex-start;
+  touch-action: pan-x pan-y;
 }
 
 #modal-artwork-img {
@@ -671,38 +677,130 @@ dialog#artwork-modal[open] {
   color: var(--text-muted);
 }
 
-@media (max-width: 820px) {
-  dialog#artwork-modal[open] {
-    grid-template-columns: 1fr;
-    max-height: 94vh;
-  }
-  .modal-media-pane {
-    min-height: 260px;
-    max-height: 46vh;
-  }
-  .modal-info-pane {
-    border-left: none;
-    border-top: 1px solid var(--border-subtle);
-  }
+/* --- Mobile Touch Walk Pad --- */
+.mobile-pad {
+  display: none;
+  position: fixed;
+  left: calc(0.75rem + env(safe-area-inset-left, 0px));
+  bottom: calc(4.4rem + env(safe-area-inset-bottom, 0px));
+  z-index: 24;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  touch-action: none;
+}
+
+.pad-mid {
+  display: flex;
+  gap: 0.3rem;
+}
+
+.pad-btn {
+  appearance: none;
+  width: 46px;
+  height: 46px;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-panel);
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(10px);
+  touch-action: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.pad-btn:active,
+.pad-btn.pressed {
+  border-color: var(--gold);
+  background: rgba(212, 175, 99, 0.28);
+  color: var(--gold);
+}
+
+@media (max-width: 820px), (pointer: coarse) {
+  #btn-walk-mode,
+  .crosshair,
   .controls-hint {
     display: none;
   }
+  .mobile-pad {
+    display: flex;
+  }
+}
+
+@media (max-width: 820px) {
+  .hud-top {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.45rem;
+    padding: calc(0.55rem + env(safe-area-inset-top, 0px)) 0.75rem 0.55rem;
+  }
+  .hud-brand-group {
+    justify-content: space-between;
+  }
+  .hud-title {
+    font-size: 0.82rem;
+    letter-spacing: 0.1em;
+  }
+  #location-badge {
+    font-size: 0.7rem;
+  }
+  .hud-actions {
+    justify-content: space-between;
+    gap: 0.35rem;
+  }
+  .hud-btn {
+    padding: 0.44rem 0.7rem;
+    font-size: 0.75rem;
+    min-height: 38px;
+  }
+  dialog#artwork-modal {
+    width: 96vw;
+    max-height: 92dvh;
+  }
+  dialog#artwork-modal[open] {
+    grid-template-columns: 1fr;
+    max-height: 92dvh;
+  }
+  .modal-media-pane {
+    min-height: 220px;
+    max-height: 40dvh;
+  }
+  .modal-info-pane {
+    padding: 1rem 1.1rem;
+    border-left: none;
+    border-top: 1px solid var(--border-subtle);
+  }
+  .modal-actions-row .hud-btn,
+  .modal-nav-footer .hud-btn,
+  .modal-primary-link {
+    min-height: 40px;
+  }
   .minimap-wrap {
-    right: 0.75rem;
-    bottom: 0.75rem;
+    right: calc(0.75rem + env(safe-area-inset-right, 0px));
+    bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));
+    padding: 0.35rem;
   }
   #minimap-canvas {
-    width: 132px;
-    height: 132px;
+    width: 104px;
+    height: 104px;
   }
-  .music-bar {
-    bottom: 0.75rem;
-    left: 0.75rem;
-    transform: none;
-    max-width: calc(100vw - 165px);
+  .minimap-label {
+    font-size: 0.58rem;
   }
-  .music-vol-wrap {
-    display: none;
+  #hover-badge {
+    bottom: 7.4rem;
+    font-size: 0.76rem;
+    padding: 0.4rem 0.85rem;
+  }
+  #tour-banner {
+    top: calc(6.1rem + env(safe-area-inset-top, 0px));
+    bottom: auto;
+    max-width: calc(100vw - 1.5rem);
+    font-size: 0.76rem;
   }
 }
 
@@ -779,4 +877,126 @@ dialog#artwork-modal[open] {
   width: 68px;
   accent-color: var(--gold);
   cursor: pointer;
+}
+
+@media (max-width: 820px) {
+  .music-bar {
+    bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));
+    left: calc(0.75rem + env(safe-area-inset-left, 0px));
+    right: calc(138px + env(safe-area-inset-right, 0px));
+    transform: none;
+    max-width: none;
+    padding: 0.32rem 0.45rem;
+    gap: 0.28rem;
+  }
+  #music-track-select {
+    min-width: 0;
+    flex: 1 1 auto;
+    max-width: none;
+    font-size: 0.68rem;
+    padding: 0.24rem 0.4rem;
+  }
+  .music-vol-wrap {
+    display: none;
+  }
+}
+
+@media (pointer: coarse) and (max-height: 540px) {
+  .hud-top {
+    padding: calc(0.35rem + env(safe-area-inset-top, 0px)) calc(0.75rem + env(safe-area-inset-right, 0px)) 0.35rem calc(0.75rem + env(safe-area-inset-left, 0px));
+  }
+  .hud-btn {
+    padding: 0.32rem 0.6rem;
+    font-size: 0.72rem;
+    min-height: 34px;
+  }
+  .mobile-pad {
+    left: calc(0.75rem + env(safe-area-inset-left, 0px));
+    bottom: calc(0.6rem + env(safe-area-inset-bottom, 0px));
+    gap: 0.22rem;
+  }
+  .pad-mid {
+    gap: 0.22rem;
+  }
+  .pad-btn {
+    width: 42px;
+    height: 42px;
+    font-size: 0.88rem;
+  }
+  .minimap-wrap {
+    right: calc(0.75rem + env(safe-area-inset-right, 0px));
+    bottom: calc(0.6rem + env(safe-area-inset-bottom, 0px));
+    padding: 0.3rem;
+  }
+  #minimap-canvas {
+    width: 88px;
+    height: 88px;
+  }
+  .minimap-label {
+    font-size: 0.56rem;
+  }
+  .music-bar {
+    bottom: calc(0.6rem + env(safe-area-inset-bottom, 0px));
+    left: calc(10.6rem + env(safe-area-inset-left, 0px));
+    right: calc(116px + env(safe-area-inset-right, 0px));
+    transform: none;
+    max-width: none;
+    padding: 0.28rem 0.45rem;
+    gap: 0.28rem;
+  }
+  #music-track-select {
+    min-width: 0;
+    flex: 1 1 auto;
+    max-width: none;
+    font-size: 0.68rem;
+    padding: 0.22rem 0.4rem;
+  }
+  .music-vol-wrap {
+    display: none;
+  }
+  #tour-banner {
+    top: calc(3.6rem + env(safe-area-inset-top, 0px));
+    bottom: auto;
+    font-size: 0.74rem;
+  }
+  dialog#artwork-modal,
+  dialog#artwork-modal[open] {
+    width: 94vw;
+    max-height: 94dvh;
+  }
+  dialog#artwork-modal[open] {
+    grid-template-columns: 1.15fr 1fr;
+  }
+  .modal-media-pane {
+    min-height: 0;
+    max-height: 94dvh;
+    padding: 0.75rem;
+  }
+  .modal-info-pane {
+    padding: 0.85rem 1rem;
+  }
+}
+
+@media (max-width: 820px), (pointer: coarse) {
+  .hud-back-link,
+  .hud-btn,
+  #hover-badge,
+  #tour-banner,
+  .minimap-wrap,
+  .pad-btn,
+  .music-bar,
+  #nav-drawer,
+  dialog#artwork-modal::backdrop {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .hud-back-link,
+  .hud-btn,
+  #hover-badge,
+  #tour-banner,
+  .minimap-wrap,
+  .pad-btn,
+  .music-bar {
+    background: rgba(14, 16, 22, 0.92);
+  }
 }
