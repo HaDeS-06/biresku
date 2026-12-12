@@ -941,16 +941,16 @@ window.ARTISTS_DATA = [
       "Benim için sanat, insanı anlamak. Ben duygumu tuvale koyuyorum, bakan kişi de oradan kendi duygusunu alıyor. Benim yaşadığımı, o da kendi hayatında hissederse, ne mutlu bana. Benim resmim, bir insana dokunursa, o bana yeter."
     ],
     "artworks": [
-      { "id": "ilksen-arzu-tomay-1", "title": "Çalışma 01 / 08", "image": "/assets/ilksen-arzu-tomay/eser-01.jpg", "imageUrl": "/assets/ilksen-arzu-tomay/eser-01.jpg", "technique": "Tuval Çalışması" },
-      { "id": "ilksen-arzu-tomay-2", "title": "Çalışma 02 / 08", "image": "/assets/ilksen-arzu-tomay/eser-02.jpg", "imageUrl": "/assets/ilksen-arzu-tomay/eser-02.jpg", "technique": "Tuval Çalışması" },
-      { "id": "ilksen-arzu-tomay-3", "title": "Çalışma 03 / 08", "image": "/assets/ilksen-arzu-tomay/eser-03.jpg", "imageUrl": "/assets/ilksen-arzu-tomay/eser-03.jpg", "technique": "Tuval Çalışması" },
-      { "id": "ilksen-arzu-tomay-4", "title": "Çalışma 04 / 08", "image": "/assets/ilksen-arzu-tomay/eser-05.jpg", "imageUrl": "/assets/ilksen-arzu-tomay/eser-05.jpg", "technique": "Tuval Çalışması" },
-      { "id": "ilksen-arzu-tomay-5", "title": "Çalışma 05 / 08", "image": "/assets/ilksen-arzu-tomay/eser-06.jpg", "imageUrl": "/assets/ilksen-arzu-tomay/eser-06.jpg", "technique": "Tuval Çalışması" },
-      { "id": "ilksen-arzu-tomay-6", "title": "Çalışma 06 / 08", "image": "/assets/ilksen-arzu-tomay/eser-07.jpg", "imageUrl": "/assets/ilksen-arzu-tomay/eser-07.jpg", "technique": "Tuval Çalışması" },
-      { "id": "ilksen-arzu-tomay-7", "title": "Çalışma 07 / 08", "image": "/assets/ilksen-arzu-tomay/eser-09.jpg", "imageUrl": "/assets/ilksen-arzu-tomay/eser-09.jpg", "technique": "Tuval Çalışması" },
-      { "id": "ilksen-arzu-tomay-8", "title": "Çalışma 08 / 08", "image": "/assets/ilksen-arzu-tomay/eser-10.jpg", "imageUrl": "/assets/ilksen-arzu-tomay/eser-10.jpg", "technique": "Tuval Çalışması" },
-      { "id": "ilksen-arzu-tomay-9", "title": "Eskiz 01 / 02", "image": "/assets/ilksen-arzu-tomay/eser-08.jpg", "imageUrl": "/assets/ilksen-arzu-tomay/eser-08.jpg", "technique": "Özgün Eskiz" },
-      { "id": "ilksen-arzu-tomay-10", "title": "Eskiz 02 / 02", "image": "/assets/ilksen-arzu-tomay/eser-04.jpg", "imageUrl": "/assets/ilksen-arzu-tomay/eser-04.jpg", "technique": "Özgün Eskiz" }
+      { "id": "ilksen-arzu-tomay-1", "title": "", "image": "/assets/ilksen-arzu-tomay/eser-01.jpg", "imageUrl": "/assets/ilksen-arzu-tomay/eser-01.jpg", "technique": "" },
+      { "id": "ilksen-arzu-tomay-2", "title": "", "image": "/assets/ilksen-arzu-tomay/eser-02.jpg", "imageUrl": "/assets/ilksen-arzu-tomay/eser-02.jpg", "technique": "" },
+      { "id": "ilksen-arzu-tomay-3", "title": "", "image": "/assets/ilksen-arzu-tomay/eser-03.jpg", "imageUrl": "/assets/ilksen-arzu-tomay/eser-03.jpg", "technique": "" },
+      { "id": "ilksen-arzu-tomay-4", "title": "", "image": "/assets/ilksen-arzu-tomay/eser-05.jpg", "imageUrl": "/assets/ilksen-arzu-tomay/eser-05.jpg", "technique": "" },
+      { "id": "ilksen-arzu-tomay-5", "title": "", "image": "/assets/ilksen-arzu-tomay/eser-06.jpg", "imageUrl": "/assets/ilksen-arzu-tomay/eser-06.jpg", "technique": "" },
+      { "id": "ilksen-arzu-tomay-6", "title": "", "image": "/assets/ilksen-arzu-tomay/eser-07.jpg", "imageUrl": "/assets/ilksen-arzu-tomay/eser-07.jpg", "technique": "" },
+      { "id": "ilksen-arzu-tomay-7", "title": "", "image": "/assets/ilksen-arzu-tomay/eser-09.jpg", "imageUrl": "/assets/ilksen-arzu-tomay/eser-09.jpg", "technique": "" },
+      { "id": "ilksen-arzu-tomay-8", "title": "", "image": "/assets/ilksen-arzu-tomay/eser-10.jpg", "imageUrl": "/assets/ilksen-arzu-tomay/eser-10.jpg", "technique": "" },
+      { "id": "ilksen-arzu-tomay-9", "title": "", "image": "/assets/ilksen-arzu-tomay/eser-08.jpg", "imageUrl": "/assets/ilksen-arzu-tomay/eser-08.jpg", "technique": "" },
+      { "id": "ilksen-arzu-tomay-10", "title": "", "image": "/assets/ilksen-arzu-tomay/eser-04.jpg", "imageUrl": "/assets/ilksen-arzu-tomay/eser-04.jpg", "technique": "" }
     ],
     "addedDate": "2026-12-12",
     "period": "Çağdaş Dönem"
