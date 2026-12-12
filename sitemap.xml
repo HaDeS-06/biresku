@@ -454,6 +454,16 @@
     </image:image>
   </url>
   <url>
+    <loc>https://biresku.com/dergi/sanatcilar/ilksen-arzu-tomay/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://biresku.com/assets/ilksen-arzu-tomay/ilksen-arzu-tomay-pp.jpg</image:loc>
+      <image:title>İlksen Arzu Tomay Portresi</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://biresku.com/sanal-sergi/</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
