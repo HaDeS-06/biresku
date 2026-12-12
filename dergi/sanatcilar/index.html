@@ -2494,8 +2494,8 @@
 
     function openArtistProfile(artistIdentifier) {
       const artist = findArtist(artistIdentifier);
-      if (artist && artist.id === 'alev-ozas') {
-        window.location.href = '/dergi/sanatcilar/alev-ozas/';
+      if (artist && (artist.id === 'alev-ozas' || artist.id === 'ilksen-arzu-tomay')) {
+        window.location.href = '/dergi/sanatcilar/' + artist.id + '/';
         return;
       }
       if (!artist) {
