@@ -4727,8 +4727,11 @@
       var discipline = artist.discipline || '';
       var shortBio = artist.shortBio || artist.bio || '';
       var city = artist.city || 'Ankara';
+      var cardHref = (artist.id === 'alev-ozas' || artist.id === 'ilksen-arzu-tomay')
+        ? ('/dergi/sanatcilar/' + artist.id + '/')
+        : ('/dergi/sanatcilar/#profil=' + artist.id);
       return '<!-- Sanatçı ' + (idx + 1) + ': ' + artist.name + ' -->\n' +
-        '<a href="/dergi/sanatcilar/#profil=' + artist.id + '" class="flow-card artist-flow-card">\n' +
+        '<a href="' + cardHref + '" class="flow-card artist-flow-card">\n' +
         '  <div class="artist-card-cover">\n' +
         '    <img src="' + coverSrc + '" alt="' + artist.name + '" loading="lazy">\n' +
         '  </div>\n' +
