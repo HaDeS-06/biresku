@@ -923,17 +923,17 @@ window.ARTISTS_DATA = [
   {
     "id": "ilksen-arzu-tomay",
     "name": "İlksen Arzu Tomay",
-    "discipline": "Soyut Dışavurumculuk, İnce Fırça Tekniği & Geometrik Ritimler",
-    "category": "Ressam",
+    "discipline": "Soyut Dışavurum ve Geometrik Ritimler",
+    "category": "Ressam & Sanat Eğitmeni",
     "city": "İstanbul",
-    "studio": "Beylikdüzü Yaşam Vadisi Sanat Atölyeleri & Özel Atölye",
-    "coverImage": "/assets/ilksen-arzu-tomay/ilksen-arzu-tomay-pp.jpg",
-    "shortBio": "Soyut dışavurumcu yaklaşımı, kendi tasarımı kompozisyonları ve ince fırça ile dairesel çalışma tekniğiyle tanınan; sanatın birleştirici ve iyileştirici gücünü gönüllü eğitim projeleriyle buluşturan çağdaş Türk ressamı.",
-    "quote": "Hayata bakışım, her gün güneşin doğuşu gibi. Her sabah yeniden doğan güneş gibi, yaşantıma her gün yeni bir şeyler katıp kendimi geliştirmek. Dün neysem, bugün onun üstüne bir şey koyuyorum. Her gün, yeniden başlıyorum.",
+    "studio": "Beylikdüzü Yaşam Vadisi Sanat Atölyeleri (İstanbul)",
+    "coverImage": "/assets/ilksen-arzu-tomay/ilksen-pp.jpg",
+    "shortBio": "Soyut dışavurumcu yaklaşımı, kendi tasarımı kompozisyonları ve ince fırça ile geometrik çalışma tekniğiyle tanınan çağdaş Türk ressamı ve gönüllü sanat eğitmeni.",
+    "quote": "Ben tuvali boş bir yüzey olarak görmüyorum. Onu yaşayan, yapısal bir özgürlük alanı olarak görüyorum. Geometriyle düşünüyor, soyutla nefes alıyorum.",
     "biography": [
       "1961 yılında İstanbul'da doğan İlksen Arzu Tomay, resim sanatıyla erken yaşlarda tanıştı ve Rusya'da katıldığı prestijli bir uluslararası resim sergisi ve yarışmasında aldığı ödülle sanat yolculuğunun temellerini attı. Teknik gelişim sürecinde Alan Kouchakpour ve Mehdi Khodaei'den dersler aldı; Yasemin Güler Yıldız'ın asistanlığını üstlenerek atölye ve sergileme pratiği kazandı.",
-      "Çalışmalarını halen Beylikdüzü Yaşam Vadisi Sanat Atölyeleri'ndeki ve evindeki özel atölyesinde sürdüren sanatçı; İKL Grubu ve BSK ile birlikte çok sayıda ulusal projenin yanı sıra Pera Palas (2026), Terziler Kliniği Taksim (2026) ve Antik Cisterna Beyazıt (2025–2026) gibi yurt içi sergilerde ve New York, Japonya, Burgas gibi uluslararası organizasyonlarda yer almıştır. 2026 yılında ise 'Gaye'miz Güzeldir' dayanışma projesine destek amacıyla eserini bağışlamıştır.",
-      "Sanatın birleştirici ve iyileştirici gücüne inanan sanatçı; ADD, ÇYDD, Türkiye Sakatlar Derneği ve Beylikdüzü Kent Konseyi bünyesinde gönüllü sanat eğitmenliği projeleri yürütmekte, kendi atölyesinde ve çocuk festivallerinde 5–12 yaş grubuna temel sanat eğitimi vermektedir."
+      "Çalışmalarını halen Beylikdüzü Yaşam Vadisi Sanat Atölyeleri'ndeki ve evindeki özel atölyesinde sürdüren sanatçı; İKL Grubu ve BSK ile birlikte çok sayıda ulusal projenin yanı sıra Pera Palas (2026), Terziler Kliniği Taksim (2026) ve Antik Cisterna Beyazıt (2025–2026) gibi saygın yurt içi sergilerde yer almış; 2026 yılında ise 'Gaye'miz Güzeldir' dayanışma projesine destek amacıyla eserini bağışlamıştır.",
+      "Üretimlerinde soyut dışavurumculuk akımını benimseyen İlksen Arzu Tomay, tuvali yapısal bir özgürlük alanı olarak tanımlamakta; ince fırça tekniği ve özgün kompozisyonlarıyla çağdaş sanat alanındaki üretimine aralıksız devam etmektedir."
     ],
     "philosophy": [
       "Hayata bakışım, her gün güneşin doğuşu gibi. Her sabah yeniden doğan güneş gibi, yaşantıma her gün yeni bir şeyler katıp kendimi geliştirmek. Dün neysem, bugün onun üstüne bir şey koyuyorum. Her gün, yeniden başlıyorum.",
@@ -941,96 +941,16 @@ window.ARTISTS_DATA = [
       "Benim için sanat, insanı anlamak. Ben duygumu tuvale koyuyorum, bakan kişi de oradan kendi duygusunu alıyor. Benim yaşadığımı, o da kendi hayatında hissederse, ne mutlu bana. Benim resmim, bir insana dokunursa, o bana yeter."
     ],
     "artworks": [
-      {
-        "id": "ilksen-arzu-tomay-1",
-        "title": "Çalışma 01 / 08",
-        "image": "/assets/ilksen-arzu-tomay/eser-01.jpg",
-        "imageUrl": "/assets/ilksen-arzu-tomay/eser-01.jpg",
-        "technique": "İnce Fırça & Soyut Dışavurum",
-        "dimensions": "Özel Koleksiyon",
-        "year": "2026"
-      },
-      {
-        "id": "ilksen-arzu-tomay-2",
-        "title": "Çalışma 02 / 08",
-        "image": "/assets/ilksen-arzu-tomay/eser-02.jpg",
-        "imageUrl": "/assets/ilksen-arzu-tomay/eser-02.jpg",
-        "technique": "İnce Fırça & Soyut Dışavurum",
-        "dimensions": "Özel Koleksiyon",
-        "year": "2026"
-      },
-      {
-        "id": "ilksen-arzu-tomay-3",
-        "title": "Çalışma 03 / 08",
-        "image": "/assets/ilksen-arzu-tomay/eser-03.jpg",
-        "imageUrl": "/assets/ilksen-arzu-tomay/eser-03.jpg",
-        "technique": "İnce Fırça & Soyut Dışavurum",
-        "dimensions": "Özel Koleksiyon",
-        "year": "2026"
-      },
-      {
-        "id": "ilksen-arzu-tomay-4",
-        "title": "Çalışma 04 / 08",
-        "image": "/assets/ilksen-arzu-tomay/eser-04.jpg",
-        "imageUrl": "/assets/ilksen-arzu-tomay/eser-04.jpg",
-        "technique": "İnce Fırça & Soyut Dışavurum",
-        "dimensions": "Özel Koleksiyon",
-        "year": "2026"
-      },
-      {
-        "id": "ilksen-arzu-tomay-5",
-        "title": "Çalışma 05 / 08",
-        "image": "/assets/ilksen-arzu-tomay/eser-05.jpg",
-        "imageUrl": "/assets/ilksen-arzu-tomay/eser-05.jpg",
-        "technique": "İnce Fırça & Soyut Dışavurum",
-        "dimensions": "Özel Koleksiyon",
-        "year": "2026"
-      },
-      {
-        "id": "ilksen-arzu-tomay-6",
-        "title": "Çalışma 06 / 08",
-        "image": "/assets/ilksen-arzu-tomay/eser-06.jpg",
-        "imageUrl": "/assets/ilksen-arzu-tomay/eser-06.jpg",
-        "technique": "İnce Fırça & Soyut Dışavurum",
-        "dimensions": "Özel Koleksiyon",
-        "year": "2026"
-      },
-      {
-        "id": "ilksen-arzu-tomay-7",
-        "title": "Çalışma 07 / 08",
-        "image": "/assets/ilksen-arzu-tomay/eser-07.jpg",
-        "imageUrl": "/assets/ilksen-arzu-tomay/eser-07.jpg",
-        "technique": "İnce Fırça & Soyut Dışavurum",
-        "dimensions": "Özel Koleksiyon",
-        "year": "2026"
-      },
-      {
-        "id": "ilksen-arzu-tomay-8",
-        "title": "Çalışma 08 / 08",
-        "image": "/assets/ilksen-arzu-tomay/eser-08.jpg",
-        "imageUrl": "/assets/ilksen-arzu-tomay/eser-08.jpg",
-        "technique": "İnce Fırça & Soyut Dışavurum",
-        "dimensions": "Özel Koleksiyon",
-        "year": "2026"
-      },
-      {
-        "id": "ilksen-arzu-tomay-9",
-        "title": "Eskiz 01 / 02",
-        "image": "/assets/ilksen-arzu-tomay/eser-09.jpg",
-        "imageUrl": "/assets/ilksen-arzu-tomay/eser-09.jpg",
-        "technique": "Özgün Eskiz Çalışması",
-        "dimensions": "Sanatçı Arşivi",
-        "year": "2026"
-      },
-      {
-        "id": "ilksen-arzu-tomay-10",
-        "title": "Eskiz 02 / 02",
-        "image": "/assets/ilksen-arzu-tomay/eser-10.jpg",
-        "imageUrl": "/assets/ilksen-arzu-tomay/eser-10.jpg",
-        "technique": "Özgün Eskiz Çalışması",
-        "dimensions": "Sanatçı Arşivi",
-        "year": "2026"
-      }
+      { "id": "ilksen-arzu-tomay-1", "title": "Çalışma 01 / 08", "image": "/assets/ilksen-arzu-tomay/eser-01.jpg", "imageUrl": "/assets/ilksen-arzu-tomay/eser-01.jpg", "technique": "Tuval Çalışması" },
+      { "id": "ilksen-arzu-tomay-2", "title": "Çalışma 02 / 08", "image": "/assets/ilksen-arzu-tomay/eser-02.jpg", "imageUrl": "/assets/ilksen-arzu-tomay/eser-02.jpg", "technique": "Tuval Çalışması" },
+      { "id": "ilksen-arzu-tomay-3", "title": "Çalışma 03 / 08", "image": "/assets/ilksen-arzu-tomay/eser-03.jpg", "imageUrl": "/assets/ilksen-arzu-tomay/eser-03.jpg", "technique": "Tuval Çalışması" },
+      { "id": "ilksen-arzu-tomay-4", "title": "Çalışma 04 / 08", "image": "/assets/ilksen-arzu-tomay/eser-05.jpg", "imageUrl": "/assets/ilksen-arzu-tomay/eser-05.jpg", "technique": "Tuval Çalışması" },
+      { "id": "ilksen-arzu-tomay-5", "title": "Çalışma 05 / 08", "image": "/assets/ilksen-arzu-tomay/eser-06.jpg", "imageUrl": "/assets/ilksen-arzu-tomay/eser-06.jpg", "technique": "Tuval Çalışması" },
+      { "id": "ilksen-arzu-tomay-6", "title": "Çalışma 06 / 08", "image": "/assets/ilksen-arzu-tomay/eser-07.jpg", "imageUrl": "/assets/ilksen-arzu-tomay/eser-07.jpg", "technique": "Tuval Çalışması" },
+      { "id": "ilksen-arzu-tomay-7", "title": "Çalışma 07 / 08", "image": "/assets/ilksen-arzu-tomay/eser-09.jpg", "imageUrl": "/assets/ilksen-arzu-tomay/eser-09.jpg", "technique": "Tuval Çalışması" },
+      { "id": "ilksen-arzu-tomay-8", "title": "Çalışma 08 / 08", "image": "/assets/ilksen-arzu-tomay/eser-10.jpg", "imageUrl": "/assets/ilksen-arzu-tomay/eser-10.jpg", "technique": "Tuval Çalışması" },
+      { "id": "ilksen-arzu-tomay-9", "title": "Eskiz 01 / 02", "image": "/assets/ilksen-arzu-tomay/eser-08.jpg", "imageUrl": "/assets/ilksen-arzu-tomay/eser-08.jpg", "technique": "Özgün Eskiz" },
+      { "id": "ilksen-arzu-tomay-10", "title": "Eskiz 02 / 02", "image": "/assets/ilksen-arzu-tomay/eser-04.jpg", "imageUrl": "/assets/ilksen-arzu-tomay/eser-04.jpg", "technique": "Özgün Eskiz" }
     ],
     "addedDate": "2026-12-12",
     "period": "Çağdaş Dönem"
