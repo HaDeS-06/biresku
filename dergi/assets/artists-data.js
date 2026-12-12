@@ -927,7 +927,7 @@ window.ARTISTS_DATA = [
     "category": "Ressam & Sanat Eğitmeni",
     "city": "İstanbul",
     "studio": "Beylikdüzü Yaşam Vadisi Sanat Atölyeleri (İstanbul)",
-    "coverImage": "/assets/ilksen-arzu-tomay/ilksen-pp.jpg",
+    "coverImage": "/assets/ilksen-arzu-tomay/ilksen-pp.jpg?v=20261212",
     "shortBio": "Soyut dışavurumcu yaklaşımı, kendi tasarımı kompozisyonları ve ince fırça ile geometrik çalışma tekniğiyle tanınan çağdaş Türk ressamı ve gönüllü sanat eğitmeni.",
     "quote": "Ben tuvali boş bir yüzey olarak görmüyorum. Onu yaşayan, yapısal bir özgürlük alanı olarak görüyorum. Geometriyle düşünüyor, soyutla nefes alıyorum.",
     "biography": [
