@@ -82,64 +82,64 @@
   },
   {
     "id": 10,
-    "title": "Sanat Tutkunları İçin 9 Rota: Frieze, Art Basel ve Bienal Durakları",
-    "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOaU1DOHRPNDJnZGZyM2lncWtUbHVKSDFpQjJXQ2ZpWmRuWGVXbWgyMEpQRVVMdFNXQk82TXFtWmc5NkN6cHFRSEdqTTk1X1g0eTJPYW1WZDNESFVERnh3Q1h6eHd1d3g3eWFtSnp4cmdwcnljRFhuTl9pTk84VW00V0FVVjBCUnNQN3dKT2lZR3lvdnJNVVlyOGoyNnlRNkoybGtFTUc5dThTeklHWXV0b1A4c9IBuAFBVV95cUxPVUxERDNKSjVKRlczMnNPYW9PVmQ1T2poS3BEOVdnbEtpaGFDamJoQV9QZi1FNVNhell1S194ZjlBd0pLd1dCMC1BOVRhdVZJYzM3SDZhYXQ0OVVja1A2NmRPSlYtaWladzZTRGFOWldnSG5HQ1ltNENEc3l3ekxRUjBqUktZdC0yTDVOQ25kaG5uVTBUM0ZXRWVMN0E2Q1JHLW9mTVFPcVcwdUJjY1QtaERydU02S0t5?oc=5",
-    "source": "alem.com.tr",
-    "date": "25 Kasım 2026",
-    "category": "Etkinlik",
-    "image": "https://images.unsplash.com/photo-1544717302-de2939b7ef71?auto=format&fit=crop&w=300&q=80"
-  },
-  {
-    "id": 11,
     "title": "Bienal 35 yıl sonra Feshane’ye dönüyor",
     "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPX19ueWhWMlRwVGx2UGppN2NTTjlwMVJiRE9zT09uX29mNDY1S1NUWjJuUnFmTkZsaWV3UTZjdlVHM3YxdldrdkdCaVpFazQ2eXR6eWFXai1uVWFDeWhGeGpRVkgxQWl6MmFjS0I2cTEydEFuRG43aGx5bVpFSDJZbjlR?oc=5",
     "source": "Gazete Oksijen",
     "date": "11 Aralık 2026",
     "category": "Etkinlik",
-    "image": "https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=300&q=80"
+    "image": "https://images.unsplash.com/photo-1544717302-de2939b7ef71?auto=format&fit=crop&w=300&q=80"
   },
   {
-    "id": 12,
+    "id": 11,
     "title": "Kürt ressam dünya birincisi oldu",
     "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOb1BVOGtYOXdoQzVZQUg2TEFtbXdFbm1rbDFHTnlmZjd3VlozVEZMaVFHRU5RWGNmZ3BRWmt5X0hRMDNQZkNzZ0pFd1RqeTRwLXhQLVg5OFFjejV2LW9hOTBTRnhyUXdland4WXRQNkltUV9YUlJMY1c1NTJ0ZGo1NUNHWnBKYzVVRXlaOXRkOE5rYzNFV2Z3Qkg2YklTTVlM?oc=5",
     "source": "Rudaw",
     "date": "12 Aralık 2026",
     "category": "Sanatçı",
-    "image": "https://images.unsplash.com/photo-1578925518470-4def7a0f08bb?auto=format&fit=crop&w=300&q=80"
+    "image": "https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=300&q=80"
   },
   {
-    "id": 13,
+    "id": 12,
     "title": "Ressam Frank Bowling'in eserleri Türkiye'de ilk kez sanatseverlerle buluşuyor",
     "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOUk1xSllUam0yeXZONDNvbk05cFNXeUNqc1IxcEo2ZUVVRDRPNHRjVUZoemNZQnVpVThoZFNmdUF5bUtCaUJQNUlvbF8tajNYVlE5bTEwU0FBeE5ZdTJTY1RyRW1MRHhac29Zb09zdEl3RXlwT1hXS2JXUy1rdlU3QnNlSm4xOGZsTFBfWkppblFNalBfV2tTeVZ2WV9NZG1ZTG9IeHFmMU1VNkZtWC1mWGZ4N0NyZw?oc=5",
     "source": "Anadolu Ajansı",
     "date": "29 Eylül 2026",
     "category": "Sanatçı",
-    "image": "https://images.unsplash.com/photo-1582561424760-0321d75e81fa?auto=format&fit=crop&w=300&q=80"
+    "image": "https://images.unsplash.com/photo-1578925518470-4def7a0f08bb?auto=format&fit=crop&w=300&q=80"
   },
   {
-    "id": 14,
+    "id": 13,
     "title": "Koç Topluluğu’nun 100. Yılı: \"Yüzyılın İzleri\" Sergisi",
     "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE55OV9qYUV1QUl5R1JodTNvUWdKUTFhUDJnbmJqTlRwLW9Ia1JuLXhMR3hBWnJ6eVlzeUg0NFg5M09jTWZzeFAtMF9TZ1U1RjlDSWFEVWtfc3FGR3lIN0V2Wmhua0h5LVdP?oc=5",
     "source": "Oggusto",
     "date": "16 Eylül 2026",
     "category": "Sergi",
-    "image": "https://images.unsplash.com/photo-1536924940846-227afb31e2a5?auto=format&fit=crop&w=300&q=80"
+    "image": "https://images.unsplash.com/photo-1582561424760-0321d75e81fa?auto=format&fit=crop&w=300&q=80"
   },
   {
-    "id": 15,
+    "id": 14,
     "title": "Turizmci ressam İlknur Temuroğlu Yüksel’den Datça sergisi",
     "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQbTd6U0ZxWWFOOHYyaDhzVVlzQVMwZTVVVFdWcEkxdTIxT19fQUpPSTF4WUxwWHhyWXlDMW5rU2NOcklOUFNUVEhSX1hUclRDY0JpQk1BbWVsc1RJaXRfMGhEYmR6YTMwNU1LQ0FLMUJIOEpqZGlOUk8tbUtySHIycklsN3pDTmpDT1FjRDdqaVlvYzZubXlR?oc=5",
     "source": "Turizm Aktüel",
     "date": "10 Aralık 2026",
     "category": "Sergi",
-    "image": "https://images.unsplash.com/photo-1460661419201-fd4cecdf8a8b?auto=format&fit=crop&w=300&q=80"
+    "image": "https://images.unsplash.com/photo-1536924940846-227afb31e2a5?auto=format&fit=crop&w=300&q=80"
   },
   {
-    "id": 16,
+    "id": 15,
     "title": "Ressam Süleyman Saim Tekcan hayatını kaybetti",
     "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1Jc19hUTFZam1DVVBHRjNBMEZjdS1Id1NtTXROamNSQ2o0Y0xfMnNFNVY0OUVkR2IzRllyRTNaUWZHc2lHLWhqZklDcFVZcVEwNnF2cFBqdGVTaHlRbnJacFFpMFhQQzlHUUdPNXZySTZfYmtjekQ0WTN4Yw?oc=5",
     "source": "Diken",
     "date": "18 Ekim 2026",
+    "category": "Sanatçı",
+    "image": "https://images.unsplash.com/photo-1460661419201-fd4cecdf8a8b?auto=format&fit=crop&w=300&q=80"
+  },
+  {
+    "id": 16,
+    "title": "YAZAR ORHAN PAMUK, RESSAM UTRILLO’DAN NASIL ETKİLENDİĞİNİ ANLATIYOR",
+    "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQOVZtemlmbnQwMjJWUmtET01RbFJBX2M4aDZjTTllN0E4NWdya2k5R2hTZEV6WGhKMDg4aml5T2FPM2pUS1IyQ3dGX2Q4MjFiNTFVR0R4d1E1MlBveHYtQ0VsR0Npd3E1N0NRRElqeElyelpqS2xYNWFCMXJ5d05mbTVzaVRCdjNCNHBHdldvS3VNOEhsbGxTMkxB?oc=5",
+    "source": "Sanatatak",
+    "date": "14 Eylül 2026",
     "category": "Sanatçı",
     "image": "https://images.unsplash.com/photo-1547891654-e66ed7ebb968?auto=format&fit=crop&w=300&q=80"
   }
