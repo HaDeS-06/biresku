@@ -37,20 +37,20 @@
   },
   {
     "id": 5,
-    "title": "Çağdaş sanatı seviyor musunuz? Paris ve Ile-de-France bölgesindeki bu sergilere göz atın",
-    "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxPMlpXMU1xS2dqQWFsaGpONjBxZlVqOTFfNGpLSWdxczRFY0tqd1FBZ3k2WXRrSkR3LWMyLWwwQ3ZsVTlvVmFiZlhIZF9SeE1GaXM0NE5EX2ZtZUtyUURkVWhkbE90WHdGanBtY0R5cmUtcG85Q3JIVUZ0MGZRWVZZT184d1ViNG11N2c4WHlCMkQzUFlON1dUcjJIUVc1ZV96M2VzYzlkZEM1QkZXWDdqOHg1TjRJYWRoWjdFUUxoX0RqNEpYR2UwUEdSX05wZnQ0cFdYdFBaMFBlZ2c?oc=5",
-    "source": "Sortir à Paris",
-    "date": "14 Aralık 2026",
-    "category": "Sergi",
-    "image": "https://images.unsplash.com/photo-1582561424760-0321d75e81fa?auto=format&fit=crop&w=300&q=80"
-  },
-  {
-    "id": 6,
     "title": "LUCY STEEDS: “RESSAM” GÖRÜNMEZ ELLER ÜZERİNE BİR ROMAN",
     "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNcmkzTXRyX3B1MWVkalJuVE1FZkM4aUs4R3N6NUxJVmQ5WFNaSTd1VFh0U0RteGJwdjZtV1hoM1JiZVh4MXNhajdSOThvSmtnT3VNMXJwaFJocm5Pb1cxLWJhTGtiSzg3Q3ZybnRtaFdYYXNuRjU0RFhYa2YyZ041eDMtNkszT1VYZk9haC1n?oc=5",
     "source": "Sanatatak",
     "date": "08 Aralık 2026",
     "category": "Sanatçı",
+    "image": "https://images.unsplash.com/photo-1582561424760-0321d75e81fa?auto=format&fit=crop&w=300&q=80"
+  },
+  {
+    "id": 6,
+    "title": "Çağdaş sanatı seviyor musunuz? Paris ve Ile-de-France bölgesindeki bu sergilere göz atın",
+    "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxPMlpXMU1xS2dqQWFsaGpONjBxZlVqOTFfNGpLSWdxczRFY0tqd1FBZ3k2WXRrSkR3LWMyLWwwQ3ZsVTlvVmFiZlhIZF9SeE1GaXM0NE5EX2ZtZUtyUURkVWhkbE90WHdGanBtY0R5cmUtcG85Q3JIVUZ0MGZRWVZZT184d1ViNG11N2c4WHlCMkQzUFlON1dUcjJIUVc1ZV96M2VzYzlkZEM1QkZXWDdqOHg1TjRJYWRoWjdFUUxoX0RqNEpYR2UwUEdSX05wZnQ0cFdYdFBaMFBlZ2c?oc=5",
+    "source": "Sortir à Paris",
+    "date": "14 Aralık 2026",
+    "category": "Sergi",
     "image": "https://images.unsplash.com/photo-1536924940846-227afb31e2a5?auto=format&fit=crop&w=300&q=80"
   },
   {
@@ -73,20 +73,20 @@
   },
   {
     "id": 9,
-    "title": "“İlk İmza” Karma Sergisi İmza Sanat Galerisi’nde Açıldı",
-    "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxONDROMmNBZmdMX3k0S3hFWlF2ZDF0OU9YYzJsOU5GTXdIeXlyeWJtUUxsOENiU0tRc2tHSmpnZ1podFB4OHFWUzNVbDcxVnZqMXNHX0N2MDZ6T3ZjT0FkV2VtQ0dOZXI0TVZZU2U4X2NHUUczdm54U1RfQlNCZFJGU0kzT29lZw?oc=5",
-    "source": "Maxi Haber",
-    "date": "13 Aralık 2026",
-    "category": "Sergi",
-    "image": "https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?auto=format&fit=crop&w=300&q=80"
-  },
-  {
-    "id": 10,
     "title": "Çanakkale Bienali 2026: Sanatçılar, Mekânlar, Eserler ve Program",
     "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1QZlZiRzJXSzZ3SmVLVm4yTmRJRFZtQVFxMUZvemtZa2l5SWVCa0I3dThMSGpRSUs5Mk1RNWlIN3hQMTNGQTgyY1QxZkhMTWZPRTY4YklxWWsxMHM?oc=5",
     "source": "Oggusto",
     "date": "23 Kasım 2026",
     "category": "Etkinlik",
+    "image": "https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?auto=format&fit=crop&w=300&q=80"
+  },
+  {
+    "id": 10,
+    "title": "“İlk İmza” Karma Sergisi İmza Sanat Galerisi’nde Açıldı",
+    "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxONDROMmNBZmdMX3k0S3hFWlF2ZDF0OU9YYzJsOU5GTXdIeXlyeWJtUUxsOENiU0tRc2tHSmpnZ1podFB4OHFWUzNVbDcxVnZqMXNHX0N2MDZ6T3ZjT0FkV2VtQ0dOZXI0TVZZU2U4X2NHUUczdm54U1RfQlNCZFJGU0kzT29lZw?oc=5",
+    "source": "Maxi Haber",
+    "date": "13 Aralık 2026",
+    "category": "Sergi",
     "image": "https://images.unsplash.com/photo-1544717302-de2939b7ef71?auto=format&fit=crop&w=300&q=80"
   },
   {
