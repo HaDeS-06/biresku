@@ -2381,7 +2381,7 @@
 
   </style>
   <link rel="stylesheet" href="/assets/biresku-auth.css?v=20261109_v45">
-  <script src="/assets/artists-data.js?v=20261213_v1"></script>
+  <script src="/assets/artists-data.js?v=20261222_v1"></script>
 </head>
 <body>
 
@@ -2862,7 +2862,7 @@
 
     function openArtistProfile(artistIdentifier) {
       const artist = findArtist(artistIdentifier);
-      if (artist && (artist.id === 'alev-ozas' || artist.id === 'ilksen-arzu-tomay')) {
+      if (artist && (artist.id === 'alev-ozas' || artist.id === 'ilksen-arzu-tomay' || artist.id === 'tugba-sayin')) {
         window.location.href = '/dergi/sanatcilar/' + artist.id + '/';
         return;
       }

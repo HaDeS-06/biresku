@@ -464,6 +464,16 @@
     </image:image>
   </url>
   <url>
+    <loc>https://biresku.com/dergi/sanatcilar/tugba-sayin/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://biresku.com/assets/tugba-sayin/tugba-pp.jpg</image:loc>
+      <image:title>Tuğba Sayın Portresi</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://biresku.com/sanal-sergi/</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>

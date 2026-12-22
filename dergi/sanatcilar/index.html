@@ -1762,7 +1762,7 @@
 
   </style>
   <link rel="stylesheet" href="/assets/biresku-auth.css?v=20261109_v45">
-  <script src="/assets/artists-data.js?v=20261213_v1"></script>
+  <script src="/assets/artists-data.js?v=20261222_v1"></script>
 </head>
 <body>
 
@@ -1926,7 +1926,29 @@
       <!-- Sanatçı Kartları -->
       <div class="artists-catalog-grid" id="catalogGrid">
 
-        <!-- Sanatçı: İlksen Arzu Tomay (En Yeni Sanatçımız) -->
+        <!-- Sanatçı: Tuğba Sayın (En Yeni Sanatçımız) -->
+        <article class="artist-card" data-artist-id="tugba-sayin" onclick="location.href='/dergi/sanatcilar/tugba-sayin/'">
+          <div class="artist-card-cover">
+            <span class="artist-card-badge">Ressam</span>
+            <img src="/assets/tugba-sayin/tugba-pp.jpg" alt="Tuğba Sayın" loading="lazy">
+          </div>
+          <div class="artist-card-body">
+            <div>
+              <h3 class="artist-name">Tuğba Sayın</h3>
+              <div class="artist-discipline">Suluboya, Figüratif Resim &amp; Renklerin Özgürlüğü</div>
+              <p class="artist-statement">Suluboyanın kendiliğinden oluşan özgür akışını ince mürekkep çizgileri, cesur fırça darbeleri ve altın varak dokunuşlarıyla buluşturan çağdaş Türk ressamı ve BELMEK resim öğretmeni.</p>
+            </div>
+            <div class="artist-card-footer">
+              <span>📍 Ankara</span>
+              <span class="view-profile-btn">
+                <span>Özel Sayfasına Git</span>
+                <span>&rarr;</span>
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Sanatçı: İlksen Arzu Tomay -->
         <article class="artist-card" data-artist-id="ilksen-arzu-tomay" onclick="location.href='/dergi/sanatcilar/ilksen-arzu-tomay/'">
           <div class="artist-card-cover">
             <span class="artist-card-badge">Ressam</span>
@@ -2494,7 +2516,7 @@
 
     function openArtistProfile(artistIdentifier) {
       const artist = findArtist(artistIdentifier);
-      if (artist && (artist.id === 'alev-ozas' || artist.id === 'ilksen-arzu-tomay')) {
+      if (artist && (artist.id === 'alev-ozas' || artist.id === 'ilksen-arzu-tomay' || artist.id === 'tugba-sayin')) {
         window.location.href = '/dergi/sanatcilar/' + artist.id + '/';
         return;
       }

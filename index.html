@@ -3565,7 +3565,25 @@
         <div class="flow-rail-container">
           <div class="flow-rail" id="artistsRail">
 
-            <!-- Sanatçı: İlksen Arzu Tomay (En Yeni Sanatçımız) -->
+            <!-- Sanatçı: Tuğba Sayın (En Yeni Sanatçımız) -->
+            <a href="/dergi/sanatcilar/tugba-sayin/" class="flow-card artist-flow-card">
+              <div class="artist-card-cover">
+                <img src="/assets/tugba-sayin/tugba-pp.jpg" alt="Tuğba Sayın" loading="lazy">
+              </div>
+              <div class="artist-card-body">
+                <div>
+                  <h3 class="artist-name-title">Tuğba Sayın</h3>
+                  <span class="artist-cat-sub">Suluboya, Figüratif Resim &amp; Renklerin Özgürlüğü</span>
+                  <p class="artist-bio-brief">Suluboyanın kendiliğinden oluşan özgür akışını ince mürekkep çizgileri, cesur fırça darbeleri ve altın varak dokunuşlarıyla buluşturan çağdaş Türk ressamı ve resim öğretmeni.</p>
+                </div>
+                <div class="artist-flow-footer">
+                  <span>📍 Ankara</span>
+                  <span class="read-flow-btn">Özel Sayfası &rarr;</span>
+                </div>
+              </div>
+            </a>
+
+            <!-- Sanatçı: İlksen Arzu Tomay -->
             <a href="/dergi/sanatcilar/ilksen-arzu-tomay/" class="flow-card artist-flow-card">
               <div class="artist-card-cover">
                 <img src="/assets/ilksen-arzu-tomay/ilksen-pp.jpg?v=20261212" alt="İlksen Arzu Tomay" loading="lazy">
@@ -4403,7 +4421,7 @@
     </div>
   </div>
 
-<script src="/assets/artists-data.js?v=20261213_v1"></script>
+<script src="/assets/artists-data.js?v=20261222_v1"></script>
 <script src="/assets/auth-client.js?v=20261109_v45"></script>
 <script src="/assets/biresku-auth.js?v=20261109_v45"></script>
 <script src="/assets/biresku-artist-admin.js?v=20261114_v70_authentic"></script>
@@ -4727,7 +4745,7 @@
       var discipline = artist.discipline || '';
       var shortBio = artist.shortBio || artist.bio || '';
       var city = artist.city || 'Ankara';
-      var cardHref = (artist.id === 'alev-ozas' || artist.id === 'ilksen-arzu-tomay')
+      var cardHref = (artist.id === 'alev-ozas' || artist.id === 'ilksen-arzu-tomay' || artist.id === 'tugba-sayin')
         ? ('/dergi/sanatcilar/' + artist.id + '/')
         : ('/dergi/sanatcilar/#profil=' + artist.id);
       return '<!-- Sanatçı ' + (idx + 1) + ': ' + artist.name + ' -->\n' +

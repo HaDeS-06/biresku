@@ -954,5 +954,40 @@ window.ARTISTS_DATA = [
     ],
     "addedDate": "2026-12-12",
     "period": "Çağdaş Dönem"
+  },
+  {
+    "id": "tugba-sayin",
+    "name": "Tuğba Sayın",
+    "discipline": "Suluboya, Figüratif Resim & Renklerin Özgürlüğü",
+    "category": "Suluboya Sanatçısı & Resim Öğretmeni",
+    "city": "Ankara",
+    "studio": "Ankara Büyükşehir Belediyesi (BELMEK) • Ankara",
+    "coverImage": "/assets/tugba-sayin/tugba-pp.jpg",
+    "shortBio": "Suluboyanın kendiliğinden oluşan özgür akışını ince mürekkep çizgileri, cesur fırça darbeleri ve altın varak dokunuşlarıyla buluşturan çağdaş Türk ressamı ve resim öğretmeni.",
+    "quote": "Renklerin, çizgilerin ve hayallerin arasında şekillenen sanat yolculuğumda suluboya benim için yalnızca bir teknik değil; özgürlüğün, sezgilerin ve hayal gücünün ifadesidir.",
+    "biography": [
+      "Karadeniz Teknik Üniversitesi Fatih Eğitim Fakültesi Güzel Sanatlar Eğitimi – Resim-İş Öğretmenliği bölümünden mezun olan Tuğba Sayın; 2013 yılından bu yana Ankara Büyükşehir Belediyesi Meslek Edindirme Kursları (BELMEK) bünyesinde yetişkinlere yönelik suluboya, renk kullanımı, desen ve figüratif resim eğitimleri vermektedir.",
+      "Çalışmalarında kadın figürleri, güçlü bakışlar, çiçekler, doğadan izler ve sembolik detayları bir araya getirerek gerçek ile hayalin sınırlarında dolaşır. Suluboyanın özgür akışını, kendiliğinden oluşan lekelerini ve beklenmedik sürprizlerini; ince mürekkep çizgileri, cesur fırça darbeleri ve güçlü renk geçişleriyle buluşturur.",
+      "Sanatında tek bir kalıba bağlı kalmadan denemeyi, dönüştürmeyi ve alışılmışın dışına çıkmayı seven sanatçı; öğrencilerine de yalnızca teknikleri değil, kendi çizgilerini bulmayı, özgür düşünmeyi ve cesur olmayı aktarmayı önemsemektedir."
+    ],
+    "philosophy": [
+      "Renklerin, çizgilerin ve hayallerin arasında şekillenen sanat yolculuğumda suluboya benim için yalnızca bir teknik değil; özgürlüğün, sezgilerin ve hayal gücünün ifadesidir. Benim için resim, yalnızca görüneni değil, hissedileni de anlatmanın bir yolu.",
+      "Benim sanatım biraz renk, biraz cesaret, biraz hayal ve bolca özgürlük… Her resmimde kendimden bir iz, ruhumdan bir renk bırakıyorum. Benim dünyamın adı: Renklerin Özgürlüğü."
+    ],
+    "artworks": [
+      { "id": "tugba-sayin-1", "title": "", "image": "/assets/tugba-sayin/eser-01.jpg", "imageUrl": "/assets/tugba-sayin/eser-01.jpg", "technique": "" },
+      { "id": "tugba-sayin-2", "title": "", "image": "/assets/tugba-sayin/eser-02.jpg", "imageUrl": "/assets/tugba-sayin/eser-02.jpg", "technique": "" },
+      { "id": "tugba-sayin-3", "title": "", "image": "/assets/tugba-sayin/eser-03.jpg", "imageUrl": "/assets/tugba-sayin/eser-03.jpg", "technique": "" },
+      { "id": "tugba-sayin-4", "title": "", "image": "/assets/tugba-sayin/eser-04.jpg", "imageUrl": "/assets/tugba-sayin/eser-04.jpg", "technique": "" },
+      { "id": "tugba-sayin-5", "title": "", "image": "/assets/tugba-sayin/eser-05.jpg", "imageUrl": "/assets/tugba-sayin/eser-05.jpg", "technique": "" },
+      { "id": "tugba-sayin-6", "title": "", "image": "/assets/tugba-sayin/eser-06.jpg", "imageUrl": "/assets/tugba-sayin/eser-06.jpg", "technique": "" },
+      { "id": "tugba-sayin-7", "title": "", "image": "/assets/tugba-sayin/eser-07.jpg", "imageUrl": "/assets/tugba-sayin/eser-07.jpg", "technique": "" },
+      { "id": "tugba-sayin-8", "title": "", "image": "/assets/tugba-sayin/eser-08.jpg", "imageUrl": "/assets/tugba-sayin/eser-08.jpg", "technique": "" },
+      { "id": "tugba-sayin-9", "title": "", "image": "/assets/tugba-sayin/eser-09.jpg", "imageUrl": "/assets/tugba-sayin/eser-09.jpg", "technique": "" },
+      { "id": "tugba-sayin-10", "title": "", "image": "/assets/tugba-sayin/eser-10.jpg", "imageUrl": "/assets/tugba-sayin/eser-10.jpg", "technique": "" },
+      { "id": "tugba-sayin-11", "title": "", "image": "/assets/tugba-sayin/eser-11.jpg", "imageUrl": "/assets/tugba-sayin/eser-11.jpg", "technique": "" }
+    ],
+    "addedDate": "2026-12-22",
+    "period": "Çağdaş Dönem"
   }
 ];
