@@ -82,47 +82,47 @@
   },
   {
     "id": 10,
-    "title": "“İlk İmza” Karma Sergisi İmza Sanat Galerisi’nde Açıldı",
-    "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxONDROMmNBZmdMX3k0S3hFWlF2ZDF0OU9YYzJsOU5GTXdIeXlyeWJtUUxsOENiU0tRc2tHSmpnZ1podFB4OHFWUzNVbDcxVnZqMXNHX0N2MDZ6T3ZjT0FkV2VtQ0dOZXI0TVZZU2U4X2NHUUczdm54U1RfQlNCZFJGU0kzT29lZw?oc=5",
-    "source": "Maxi Haber",
-    "date": "13 Aralık 2026",
-    "category": "Sergi",
-    "image": "https://images.unsplash.com/photo-1544717302-de2939b7ef71?auto=format&fit=crop&w=300&q=80"
-  },
-  {
-    "id": 11,
     "title": "Bienal 35 yıl sonra Feshane’ye dönüyor",
     "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPX19ueWhWMlRwVGx2UGppN2NTTjlwMVJiRE9zT09uX29mNDY1S1NUWjJuUnFmTkZsaWV3UTZjdlVHM3YxdldrdkdCaVpFazQ2eXR6eWFXai1uVWFDeWhGeGpRVkgxQWl6MmFjS0I2cTEydEFuRG43aGx5bVpFSDJZbjlR?oc=5",
     "source": "Gazete Oksijen",
     "date": "11 Aralık 2026",
     "category": "Etkinlik",
-    "image": "https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=300&q=80"
+    "image": "https://images.unsplash.com/photo-1544717302-de2939b7ef71?auto=format&fit=crop&w=300&q=80"
   },
   {
-    "id": 12,
+    "id": 11,
     "title": "Koç Topluluğu’nun 100. Yılı: \"Yüzyılın İzleri\" Sergisi",
     "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE55OV9qYUV1QUl5R1JodTNvUWdKUTFhUDJnbmJqTlRwLW9Ia1JuLXhMR3hBWnJ6eVlzeUg0NFg5M09jTWZzeFAtMF9TZ1U1RjlDSWFEVWtfc3FGR3lIN0V2Wmhua0h5LVdP?oc=5",
     "source": "Oggusto",
     "date": "16 Eylül 2026",
     "category": "Sergi",
-    "image": "https://images.unsplash.com/photo-1578925518470-4def7a0f08bb?auto=format&fit=crop&w=300&q=80"
+    "image": "https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=300&q=80"
   },
   {
-    "id": 13,
+    "id": 12,
     "title": "Ressam Frank Bowling'in eserleri Türkiye'de ilk kez sanatseverlerle buluşuyor",
     "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOUk1xSllUam0yeXZONDNvbk05cFNXeUNqc1IxcEo2ZUVVRDRPNHRjVUZoemNZQnVpVThoZFNmdUF5bUtCaUJQNUlvbF8tajNYVlE5bTEwU0FBeE5ZdTJTY1RyRW1MRHhac29Zb09zdEl3RXlwT1hXS2JXUy1rdlU3QnNlSm4xOGZsTFBfWkppblFNalBfV2tTeVZ2WV9NZG1ZTG9IeHFmMU1VNkZtWC1mWGZ4N0NyZw?oc=5",
     "source": "Anadolu Ajansı",
     "date": "29 Eylül 2026",
     "category": "Sanatçı",
-    "image": "https://images.unsplash.com/photo-1582561424760-0321d75e81fa?auto=format&fit=crop&w=300&q=80"
+    "image": "https://images.unsplash.com/photo-1578925518470-4def7a0f08bb?auto=format&fit=crop&w=300&q=80"
   },
   {
-    "id": 14,
+    "id": 13,
     "title": "Ressam Süleyman Saim Tekcan hayatını kaybetti",
     "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1Jc19hUTFZam1DVVBHRjNBMEZjdS1Id1NtTXROamNSQ2o0Y0xfMnNFNVY0OUVkR2IzRllyRTNaUWZHc2lHLWhqZklDcFVZcVEwNnF2cFBqdGVTaHlRbnJacFFpMFhQQzlHUUdPNXZySTZfYmtjekQ0WTN4Yw?oc=5",
     "source": "Diken",
     "date": "18 Ekim 2026",
     "category": "Sanatçı",
+    "image": "https://images.unsplash.com/photo-1582561424760-0321d75e81fa?auto=format&fit=crop&w=300&q=80"
+  },
+  {
+    "id": 14,
+    "title": "“İlk İmza” Karma Sergisi İmza Sanat Galerisi’nde Açıldı",
+    "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxONDROMmNBZmdMX3k0S3hFWlF2ZDF0OU9YYzJsOU5GTXdIeXlyeWJtUUxsOENiU0tRc2tHSmpnZ1podFB4OHFWUzNVbDcxVnZqMXNHX0N2MDZ6T3ZjT0FkV2VtQ0dOZXI0TVZZU2U4X2NHUUczdm54U1RfQlNCZFJGU0kzT29lZw?oc=5",
+    "source": "Maxi Haber",
+    "date": "13 Aralık 2026",
+    "category": "Sergi",
     "image": "https://images.unsplash.com/photo-1536924940846-227afb31e2a5?auto=format&fit=crop&w=300&q=80"
   },
   {
