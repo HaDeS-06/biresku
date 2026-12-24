@@ -28,20 +28,20 @@
   },
   {
     "id": 4,
-    "title": "Bienal 35 yıl sonra Feshane’ye dönüyor",
-    "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPX19ueWhWMlRwVGx2UGppN2NTTjlwMVJiRE9zT09uX29mNDY1S1NUWjJuUnFmTkZsaWV3UTZjdlVHM3YxdldrdkdCaVpFazQ2eXR6eWFXai1uVWFDeWhGeGpRVkgxQWl6MmFjS0I2cTEydEFuRG43aGx5bVpFSDJZbjlR?oc=5",
-    "source": "Gazete Oksijen",
-    "date": "11 Aralık 2026",
-    "category": "Etkinlik",
-    "image": "https://images.unsplash.com/photo-1578925518470-4def7a0f08bb?auto=format&fit=crop&w=300&q=80"
-  },
-  {
-    "id": 5,
     "title": "Ressam Jülide Atılmaz'ın \"Işığın Ardında\" sergisi ziyaretçilerini ağırlıyor",
     "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQTWNHdE9VdG11YnVvcGtWREtYckRzdUN5cENWTGQycVNqaV83OFhTZENQWVRGX0d3MTVWcTliQmRiZjlnVmFMZ1VIckI5dUoxcXVVWE5FMVNfRXBBaWtlTlRGQTdaQkNwQXFsSUVmbHlXSlp6cjhYSWFXMUxlbVJpdUVNZFhNUXE5dnJzTUw0RldQRDdNbXpnSUJneDhWLUE1RTZZ?oc=5",
     "source": "Posta",
     "date": "22 Aralık 2026",
     "category": "Sergi",
+    "image": "https://images.unsplash.com/photo-1578925518470-4def7a0f08bb?auto=format&fit=crop&w=300&q=80"
+  },
+  {
+    "id": 5,
+    "title": "Bienal 35 yıl sonra Feshane’ye dönüyor",
+    "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPX19ueWhWMlRwVGx2UGppN2NTTjlwMVJiRE9zT09uX29mNDY1S1NUWjJuUnFmTkZsaWV3UTZjdlVHM3YxdldrdkdCaVpFazQ2eXR6eWFXai1uVWFDeWhGeGpRVkgxQWl6MmFjS0I2cTEydEFuRG43aGx5bVpFSDJZbjlR?oc=5",
+    "source": "Gazete Oksijen",
+    "date": "11 Aralık 2026",
+    "category": "Etkinlik",
     "image": "https://images.unsplash.com/photo-1582561424760-0321d75e81fa?auto=format&fit=crop&w=300&q=80"
   },
   {
@@ -82,20 +82,20 @@
   },
   {
     "id": 10,
+    "title": "Gözlerini Kapat Saymaya Başla Sergisi Terakki Vakfı Sanat Galerisi'nde",
+    "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPTEktTjQya3NrdUZmUGg2V295ejRrQ2ttQmw3dk5MWTFHSTQ3N3ZnejVQX2NMeXlPM2s5aGQwSnRGOEVYVTRHTWxFdTRzRXVwTVVxME5pM3gwMnBzUlhOQ2FNM09hN0NCcENDcFRsOVV4dFNuS1JGM0RvckpHX25USS0zN1pKZkVTQkc3ZUE5N0RDUG1ldmtOd19XSlFWeW5KNzFxVU1udUh1cW5M?oc=5",
+    "source": "SanatMat",
+    "date": "24 Aralık 2026",
+    "category": "Sergi",
+    "image": "https://images.unsplash.com/photo-1544717302-de2939b7ef71?auto=format&fit=crop&w=300&q=80"
+  },
+  {
+    "id": 11,
     "title": "Çanakkale Bienali 2026: Sanatçılar, Mekânlar, Eserler ve Program",
     "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1QZlZiRzJXSzZ3SmVLVm4yTmRJRFZtQVFxMUZvemtZa2l5SWVCa0I3dThMSGpRSUs5Mk1RNWlIN3hQMTNGQTgyY1QxZkhMTWZPRTY4YklxWWsxMHM?oc=5",
     "source": "oggusto.com",
     "date": "23 Kasım 2026",
     "category": "Etkinlik",
-    "image": "https://images.unsplash.com/photo-1544717302-de2939b7ef71?auto=format&fit=crop&w=300&q=80"
-  },
-  {
-    "id": 11,
-    "title": "Ressam Süleyman Saim Tekcan hayatını kaybetti",
-    "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1Jc19hUTFZam1DVVBHRjNBMEZjdS1Id1NtTXROamNSQ2o0Y0xfMnNFNVY0OUVkR2IzRllyRTNaUWZHc2lHLWhqZklDcFVZcVEwNnF2cFBqdGVTaHlRbnJacFFpMFhQQzlHUUdPNXZySTZfYmtjekQ0WTN4Yw?oc=5",
-    "source": "Diken",
-    "date": "18 Ekim 2026",
-    "category": "Sanatçı",
     "image": "https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=300&q=80"
   },
   {
@@ -118,29 +118,29 @@
   },
   {
     "id": 14,
-    "title": "Dersimli ressam Rıza Topal 100 yaşında vefat etti",
-    "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNYl8wOEJTa3BhMFV4b0dBOXl5SW4yVFoxTVA4b2RHdl80bk1UeUNsWmtkbUZVN3poMTZTZXNaY1VPSzRwc3lQMmpSdnVLTGZGVmR6ajN1YVh6YWktdktZcm5ZUFh3RTU5MWxmbGV6c0dmLWc2OU8tUEliNzdfVUF4UWcwcEo2VTlURmdCQVNZUlVXSncwVzlZZEFNbG83bm9iNk5qS1F3NGp5Wkh5ZF9mU05qeGFMbC1YbHo4dw?oc=5",
-    "source": "Rudaw",
-    "date": "11 Aralık 2026",
-    "category": "Sanatçı",
-    "image": "https://images.unsplash.com/photo-1536924940846-227afb31e2a5?auto=format&fit=crop&w=300&q=80"
-  },
-  {
-    "id": 15,
     "title": "Ressam Frank Bowling'in eserleri Türkiye'de ilk kez sanatseverlerle buluşuyor",
     "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOUk1xSllUam0yeXZONDNvbk05cFNXeUNqc1IxcEo2ZUVVRDRPNHRjVUZoemNZQnVpVThoZFNmdUF5bUtCaUJQNUlvbF8tajNYVlE5bTEwU0FBeE5ZdTJTY1RyRW1MRHhac29Zb09zdEl3RXlwT1hXS2JXUy1rdlU3QnNlSm4xOGZsTFBfWkppblFNalBfV2tTeVZ2WV9NZG1ZTG9IeHFmMU1VNkZtWC1mWGZ4N0NyZw?oc=5",
     "source": "Anadolu Ajansı",
     "date": "29 Eylül 2026",
     "category": "Sanatçı",
+    "image": "https://images.unsplash.com/photo-1536924940846-227afb31e2a5?auto=format&fit=crop&w=300&q=80"
+  },
+  {
+    "id": 15,
+    "title": "Ressam Süleyman Saim Tekcan hayatını kaybetti",
+    "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1Jc19hUTFZam1DVVBHRjNBMEZjdS1Id1NtTXROamNSQ2o0Y0xfMnNFNVY0OUVkR2IzRllyRTNaUWZHc2lHLWhqZklDcFVZcVEwNnF2cFBqdGVTaHlRbnJacFFpMFhQQzlHUUdPNXZySTZfYmtjekQ0WTN4Yw?oc=5",
+    "source": "Diken",
+    "date": "18 Ekim 2026",
+    "category": "Sanatçı",
     "image": "https://images.unsplash.com/photo-1460661419201-fd4cecdf8a8b?auto=format&fit=crop&w=300&q=80"
   },
   {
     "id": 16,
-    "title": "TBB Hukuk Müzesi ARTANKARA 7. Çağdaş Sanat Fuarı’nda",
-    "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQTUUyUmtuckR5c3YwV2h1VlBkTDFJX1ZadW9lNnd1OTAwT1BtTUU0dGV1RExvNjlRdWpLTm5qVG9yVVZCUWFMQVlnTFJuSk5RZTFaTTAtazFnWDFTbkc1ZXFIYWM0T3k4UEV0cExtdUJEUHJRYzhtRWlJX3BUWkZsbzNFelR4cDVXSzRUcGw5TU5tRnZTbDhZ?oc=5",
-    "source": "Türkiye Barolar Birliği",
-    "date": "23 Kasım 2026",
-    "category": "Galeri",
+    "title": "Dersimli ressam Rıza Topal 100 yaşında vefat etti",
+    "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNYl8wOEJTa3BhMFV4b0dBOXl5SW4yVFoxTVA4b2RHdl80bk1UeUNsWmtkbUZVN3poMTZTZXNaY1VPSzRwc3lQMmpSdnVLTGZGVmR6ajN1YVh6YWktdktZcm5ZUFh3RTU5MWxmbGV6c0dmLWc2OU8tUEliNzdfVUF4UWcwcEo2VTlURmdCQVNZUlVXSncwVzlZZEFNbG83bm9iNk5qS1F3NGp5Wkh5ZF9mU05qeGFMbC1YbHo4dw?oc=5",
+    "source": "Rudaw",
+    "date": "11 Aralık 2026",
+    "category": "Sanatçı",
     "image": "https://images.unsplash.com/photo-1547891654-e66ed7ebb968?auto=format&fit=crop&w=300&q=80"
   }
 ]
