@@ -82,64 +82,64 @@
   },
   {
     "id": 10,
-    "title": "TBB Hukuk Müzesi ARTANKARA 7. Çağdaş Sanat Fuarı’nda",
-    "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQTUUyUmtuckR5c3YwV2h1VlBkTDFJX1ZadW9lNnd1OTAwT1BtTUU0dGV1RExvNjlRdWpLTm5qVG9yVVZCUWFMQVlnTFJuSk5RZTFaTTAtazFnWDFTbkc1ZXFIYWM0T3k4UEV0cExtdUJEUHJRYzhtRWlJX3BUWkZsbzNFelR4cDVXSzRUcGw5TU5tRnZTbDhZ?oc=5",
-    "source": "Türkiye Barolar Birliği",
-    "date": "23 Kasım 2026",
-    "category": "Galeri",
-    "image": "https://images.unsplash.com/photo-1544717302-de2939b7ef71?auto=format&fit=crop&w=300&q=80"
-  },
-  {
-    "id": 11,
     "title": "20’nci yaşını kutlayan Piramid Sanat’ın kurucusu ressam Bedri Baykam: “Arkamızda yalnızca sanatın kendisi var”",
     "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQSGlmSGtIalJ4SnRwcVAySlF5RGJ3dHZCLUoweTc0VlhhMlhWUlg2Z1VZZlFGOTB3UkpaTkxybkJaa2RBejNtd3A0VWx5NW5hT19IdnBQNjNIeUIyMnRaNFJvek9VYWtEb1RJS2EyZ09za3Btejl0Rm0zb0VmenJ6aUFoRUhfc3FsLUlXOWM4bEMxSVpzdFR5UkZHYXhqUzM3MkVPX0Z6Q3BDQkZTckpOUVIxYUloVlZONnp0b0lpTzR5eERWd1B2NUlqbVhYWmstQlZCcUp3M1lzcVRE?oc=5",
     "source": "Gazete Oksijen",
     "date": "18 Aralık 2026",
     "category": "Sanatçı",
-    "image": "https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=300&q=80"
+    "image": "https://images.unsplash.com/photo-1544717302-de2939b7ef71?auto=format&fit=crop&w=300&q=80"
   },
   {
-    "id": 12,
+    "id": 11,
     "title": "Koç Topluluğu’nun 100. Yılı: \"Yüzyılın İzleri\" Sergisi",
     "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE55OV9qYUV1QUl5R1JodTNvUWdKUTFhUDJnbmJqTlRwLW9Ia1JuLXhMR3hBWnJ6eVlzeUg0NFg5M09jTWZzeFAtMF9TZ1U1RjlDSWFEVWtfc3FGR3lIN0V2Wmhua0h5LVdP?oc=5",
     "source": "Oggusto",
     "date": "16 Eylül 2026",
     "category": "Sergi",
-    "image": "https://images.unsplash.com/photo-1578925518470-4def7a0f08bb?auto=format&fit=crop&w=300&q=80"
+    "image": "https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=300&q=80"
   },
   {
-    "id": 13,
+    "id": 12,
     "title": "Ressam Frank Bowling'in eserleri Türkiye'de ilk kez sanatseverlerle buluşuyor",
     "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOUk1xSllUam0yeXZONDNvbk05cFNXeUNqc1IxcEo2ZUVVRDRPNHRjVUZoemNZQnVpVThoZFNmdUF5bUtCaUJQNUlvbF8tajNYVlE5bTEwU0FBeE5ZdTJTY1RyRW1MRHhac29Zb09zdEl3RXlwT1hXS2JXUy1rdlU3QnNlSm4xOGZsTFBfWkppblFNalBfV2tTeVZ2WV9NZG1ZTG9IeHFmMU1VNkZtWC1mWGZ4N0NyZw?oc=5",
     "source": "Anadolu Ajansı",
     "date": "29 Eylül 2026",
     "category": "Sanatçı",
+    "image": "https://images.unsplash.com/photo-1578925518470-4def7a0f08bb?auto=format&fit=crop&w=300&q=80"
+  },
+  {
+    "id": 13,
+    "title": "TBB Hukuk Müzesi ARTANKARA 7. Çağdaş Sanat Fuarı’nda",
+    "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQTUUyUmtuckR5c3YwV2h1VlBkTDFJX1ZadW9lNnd1OTAwT1BtTUU0dGV1RExvNjlRdWpLTm5qVG9yVVZCUWFMQVlnTFJuSk5RZTFaTTAtazFnWDFTbkc1ZXFIYWM0T3k4UEV0cExtdUJEUHJRYzhtRWlJX3BUWkZsbzNFelR4cDVXSzRUcGw5TU5tRnZTbDhZ?oc=5",
+    "source": "Türkiye Barolar Birliği",
+    "date": "23 Kasım 2026",
+    "category": "Galeri",
     "image": "https://images.unsplash.com/photo-1582561424760-0321d75e81fa?auto=format&fit=crop&w=300&q=80"
   },
   {
     "id": 14,
-    "title": "Dersimli ressam Rıza Topal 100 yaşında vefat etti",
-    "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNYl8wOEJTa3BhMFV4b0dBOXl5SW4yVFoxTVA4b2RHdl80bk1UeUNsWmtkbUZVN3poMTZTZXNaY1VPSzRwc3lQMmpSdnVLTGZGVmR6ajN1YVh6YWktdktZcm5ZUFh3RTU5MWxmbGV6c0dmLWc2OU8tUEliNzdfVUF4UWcwcEo2VTlURmdCQVNZUlVXSncwVzlZZEFNbG83bm9iNk5qS1F3NGp5Wkh5ZF9mU05qeGFMbC1YbHo4dw?oc=5",
-    "source": "Rudaw",
-    "date": "11 Aralık 2026",
-    "category": "Sanatçı",
-    "image": "https://images.unsplash.com/photo-1536924940846-227afb31e2a5?auto=format&fit=crop&w=300&q=80"
-  },
-  {
-    "id": 15,
     "title": "Turizmci ressam İlknur Temuroğlu Yüksel’den Datça sergisi",
     "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQbTd6U0ZxWWFOOHYyaDhzVVlzQVMwZTVVVFdWcEkxdTIxT19fQUpPSTF4WUxwWHhyWXlDMW5rU2NOcklOUFNUVEhSX1hUclRDY0JpQk1BbWVsc1RJaXRfMGhEYmR6YTMwNU1LQ0FLMUJIOEpqZGlOUk8tbUtySHIycklsN3pDTmpDT1FjRDdqaVlvYzZubXlR?oc=5",
     "source": "Turizm Aktüel",
     "date": "10 Aralık 2026",
     "category": "Sergi",
-    "image": "https://images.unsplash.com/photo-1460661419201-fd4cecdf8a8b?auto=format&fit=crop&w=300&q=80"
+    "image": "https://images.unsplash.com/photo-1536924940846-227afb31e2a5?auto=format&fit=crop&w=300&q=80"
   },
   {
-    "id": 16,
+    "id": 15,
     "title": "Anadolu'yu tuvale taşıyan ressam: Nuri İyem",
     "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOb1RWVnhycGszRXFWT3dKX2xNUjZHMmNWY25aOFBKNkFNbmRDU2x1NjB6Y19SeFVyc2F3Mll0YXBnTjNKV1ZTRmpvSmNqUG9HYzVSalpaWWJDWDJDRXJITHRFQWtaSy04RUVTREN0OHdMRV90eHoxVDFNX1ZDMldnaXA0bjBfYWZz?oc=5",
     "source": "Anadolu Ajansı",
     "date": "17 Haziran 2026",
+    "category": "Sanatçı",
+    "image": "https://images.unsplash.com/photo-1460661419201-fd4cecdf8a8b?auto=format&fit=crop&w=300&q=80"
+  },
+  {
+    "id": 16,
+    "title": "Londra’nın konuştuğu genç ressam: Lâl Yılmaz",
+    "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxONVZ5UmVTNDRGSHVOMUVOb0tzVFZMNTJWMFhRWkdXNDNlNDhpdjRxUkJSZkxvUEJoWUhtbFNreVl5YVc3cVc5Sy14cGI2RW8zUTN2WG1XY0dFN3hpTWxad0hkNTdHd1F3bnFuc1FvRDlZdHdTbmRkQXdlZnl2T2ZES3VScUVoUUpi?oc=5",
+    "source": "Gazete Oksijen",
+    "date": "02 Nisan 2026",
     "category": "Sanatçı",
     "image": "https://images.unsplash.com/photo-1547891654-e66ed7ebb968?auto=format&fit=crop&w=300&q=80"
   }
