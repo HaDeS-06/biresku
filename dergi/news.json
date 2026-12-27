@@ -100,20 +100,20 @@
   },
   {
     "id": 12,
-    "title": "Koç Topluluğu’nun 100. Yılı: \"Yüzyılın İzleri\" Sergisi",
-    "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE55OV9qYUV1QUl5R1JodTNvUWdKUTFhUDJnbmJqTlRwLW9Ia1JuLXhMR3hBWnJ6eVlzeUg0NFg5M09jTWZzeFAtMF9TZ1U1RjlDSWFEVWtfc3FGR3lIN0V2Wmhua0h5LVdP?oc=5",
-    "source": "Oggusto",
-    "date": "16 Eylül 2026",
-    "category": "Sergi",
-    "image": "https://images.unsplash.com/photo-1578925518470-4def7a0f08bb?auto=format&fit=crop&w=300&q=80"
-  },
-  {
-    "id": 13,
     "title": "Ressam Frank Bowling'in eserleri Türkiye'de ilk kez sanatseverlerle buluşuyor",
     "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOUk1xSllUam0yeXZONDNvbk05cFNXeUNqc1IxcEo2ZUVVRDRPNHRjVUZoemNZQnVpVThoZFNmdUF5bUtCaUJQNUlvbF8tajNYVlE5bTEwU0FBeE5ZdTJTY1RyRW1MRHhac29Zb09zdEl3RXlwT1hXS2JXUy1rdlU3QnNlSm4xOGZsTFBfWkppblFNalBfV2tTeVZ2WV9NZG1ZTG9IeHFmMU1VNkZtWC1mWGZ4N0NyZw?oc=5",
     "source": "Anadolu Ajansı",
     "date": "29 Eylül 2026",
     "category": "Sanatçı",
+    "image": "https://images.unsplash.com/photo-1578925518470-4def7a0f08bb?auto=format&fit=crop&w=300&q=80"
+  },
+  {
+    "id": 13,
+    "title": "Koç Topluluğu’nun 100. Yılı: \"Yüzyılın İzleri\" Sergisi",
+    "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE55OV9qYUV1QUl5R1JodTNvUWdKUTFhUDJnbmJqTlRwLW9Ia1JuLXhMR3hBWnJ6eVlzeUg0NFg5M09jTWZzeFAtMF9TZ1U1RjlDSWFEVWtfc3FGR3lIN0V2Wmhua0h5LVdP?oc=5",
+    "source": "Oggusto",
+    "date": "16 Eylül 2026",
+    "category": "Sergi",
     "image": "https://images.unsplash.com/photo-1582561424760-0321d75e81fa?auto=format&fit=crop&w=300&q=80"
   },
   {
