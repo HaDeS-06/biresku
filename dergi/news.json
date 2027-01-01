@@ -28,29 +28,29 @@
   },
   {
     "id": 4,
-    "title": "Selçuk Yılmaz Heykel Sergisi",
-    "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5faGxZN0xxREt0SVE2Rkg0OFh6LUZ4MUhHenQ2a3N1Tk9aWlZLMVYxazFCM0JTWHNldVlaQllTVTlmM0tTRUprdWNITGlHUzNfQWJBVnhTbjh1VDNGTmEzcVZCU2VmUmJLcVFn?oc=5",
-    "source": "Arkitera",
-    "date": "31 Aralık 2026",
-    "category": "Sergi",
-    "image": "https://images.unsplash.com/photo-1578925518470-4def7a0f08bb?auto=format&fit=crop&w=300&q=80"
-  },
-  {
-    "id": 5,
     "title": "Ankara Sergileri ve Sanat Galerileri: 2026 Rehberi",
     "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBRTE9TREszMFRkdi1meGF1SkltSTRWR1c4UWtZVzg2QXgxa3lBNllvNXUtQXRJa3FMSi01dHFkdlpjNlFXR0FYYkVNM21CQTQ5a3NaZlZBbmVJN09HbWltSVpR?oc=5",
     "source": "Oggusto",
     "date": "30 Aralık 2026",
     "category": "Sergi",
-    "image": "https://images.unsplash.com/photo-1582561424760-0321d75e81fa?auto=format&fit=crop&w=300&q=80"
+    "image": "https://images.unsplash.com/photo-1578925518470-4def7a0f08bb?auto=format&fit=crop&w=300&q=80"
   },
   {
-    "id": 6,
+    "id": 5,
     "title": "Kürdistan dağlarından ilham alan ressam Malmime Erbil’de sanatseverlerle buluştu",
     "link": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxQRzhhTjdBajdEVzcyaTY0UUJ5NTVTeldHYVFZLWZJRnZwQVB2YUkwY0ZoT0s2YVBBRFExOGJyb25QdGlqWTVpUFVjQVdSS2ZVWVdHR3YzTmVDVEg2V0JORUpxMGFFTnpzbjZZQ1ViMXlqRHRWZmRUaHJWcU1HSXNiZEcyUEY5Wjkzdmtvd1B3NVVpSGN4VnhwQ0FDblZGbTVKc09KTEtjVmp2bVZqZEJMczVwTkpIZFdYV3MwcnR0VXJQNlE1QWR6V1BWbDJWQkJ4OVBRaldHQ3hWOWZGMlp5aFl6cmh1M1k4VkYybg?oc=5",
     "source": "Rudaw",
     "date": "28 Aralık 2026",
     "category": "Sanatçı",
+    "image": "https://images.unsplash.com/photo-1582561424760-0321d75e81fa?auto=format&fit=crop&w=300&q=80"
+  },
+  {
+    "id": 6,
+    "title": "Selçuk Yılmaz Heykel Sergisi",
+    "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5faGxZN0xxREt0SVE2Rkg0OFh6LUZ4MUhHenQ2a3N1Tk9aWlZLMVYxazFCM0JTWHNldVlaQllTVTlmM0tTRUprdWNITGlHUzNfQWJBVnhTbjh1VDNGTmEzcVZCU2VmUmJLcVFn?oc=5",
+    "source": "Arkitera",
+    "date": "31 Aralık 2026",
+    "category": "Sergi",
     "image": "https://images.unsplash.com/photo-1536924940846-227afb31e2a5?auto=format&fit=crop&w=300&q=80"
   },
   {
@@ -82,20 +82,20 @@
   },
   {
     "id": 10,
-    "title": "4. Uluslararası Kapadokya Sanat Kampı",
-    "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBqWkJwWGQyaS16TzBNN1R3blBfSzF4WGdrMU5zcWVhQUt4QUxMOEdUYzV5R3hRellfT2d4ay1XQ1NZMnZDNFRPWkwwOHcxYVJMcEdJWU9WaVdGY19HanEtbjY4SWxXUzNVQ1Z1SVBoaHNtazkyS0VB?oc=5",
-    "source": "Arkitera",
-    "date": "31 Aralık 2026",
-    "category": "Sanat Haberi",
-    "image": "https://images.unsplash.com/photo-1544717302-de2939b7ef71?auto=format&fit=crop&w=300&q=80"
-  },
-  {
-    "id": 11,
     "title": "Suriye zindanlarından küresel başarıya: Kürt ressam Hıdır Abdülkerim’e uluslararası ödül",
     "link": "https://news.google.com/rss/articles/CBMipAJBVV95cUxNUG5RNDRWN01JSVdsenU3LXVRUkpJbUJ6aTBORGdKb2tlOEpweWltQjFXcTZuLThXZjlBX2swcTBQV2Y4TlJFTFNOM01Cb19TeTBnNHV0b0V4T0t1R3BEQVNSNFplbUloenRLQ1lpQXZnMmdLQzN1TGhSeDV6S29qc0Q3bGpJT011UnlJRk9kTEhYd1FBSi03TG5fWXVIZllEZjdxUmJkbmhyTnlHSlhIR3pEVGFMRWJKc0FaSFllbFR3MU9CRDZJaksyZkF5cEtvT1huaTJYUnZoRVdxRHZaeXNIbzRNeDdSdVVyNk5zN05fZVVPb3Z1c2p0UVFPQnJTbHRMV3dPb3ZRQ01EbncwTHE5Q1AzejREM3IwSzJBbXlfcmcx?oc=5",
     "source": "Rudaw",
     "date": "26 Aralık 2026",
     "category": "Sanatçı",
+    "image": "https://images.unsplash.com/photo-1544717302-de2939b7ef71?auto=format&fit=crop&w=300&q=80"
+  },
+  {
+    "id": 11,
+    "title": "4. Uluslararası Kapadokya Sanat Kampı",
+    "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBqWkJwWGQyaS16TzBNN1R3blBfSzF4WGdrMU5zcWVhQUt4QUxMOEdUYzV5R3hRellfT2d4ay1XQ1NZMnZDNFRPWkwwOHcxYVJMcEdJWU9WaVdGY19HanEtbjY4SWxXUzNVQ1Z1SVBoaHNtazkyS0VB?oc=5",
+    "source": "Arkitera",
+    "date": "31 Aralık 2026",
+    "category": "Sanat Haberi",
     "image": "https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=300&q=80"
   },
   {
